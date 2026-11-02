@@ -57,3 +57,13 @@ ADD_TO_WORK_DIR "p3sxxx" "vendor" "bin/hw/vendor.samsung.hardware.light-service"
 ADD_TO_WORK_DIR "p3sxxx" "vendor" "lib64/android.hardware.light-V1-ndk_platform.so"
 ADD_TO_WORK_DIR "p3sxxx" "vendor" "lib64/vendor.samsung.hardware.light-V1-ndk_platform.so"
 LOG_STEP_OUT
+
+LOG_STEP_IN "- Fixing Shannon RIL property contexts & vendor_init"
+if [ -f "$WORK_DIR/vendor/etc/selinux/vendor_property_contexts" ]; then
+    # Ensure file ends with newline to prevent concatenated SELinux context lines
+    sed -i -e '$a\' "$WORK_DIR/vendor/etc/selinux/vendor_property_contexts"
+    if ! grep -q "vendor.sec.rild.libpath" "$WORK_DIR/vendor/etc/selinux/vendor_property_contexts"; then
+        echo "vendor.sec.rild.libpath u:object_r:vendor_rild_prop:s0" >> "$WORK_DIR/vendor/etc/selinux/vendor_property_contexts"
+    fi
+fi
+LOG_STEP_OUT

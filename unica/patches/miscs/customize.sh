@@ -1,15 +1,15 @@
 MODEL=$(echo -n "$TARGET_FIRMWARE" | cut -d "/" -f 1)
 REGION=$(echo -n "$TARGET_FIRMWARE" | cut -d "/" -f 2)
 
-# Set build ID
-ROM_STATUS=""
-$ROM_IS_OFFICIAL || ROM_STATUS=" UNOFFICIAL"
-VALUE="$(GET_PROP "$WORK_DIR/system/system/build.prop" "ro.build.display.id")"
-SET_PROP "system" "ro.build.display.id" "ExtremeROM$ROM_STATUS $ROM_CODENAME $ROM_VERSION - $TARGET_CODENAME ($VALUE)"
-
-SET_PROP "system" "ro.extremerom.official" "$ROM_IS_OFFICIAL"
-SET_PROP "system" "ro.extremerom.version" "$ROM_VERSION"
-SET_PROP "system" "ro.extremerom.codename" "$ROM_CODENAME"
+# Set build ID & OneROM branding
+SET_PROP "system" "ro.build.display.id" "OneROM Native $ROM_VERSION ($TARGET_CODENAME)"
+SET_PROP "system" "ro.onerom.version" "$ROM_VERSION"
+SET_PROP "system" "ro.onerom.codename" "$ROM_CODENAME"
+SET_PROP "system" "ro.build.version.oneui" "90000"
+SET_PROP "system" "ro.build.version.sep" "180000"
+SET_PROP "system" "ro.build.version.release" "17"
+SET_PROP "system" "ro.build.version.release_or_codename" "17"
+SET_PROP "system" "ro.build.version.sdk" "37"
 
 # Disable FRP
 SET_PROP "vendor" "ro.frp.pst" ""

@@ -32,10 +32,10 @@ $ROM_IS_OFFICIAL && ROM_STATUS="OFFICIAL"
 ZIP_FILE_SUFFIX="-sign.zip"
 $DEBUG && ! $ROM_IS_OFFICIAL && ZIP_FILE_SUFFIX=".zip"
 
-FILE_NAME="ExtremeROM_${ROM_STATUS}_${ROM_VERSION}_$(date +%Y%m%d)_${TARGET_CODENAME}${ZIP_FILE_SUFFIX}"
+FILE_NAME="OneROM_Native_${ROM_VERSION}_$(date +%Y%m%d)_${TARGET_CODENAME}${ZIP_FILE_SUFFIX}"
 while [ -f "$OUT_DIR/$FILE_NAME" ]; do
     INCREMENTAL=$((INCREMENTAL + 1))
-    FILE_NAME="ExtremeROM_${ROM_VERSION}_$(date +%Y%m%d)-${INCREMENTAL}_${TARGET_CODENAME}${ZIP_FILE_SUFFIX}"
+    FILE_NAME="OneROM_Native_${ROM_VERSION}_$(date +%Y%m%d)-${INCREMENTAL}_${TARGET_CODENAME}${ZIP_FILE_SUFFIX}"
 done
 
 PRIVATE_KEY_PATH="$SRC_DIR/security/"
@@ -580,14 +580,20 @@ PRINT_HEADER()
     fi
 
     echo    'ui_print(" ");'
-    echo    'ui_print("****************************************************");'
+    echo    'ui_print("====================================================");'
+    echo    'ui_print("   ____             ____  ____  __  ___ ");'
+    echo    'ui_print("  / __ \\___  ___   / __ \\/ __ \\/  |/  / ");'
+    echo    'ui_print(" / /_/ / _ \\/ -_) / /_/ / /_/ / /|_/ /  ");'
+    echo    'ui_print(" \\____/_//_/\\__/ / _, _/\\____/_/  /_/   ");'
+    echo    'ui_print("                /_/ |_|                 ");'
+    echo    'ui_print("====================================================");'
     echo -n 'ui_print("'
-    echo -n "Welcome to ExtremeROM $ROM_CODENAME $ROM_VERSION for $TARGET_NAME!"
+    echo -n "Welcome to $ROM_NAME $ROM_VERSION for $TARGET_NAME!"
     echo    '");'
-    echo    'ui_print("ExtremeROM developed by ExtremeXT @XDAforums");'
-    echo    'ui_print("Initial UN1CA build system coded by salvo_giangri @XDAforums");'
-    echo    'ui_print("Special thanks to all ExtremeROM Maintainers, Contribuitors and Testers");'
-    echo    'ui_print("****************************************************");'
+    echo    'ui_print("Native One UI 9.0 Port (Galaxy S24 FE Donor)");'
+    echo    'ui_print("Based on ArtisanROM S10 HALs & UN1CA / ExtremeROM sixteen");'
+    echo    'ui_print("Developer: mikey @XDAforums");'
+    echo    'ui_print("====================================================");'
     echo -n 'ui_print("'
     echo -n "One UI version: $ONEUI_VERSION"
     echo    '");'
@@ -604,10 +610,10 @@ PRINT_HEADER()
     echo    'ui_print(" ");'
     echo    'ui_print("If you decide to not format, unexpected issues may occur and given support will be limited.");'
     echo    'ui_print(" ");'
-    echo    'ui_print("If you wish to proceed with the installer, please press the Volume UP button.");'
-    echo    'ui_print("Otherwise, hold the Volume DOWN + POWER buttons for 7 seconds to force reboot.");'
-    echo    'assert(run_program("/sbin/sh", "-c", "while true; do getevent -lc 1 | grep -q -m1 '\''KEY_VOLUMEUP'\'' && exit 0; sleep 1; done"));'
-    echo    'ui_print("Volume UP detected. Proceeding!");'
+    echo    'ui_print("Starting automatic installation in 3 seconds or press Volume UP...");'
+    echo    'run_program("/sbin/sh", "-c", "if [ -f /tmp/headless ] || [ -f /sdcard/headless ]; then exit 0; fi; timeout 3 sh -c '\''while true; do getevent -lc 1 | grep -q -m1 KEY_VOLUMEUP && exit 0; sleep 1; done'\'' || true; exit 0");'
+    echo    'ui_print("Proceeding with installation!");'
+    echo    'ui_print("====================================================");'
     echo    'ui_print("****************************************************");'
     echo    'ui_print("   ____     __                    ___  ____  __  ___");'
     echo    'ui_print("  / __/_ __/ /________ __ _  ___ / _ \/ __ \/  |/  /");'

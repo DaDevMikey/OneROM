@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2025 Salvo Giangreco
+# Copyright (C) 2026 OneROM contributors
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -15,12 +15,10 @@
 # along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #
 
-VERSION_MAJOR=3
+VERSION_MAJOR=9
 VERSION_MINOR=0
-VERSION_PATCH=0-alpha1
+VERSION_PATCH=0.1-native
 
 ROM_VERSION="${VERSION_MAJOR}.${VERSION_MINOR}.${VERSION_PATCH}"
-# Append current commit hash to version name
-ROM_VERSION+="-$(git rev-parse --short HEAD)"
-
-ROM_CODENAME="Quant"
+ROM_CODENAME="Native"
+ROM_NAME="OneROM Native"

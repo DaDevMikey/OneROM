@@ -141,6 +141,12 @@ COPY_TARGET_KERNEL()
     else
         [ -d "$WORK_DIR/kernel" ] && rm -rf "$WORK_DIR/kernel"
     fi
+    if [ -d "$SRC_DIR/target/$TARGET_CODENAME/kernel" ]; then
+        LOG_STEP_IN "- Copying target device tree kernel images"
+        mkdir -p "$WORK_DIR/kernel"
+        cp -fa "$SRC_DIR/target/$TARGET_CODENAME/kernel"/*.img "$WORK_DIR/kernel/" 2>/dev/null || true
+        LOG_STEP_OUT
+    fi
     if $TARGET_INCLUDE_PATCHED_VBMETA; then
         LOG "- Copying vbmeta.img from target firmware"
         mkdir -p "$WORK_DIR/kernel"
