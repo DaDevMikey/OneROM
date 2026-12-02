@@ -71,7 +71,7 @@ if [[ "${BUILD_ONEUI_95:-false}" == "true" ]]; then
     else
         source "$SRC_DIR/unica/configs/$SINGLE_SYSTEM_IMAGE.sh" || exit 1
     fi
-    ROM_VERSION="9.5.0.1"
+    ROM_VERSION="9.5.0.2"
     ROM_CODENAME="Zeta"
     ROM_NAME="OneROM Zeta 9.5"
     ROM_CHANNEL="testing"

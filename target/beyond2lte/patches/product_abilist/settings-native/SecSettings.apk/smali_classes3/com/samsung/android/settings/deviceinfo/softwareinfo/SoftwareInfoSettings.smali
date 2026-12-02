@@ -247,6 +247,8 @@
 
     invoke-static {p0}, Lcom/android/settings/OneROMHelper;->buildSoftwareInfoScreen(Landroidx/preference/PreferenceFragmentCompat;)V
 
+    invoke-static {p0}, Lcom/android/settings/OneROMExtras;->scrollToTop(Ljava/lang/Object;)V
+
     invoke-virtual {p0}, Lcom/android/settings/core/InstrumentedPreferenceFragment;->getPrefContext()Landroid/content/Context;
 
     move-result-object v0

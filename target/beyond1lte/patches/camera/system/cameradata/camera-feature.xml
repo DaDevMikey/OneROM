@@ -256,4 +256,6 @@
     <!-- ExtremeROM -->
     <local name="SUPPORT_DEFAULT_HEVC" value="false"/>
     <local name="SUPPORT_LOG_VIDEO" value="true"/>
+    <local name="QUICK_SETTING_INDICATOR_GUIDE_LINE" value="0.105"/>
+    <local name="TOP_GUIDE_LINE" value="0.105"/>
 </resources>

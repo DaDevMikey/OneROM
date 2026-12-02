@@ -2,7 +2,7 @@
 
 > [!NOTE]
 > **Android 17 QPR2 / One UI 9.5 Beta - Galaxy S26 Ultra donor**
-> This branch (`seventeenqpr2`) contains One UI 9.5 ported from the Galaxy S26 Ultra Beta (`SM-S948B / S948BXXU6ZZKN / Android 17 QPR2 / One UI 9.5`).
+> This branch (`seventeenqpr2`) contains One UI 9.5 ported from the Galaxy S26 Ultra Beta (`SM-S948B / S948BXXU6ZZKU / Android 17 QPR2 / One UI 9.5`).
 > The Galaxy S10 (`beyond1lte`) has been tested on hardware. Galaxy S10+ (`beyond2lte`) builds require further hardware testing.
 
 **One UI 9.5 Port for the Samsung Galaxy S10 / S10+ Exynos (`beyond1lte` / `beyond2lte`)**
@@ -123,9 +123,10 @@ An authentic native Samsung One UI 9.5 port for the Samsung Galaxy S10 / S10+ Ex
   The external tools also need their native build dependencies. Tool and Gradle
   dependency downloads occur during the first build.
 - Obtain Samsung Odin firmware independently and in accordance with its
-  license. The required donor is **SM-S948B OXM S948BXXU6ZZKN**. Its `AP`,
-  `BL`, and `CSC_OXM` `.tar.md5` files must be in one directory. The donor
-  firmware is not included in this repository.
+  license. The required donor is **SM-S948B OXM S948BXXU6ZZKU** (full donor
+  firmware archive available at [gofile.io/d/5w0XpLFB](https://gofile.io/d/5w0XpLFB)).
+  Its `AP`, `BL`, and `CSC_OXM` `.tar.md5` files (or pre-extracted donor tree)
+  must be in one directory. The donor firmware is not included in this repository.
 - Obtain the target's **AUT XXUHHXJ1** Odin firmware: `G973FXXUHHXJ1` for S10
   or `G975FXXUHHXJ1` for S10+. Place its `AP`, `BL`, and `CSC_OXM` files in
   `out/odin/SM-G973F_AUT/` or `out/odin/SM-G975F_AUT/`, respectively.
@@ -157,7 +158,7 @@ Odin files above are recommended for reproducing this build.
 Set the donor directory to your own path, then build each target separately:
 
 ```bash
-export ONEUI95_DONOR_DIR="/absolute/path/to/S948BXXU6ZZKN"
+export ONEUI95_DONOR_DIR="/absolute/path/to/S948BXXU6ZZKU"
 ./build.sh beyond1lte --9.5 --release
 ./build.sh beyond2lte --9.5 --release
 ```
@@ -197,7 +198,7 @@ the public AOSP test key and will not produce byte-identical release ZIPs.
 - **AaronB (`aaronthetechie1`)**: For the updated KernelSU integration,
   wallpaper tilt effect, and help with the face-unlock port.
 - **Joshua Malava**: For the original Note10 One UI 9.5 app adapted for S10.
-- **OneROM Contributors & @DaManMikey**: For the OneROM port, patches, and native One UI 9 adaptation.
+- **OneROM Contributors & @DaDevMikey**: For the OneROM port, patches, and native One UI 9 adaptation.
 
 ---
 

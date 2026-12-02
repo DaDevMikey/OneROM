@@ -14,12 +14,19 @@ def patch_nfc_settings(file_path):
     with open(file_path, "r", encoding="utf-8") as f:
         content = f.read()
 
-    # In NfcSettings.smali, jump directly to :goto_4 before checking antpos
+    # In NfcSettings.smali, jump directly past the antpos check before reading ro.vendor.nfc.info.antpos
     # This prevents p0 from being clobbered with a String (which caused ART VerifyError)
-    target = "if-nez v1, :cond_c"
-    replacement = "goto :goto_4"
-    if target in content:
-        content = content.replace(target, replacement, 1)
+    content, n_sub = re.subn(
+        r'(if-nez v\d+, :(cond_\w+))(\s+const-string(?:/jumbo)? [^,]+, "ro\.vendor\.nfc\.info\.antpos")',
+        r'goto :\2\3',
+        content,
+        count=1,
+    )
+    if n_sub == 0:
+        target = "if-nez v1, :cond_c"
+        replacement = "goto :goto_4"
+        if target in content:
+            content = content.replace(target, replacement, 1)
 
     # In the error blocks cond_9, cond_a, cond_b, terminate with return-void so no clobbered register merges with :goto_4
     pattern_err = r"(invoke-static \{[pv]\d+\}, Lokio/Buffer\$\$ExternalSyntheticBUOutline0;->m\(Ljava/lang/String;\)V\s+return-void|goto :goto_4)"
@@ -39,11 +46,18 @@ def patch_antenna_guide(file_path):
     with open(file_path, "r", encoding="utf-8") as f:
         content = f.read()
 
-    # In NfcAntennaGuideDialog.smali, jump directly to :goto_0 before checking antpos
-    target = "if-nez v1, :cond_3"
-    replacement = "goto :goto_0"
-    if target in content:
-        content = content.replace(target, replacement, 1)
+    # In NfcAntennaGuideDialog.smali, jump directly past the antpos check before reading ro.vendor.nfc.info.antpos
+    content, n_sub = re.subn(
+        r'(if-nez v\d+, :(cond_\w+))(\s+const-string(?:/jumbo)? [^,]+, "ro\.vendor\.nfc\.info\.antpos")',
+        r'goto :\2\3',
+        content,
+        count=1,
+    )
+    if n_sub == 0:
+        target = "if-nez v1, :cond_3"
+        replacement = "goto :goto_0"
+        if target in content:
+            content = content.replace(target, replacement, 1)
 
     # In error blocks, terminate with return-void
     content = re.sub(r"(invoke-static \{v3, p1\}, Landroidx/appcompat/util/SeslRoundedCorner\$\$ExternalSyntheticOutline0;->m\(ILjava/lang/String;\)Ljava/lang/String;\s+move-result-object p0\s+)(goto :goto_0|return-void)", r"\1return-void", content)

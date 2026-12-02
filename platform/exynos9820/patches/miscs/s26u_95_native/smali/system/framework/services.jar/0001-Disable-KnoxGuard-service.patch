@@ -1,0 +1,40 @@
+Subject: [PATCH] Disable KnoxGuard service and remote lock
+
+--- a/smali/com/android/server/SystemServer.smali
++++ b/smali/com/android/server/SystemServer.smali
+@@ -10606,7 +10606,7 @@
+ 
+     move-result v0
+ 
+-    if-nez v0, :cond_3e
++    goto :cond_3e
+ 
+     const-string/jumbo v0, "StartKnoxGuard"
+ 
+--- a/smali_classes2/com/android/server/locksettings/LockSettingsService.smali
++++ b/smali_classes2/com/android/server/locksettings/LockSettingsService.smali
+@@ -18586,23 +18586,5 @@
+ .method public final setKnoxGuard(ILcom/android/internal/widget/RemoteLockInfo;)Z
+     .locals 0
+ 
+-    invoke-virtual {p0}, Lcom/android/server/locksettings/LockSettingsService;->checkWritePermission()V
+-
+-    :try_start_0
+-    invoke-virtual {p0, p1, p2}, Lcom/android/server/locksettings/LockSettingsService;->applyRemoteLock(ILcom/android/internal/widget/RemoteLockInfo;)Z
+-
+-    move-result p0
+-    :try_end_0
+-    .catch Landroid/os/RemoteException; {:try_start_0 .. :try_end_0} :catch_0
+-
+-    return p0
+-
+-    :catch_0
+-    const-string/jumbo p0, "LockSettingsService"
+-
+-    const-string/jumbo p1, "failed applyRemoteLock!"
+-
+-    invoke-static {p0, p1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+-
+     const/4 p0, 0x0
+ 
+     return p0

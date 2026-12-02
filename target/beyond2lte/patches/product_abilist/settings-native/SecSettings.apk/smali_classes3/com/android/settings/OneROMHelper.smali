@@ -517,7 +517,7 @@
 
     const/16 v2, 0x4e
 
-    const-string v3, ""
+    const-string v3, "OneROM Zeta 9.5"
 
     const/4 v4, 0x0
 
@@ -725,7 +725,7 @@
 
     const-string v4, "Developer"
 
-    const-string v5, "@DaManMikey"
+    const-string v5, "@DaDevMikey"
 
     move-object v10, v2
 
@@ -750,7 +750,9 @@
 
     const-string v4, "Build date"
 
-    const-string v5, "November 19, 2026"
+    invoke-static {}, Lcom/android/settings/OneROMExtras;->getBuildDate()Ljava/lang/String;
+
+    move-result-object v5
 
     move-object v10, v2
 
@@ -1411,7 +1413,7 @@
 
     const-string v3, "OneROM Zeta 9.5"
 
-    const-string v4, "Android 17 QPR2 \u2022 Exynos 9820 \u2022 OneKernel-9.5+"
+    const-string v4, "Android 17 QPR2 \u2022 Exynos 9820 \u2022 OneKernel-9.5"
 
     const/4 v5, 0x1
 
@@ -1465,7 +1467,7 @@
 
     const-string v3, "ROM version"
 
-    const-string v4, "Zeta 9.5.0.1"
+    const-string v4, "Zeta 9.5.0.2"
 
     invoke-static/range {v0 .. v5}, Lcom/android/settings/OneROMHelper;->addPreference(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroidx/preference/Preference$OnPreferenceClickListener;)Landroidx/preference/Preference;
 
@@ -2088,7 +2090,7 @@
     if-eqz v0, :cond_11
 
     .line 703
-    const-string v0, "KernelSU Next v3.4.0 (33294) (12104)"
+    const-string v0, "KernelSU Next v3.4.2 (33355) (12140)"
     :try_end_f
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_f} :catch_10
 
@@ -2471,7 +2473,7 @@
     move-result-object p0
 
     .line 655
-    const-string v0, "OneROM Zeta 9.5.0.1 (Android 17 QPR2)\nBuild: S948BXXU6ZZKN \u2022 Exynos 9820\nKernel: OneKernel-9.5+ (Linux 4.14.336)\n\nChanges in Zeta 9.5:\n\u2022 One UI 9.5 ported to Galaxy S10 / S10+\n\u2022 Re-engineered Camera stack for S10 sensors\n\u2022 Full camera preview & viewfinder restored\n\u2022 Samsung One UI corner display cutout padding\n\u2022 Dynamic WQHD+ resolution lock (3040x1440)\n\u2022 Complete OneROM Settings mod restored\n\u2022 Authentic Software information categories\n\u2022 Battery Health (BSOH) & cycle count reporting\n\u2022 SSRM and internal build warning popups suppressed\n\u2022 S Pen hardware configuration stripped\n\u2022 Privacy masking: IMEI and Serial masked\n\u2022 Physical Bixby key mapping & actions\n\u2022 Cached App Freezer enabled"
+    const-string v0, "OneROM Zeta 9.5.0.2 (Android 17 QPR2)\nBuild: S948BXXU6ZZKU \u2022 Exynos 9820\nKernel: OneKernel-9.5 (Linux 4.14.356)\n\nChanges in Zeta 9.5.0.2:\n\u2022 Rebased onto S26 Ultra Beta 2 (S948BXXU6ZZKU)\n\u2022 Fixed KnoxGuard lockscreen block & SystemUI VerifyError\n\u2022 Fixed Settings, Display, NFC & Developer Options crashes\n\u2022 Fixed Camera top quick-settings cutout alignment\n\u2022 Fixed About phone relative links & Software info layout\n\u2022 Full S10 Face Unlock, Fingerprint, Quick Share & Hotspot"
 
     invoke-virtual {p0, v0}, Landroid/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 

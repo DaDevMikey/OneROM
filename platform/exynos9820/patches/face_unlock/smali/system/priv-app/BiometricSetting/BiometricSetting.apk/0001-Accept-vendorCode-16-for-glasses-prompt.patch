@@ -1,6 +1,6 @@
-diff --git a/smali/com/samsung/android/biometrics/app/setting/face/FaceEnrollActivity$5.smali b/smali/com/samsung/android/biometrics/app/setting/face/FaceEnrollActivity$5.smali
---- a/smali/com/samsung/android/biometrics/app/setting/face/FaceEnrollActivity$5.smali
-+++ b/smali/com/samsung/android/biometrics/app/setting/face/FaceEnrollActivity$5.smali
+diff --git a/smali/com/samsung/android/biometrics/app/setting/face/FaceEnrollActivity$6.smali b/smali/com/samsung/android/biometrics/app/setting/face/FaceEnrollActivity$6.smali
+--- a/smali/com/samsung/android/biometrics/app/setting/face/FaceEnrollActivity$6.smali
++++ b/smali/com/samsung/android/biometrics/app/setting/face/FaceEnrollActivity$6.smali
 @@ -131,4 +131,32 @@
  .method public final onEnrollmentFrame(ILjava/lang/CharSequence;Landroid/hardware/face/FaceEnrollCell;IFFF)V
      .locals 16
@@ -34,7 +34,7 @@ diff --git a/smali/com/samsung/android/biometrics/app/setting/face/FaceEnrollAct
 +
 +    :goto_vendor_norm_done
      move-object/from16 v0, p0
-@@ -733,6 +761,15 @@
+@@ -738,6 +766,15 @@
          :pswitch_6
          :pswitch_0
      .end packed-switch

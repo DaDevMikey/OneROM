@@ -102,7 +102,7 @@ PREPARE_ONEUI_95_DONOR()
     local donor_dir="${ONEUI95_DONOR_DIR:-$ODIN_DIR/SM-S948B_OXM}"
     local cached_dir="$ODIN_DIR/SM-S948B_OXM"
     local extracted="$FW_DIR/SM-S948B_OXM/.extracted"
-    local version="S948BXXU6ZZKN"
+    local version="S948BXXU6ZZKU"
     local file destination pattern
     local files=()
 
@@ -119,7 +119,7 @@ PREPARE_ONEUI_95_DONOR()
         echo "Set ONEUI95_DONOR_DIR to the directory containing the $version Odin files." >&2
         return 1
     fi
-    for pattern in "AP_${version}*.tar.md5" "BL_${version}*.tar.md5" "CSC_OXM_S948BOXM6ZZKN*.tar.md5"; do
+    for pattern in "AP_${version}*.tar.md5" "BL_${version}*.tar.md5" "CSC_OXM_S948BOXM6ZZKU*.tar.md5"; do
         mapfile -t files < <(find "$donor_dir" -maxdepth 1 \( -type f -o -type l \) -name "$pattern" -print)
         if [ "${#files[@]}" -ne 1 ] || [ ! -f "${files[0]}" ]; then
             echo "Error: expected exactly one readable $pattern in $donor_dir" >&2

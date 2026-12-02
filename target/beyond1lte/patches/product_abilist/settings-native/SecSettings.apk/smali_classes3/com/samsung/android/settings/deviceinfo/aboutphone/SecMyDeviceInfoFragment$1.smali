@@ -27,7 +27,7 @@
 
     invoke-direct {v0, p1}, Landroid/provider/SearchIndexableData;-><init>(Landroid/content/Context;)V
 
-    const v1, 0x7f1512d8
+    const v1, 0x7f154441
 
     invoke-virtual {p1, v1}, Landroid/content/Context;->getString(I)Ljava/lang/String;
 
@@ -35,7 +35,7 @@
 
     iput-object v1, v0, Lcom/android/settingslib/search/SearchIndexableRaw;->title:Ljava/lang/String;
 
-    const v1, 0x7f152b88
+    const v1, 0x7f152c47
 
     invoke-virtual {p1, v1}, Landroid/content/Context;->getString(I)Ljava/lang/String;
 
@@ -47,7 +47,7 @@
 
     iput-object v1, v0, Landroid/provider/SearchIndexableData;->key:Ljava/lang/String;
 
-    const v1, 0x7f151a5e
+    const v1, 0x7f151a82
 
     invoke-virtual {p1, v1}, Landroid/content/Context;->getString(I)Ljava/lang/String;
 

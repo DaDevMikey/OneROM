@@ -2,12 +2,12 @@ Subject: [PATCH] Preserve software display size across boot
 
 --- a/smali_classes2/com/android/server/wm/DisplayContent.smali
 +++ b/smali_classes2/com/android/server/wm/DisplayContent.smali
-@@ -3209,7 +3209,7 @@
-     :cond_24
+@@ -3210,7 +3210,7 @@
+     :cond_26
      sget-boolean v2, Lcom/samsung/android/rune/CoreRune;->FW_MULTI_RESOLUTION_POLICY:Z
  
--    if-eqz v2, :cond_26
-+    goto :cond_26
+-    if-eqz v2, :cond_28
++    goto :cond_28
  
      iget-object v0, v0, Lcom/android/server/wm/WindowManagerService;->mDisplayManagerInternal:Landroid/hardware/display/DisplayManagerInternal;
  

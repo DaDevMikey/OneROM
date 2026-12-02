@@ -46,15 +46,7 @@
     .line 300
     iget-object p1, p0, Lcom/android/settings/OneROMHelper$9;->val$context:Landroid/content/Context;
 
-    const-string v0, "OneROM Developer: Mikey (DaDevMikey)"
-
-    const/4 v1, 0x0
-
-    invoke-static {p1, v0, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
-
-    move-result-object p1
-
-    invoke-virtual {p1}, Landroid/widget/Toast;->show()V
+    invoke-static {p1}, Lcom/android/settings/OneROMExtras;->showCreditsDialog(Landroid/content/Context;)V
 
     .line 301
     const/4 p1, 0x1

@@ -82,10 +82,11 @@ def patch_sdhms(apk_path: Path, work_dir: Path):
     with zipfile.ZipFile(apk_path, "r") as z:
         dex = bytearray(z.read("classes.dex"))
 
-    code_off = find_method_code_off(dex, "Lo5/b1;", "M")
+    code_off = find_method_code_off(dex, "Lo5/c1;", "M")
     if code_off is None:
-        print("[*] Falling back to default offset 0x1719c8 for Lo5/b1;->M")
-        code_off = 0x1719c8
+        code_off = find_method_code_off(dex, "Lo5/b1;", "M")
+    if code_off is None:
+        raise RuntimeError("Could not locate SSRM Warning method M in SDHMS classes.dex")
 
     registers_size, ins_size, outs_size, tries_size, debug_info_off, insns_size = struct.unpack_from("<HHHHII", dex, code_off)
     print(f"[*] Method M code_off=0x{code_off:x}, insns_size={insns_size}, registers_size={registers_size}")

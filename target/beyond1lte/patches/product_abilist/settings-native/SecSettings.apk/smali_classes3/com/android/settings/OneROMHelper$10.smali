@@ -46,7 +46,7 @@
     .line 307
     iget-object p1, p0, Lcom/android/settings/OneROMHelper$10;->val$context:Landroid/content/Context;
 
-    invoke-static {p1}, Lcom/android/settings/OneROMHelper;->showChangelog(Landroid/content/Context;)V
+    invoke-static {p1}, Lcom/android/settings/OneROMExtras;->onBuildDateClick(Landroid/content/Context;)V
 
     .line 308
     const/4 p1, 0x1

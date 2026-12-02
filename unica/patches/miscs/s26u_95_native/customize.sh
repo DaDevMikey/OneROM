@@ -2,7 +2,7 @@ MODEL=$(echo -n "$TARGET_FIRMWARE" | cut -d "/" -f 1)
 REGION=$(echo -n "$TARGET_FIRMWARE" | cut -d "/" -f 2)
 
 # Set build ID & OneROM Zeta 9.5 branding
-SET_PROP "system" "ro.build.display.id" "OneROM Zeta 9.5 ($TARGET_CODENAME)"
+SET_PROP "system" "ro.build.display.id" "OneROM Zeta $ROM_VERSION ($TARGET_CODENAME)"
 SET_PROP "system" "ro.onerom.version" "$ROM_VERSION"
 SET_PROP "system" "ro.onerom.channel" "testing"
 SET_PROP "system" "ro.onerom.version.status" "testing"

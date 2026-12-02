@@ -188,7 +188,7 @@ def prepare(module, decoded):
         rep = (
             r"\1    .locals 2\n"
             r'    const-string v0, "ro.build.display.id"\n'
-            r'    const-string v1, "OneROM Zeta 9.5 (S948BXXU6ZZKN)"\n'
+            r'    const-string v1, "OneROM Zeta 9.5.0.2 (S948BXXU6ZZKU)"\n'
             r"    invoke-static {v0, v1}, Landroid/os/SemSystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;\n"
             r"    move-result-object v0\n"
             r"    return-object v0\n\3"
@@ -322,6 +322,12 @@ def prepare(module, decoded):
                 body = m.group(2)
                 return m.group(1) + "    :try_start_write\n" + body + "\n    :try_end_write\n    .catch Ljava/lang/Throwable; {:try_start_write .. :try_end_write} :catch_write\n\n    :catch_write\n    return-void\n" + m.group(3)
             source, _ = re.subn(pat2, rep2, source, flags=re.S)
+
+            pat3 = r"(\.method public final updateLogpersistValues\(\)V\n)(.*?)(\.end method)"
+            def rep3(m):
+                body = m.group(2)
+                return m.group(1) + "    :try_start_update\n" + body + "\n    :try_end_update\n    .catch Ljava/lang/Throwable; {:try_start_update .. :try_end_update} :catch_update\n\n    :catch_update\n    return-void\n" + m.group(3)
+            source, _ = re.subn(pat3, rep3, source, flags=re.S)
             controller_path.write_text(source, encoding="utf-8")
             print("  + Patched AbstractLogpersistPreferenceController.smali (Developer Settings crash fix)")
 

@@ -138,15 +138,11 @@
 
     .line 185
     if-eqz p3, :cond_1a
-
     const/4 p3, 0x1
-
-    goto :goto_1b
-
+    goto :goto_set_checked
     :cond_1a
     const/4 p3, 0x0
-
-    :goto_1b
+    :goto_set_checked
     invoke-virtual {v0, p3}, Landroidx/preference/SecSwitchPreference;->setChecked(Z)V
 
     .line 186
@@ -161,212 +157,6 @@
 
     .line 195
     return-object v0
-.end method
-
-.method public static applyBixbyCustomization(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
-    .registers 11
-
-    if-eqz p0, :cond_b8
-
-    if-eqz p1, :cond_b8
-
-    if-nez p2, :cond_7
-
-    return-void
-
-    :cond_7
-    const/4 v0, 0x3
-
-    const-string v1, "onerom_bixby_double_action"
-
-    invoke-virtual {v1, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v1
-
-    if-eqz v1, :cond_13
-
-    const/16 v0, 0x8
-
-    goto :goto_1c
-
-    :cond_13
-    const-string v1, "onerom_bixby_hold_action"
-
-    invoke-virtual {v1, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v1
-
-    if-eqz v1, :cond_1c
-
-    const/4 v0, 0x4
-
-    :cond_1c
-    :goto_1c
-    const-string v1, "Voice assistant"
-
-    invoke-virtual {v1, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v1
-
-    if-eqz v1, :cond_28
-
-    const-string/jumbo v1, "voice"
-
-    goto :goto_57
-
-    :cond_28
-    const-string v1, "Camera"
-
-    invoke-virtual {v1, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v1
-
-    if-eqz v1, :cond_33
-
-    const-string v1, "camera"
-
-    goto :goto_57
-
-    :cond_33
-    const-string v1, "Flashlight"
-
-    invoke-virtual {v1, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v1
-
-    if-eqz v1, :cond_3f
-
-    const-string/jumbo v1, "torch"
-
-    goto :goto_57
-
-    :cond_3f
-    const-string v1, "Screenshot"
-
-    invoke-virtual {v1, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v1
-
-    if-eqz v1, :cond_4a
-
-    const-string v1, "screenshot"
-
-    goto :goto_57
-
-    :cond_4a
-    const-string v1, "Power menu"
-
-    invoke-virtual {v1, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v1
-
-    if-eqz v1, :cond_55
-
-    const-string v1, "power"
-
-    goto :goto_57
-
-    :cond_55
-    const-string v1, "none"
-
-    :goto_57
-    :try_start_57
-    invoke-static {}, Landroid/view/WindowManagerGlobal;->getWindowManagerService()Landroid/view/IWindowManager;
-
-    move-result-object v6
-
-    if-eqz v6, :cond_b8
-
-    const/16 v2, 0x44f
-
-    const/16 v3, 0x3f7
-
-    invoke-interface {v6, v2, v0, v3}, Landroid/view/IWindowManager;->removeKeyCustomizationInfo(III)V
-
-    const/16 v3, 0x437
-
-    invoke-interface {v6, v2, v0, v3}, Landroid/view/IWindowManager;->removeKeyCustomizationInfo(III)V
-
-    const-string v2, "none"
-
-    invoke-virtual {v2, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v2
-
-    if-nez v2, :cond_ad
-
-    new-instance v7, Landroid/content/Intent;
-
-    invoke-direct {v7}, Landroid/content/Intent;-><init>()V
-
-    const-string v2, "com.android.settings"
-
-    const-string v3, "io.mesalabs.unica.BixbyKeyActionActivity"
-
-    invoke-virtual {v7, v2, v3}, Landroid/content/Intent;->setClassName(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
-
-    const-string v2, "onerom_action"
-
-    invoke-virtual {v7, v2, v1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
-
-    const v1, 0x10810000
-
-    invoke-virtual {v7, v1}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
-
-    move v1, v0
-
-    new-instance v0, Lcom/samsung/android/view/SemWindowManager$KeyCustomizationInfo;
-
-    const/16 v2, 0x44f
-
-    const/16 v3, 0x3f7
-
-    const/4 v4, 0x1
-
-    move-object v5, v7
-
-    invoke-direct/range {v0 .. v5}, Lcom/samsung/android/view/SemWindowManager$KeyCustomizationInfo;-><init>(IIIILandroid/content/Intent;)V
-
-    const-string v2, "com.android.settings"
-
-    iput-object v2, v0, Lcom/samsung/android/view/SemWindowManager$KeyCustomizationInfo;->ownerPackage:Ljava/lang/String;
-
-    invoke-interface {v6, v0}, Landroid/view/IWindowManager;->putKeyCustomizationInfo(Lcom/samsung/android/view/SemWindowManager$KeyCustomizationInfo;)V
-
-    new-instance v0, Lcom/samsung/android/view/SemWindowManager$KeyCustomizationInfo;
-
-    const/16 v2, 0x44f
-
-    const/16 v3, 0x437
-
-    const/4 v4, 0x1
-
-    move-object v5, v7
-
-    invoke-direct/range {v0 .. v5}, Lcom/samsung/android/view/SemWindowManager$KeyCustomizationInfo;-><init>(IIIILandroid/content/Intent;)V
-
-    const-string v2, "com.android.settings"
-
-    iput-object v2, v0, Lcom/samsung/android/view/SemWindowManager$KeyCustomizationInfo;->ownerPackage:Ljava/lang/String;
-
-    invoke-interface {v6, v0}, Landroid/view/IWindowManager;->putKeyCustomizationInfo(Lcom/samsung/android/view/SemWindowManager$KeyCustomizationInfo;)V
-
-    :cond_ad
-    invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
-
-    move-result-object v0
-
-    const-string/jumbo v1, "xcover_top_key_on_lockscreen"
-
-    const/4 v2, 0x1
-
-    invoke-static {v0, v1, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
-    :try_end_b8
-    .catch Ljava/lang/Throwable; {:try_start_57 .. :try_end_b8} :catch_b8
-
-    :catch_b8
-    :cond_b8
-    return-void
 .end method
 
 .method public static buildExtraScreen(Landroidx/preference/PreferenceFragmentCompat;)V
@@ -433,7 +223,7 @@
 
     const/4 v5, 0x1
 
-    const-string/jumbo v2, "unica_secure_ss"
+    const-string v2, "unica_secure_ss"
 
     const-string v3, "Allow secure screenshots"
 
@@ -442,7 +232,7 @@
     .line 587
     const-string v4, "Prevent applications from detecting captured screenshots"
 
-    const-string/jumbo v2, "unica_ss_detection"
+    const-string v2, "unica_ss_detection"
 
     const-string v3, "Screenshot detection bypass"
 
@@ -458,7 +248,7 @@
     .line 590
     const-string v4, "Allow installing older package versions over newer ones"
 
-    const-string/jumbo v2, "unica_allow_downgrade"
+    const-string v2, "unica_allow_downgrade"
 
     const-string v3, "Allow app downgrade"
 
@@ -467,7 +257,7 @@
     .line 591
     const-string v4, "Allow installing apps targeting legacy Android SDK versions"
 
-    const-string/jumbo v2, "unica_allow_sdkbypass"
+    const-string v2, "unica_allow_sdkbypass"
 
     const-string v3, "App target SDK bypass"
 
@@ -476,7 +266,7 @@
     .line 592
     const-string v4, "Bypass Samsung App Security verification checks"
 
-    const-string/jumbo v2, "unica_asks"
+    const-string v2, "unica_asks"
 
     const-string v3, "Bypass Samsung ASKS"
 
@@ -485,7 +275,7 @@
     .line 593
     const-string v4, "Spoof Pixel XL for unlimited full-resolution backup"
 
-    const-string/jumbo v2, "unica_gphotos"
+    const-string v2, "unica_gphotos"
 
     const-string v3, "Google Photos Unlimited"
 
@@ -494,7 +284,7 @@
     .line 594
     const-string v4, "Unlock 90/120 FPS options in supported gaming titles"
 
-    const-string/jumbo v2, "unica_games_spoof"
+    const-string v2, "unica_games_spoof"
 
     const-string v3, "Unlock high FPS in games"
 
@@ -652,11 +442,11 @@
     move-result-object p0
 
     .line 233
-    if-eqz v1, :cond_1be
+    if-eqz v1, :cond_1c2
 
     if-nez p0, :cond_11
 
-    goto/16 :goto_1be
+    goto/16 :goto_1c2
 
     .line 235
     :cond_11
@@ -727,7 +517,7 @@
 
     const/16 v2, 0x4e
 
-    const-string v3, ""
+    const-string v3, "OneROM Zeta 9.5"
 
     const/4 v4, 0x0
 
@@ -911,22 +701,22 @@
     move-result v3
 
     .line 293
-    if-eqz v3, :cond_f7
+    if-eqz v3, :cond_fb
 
     .line 294
     :try_start_f2
     invoke-virtual {v0, v3}, Landroidx/preference/Preference;->setWidgetLayoutResource(I)V
-    :try_end_f5
-    .catch Ljava/lang/Exception; {:try_start_f2 .. :try_end_f5} :catch_f6
+    :try_end_f9
+    .catch Ljava/lang/Exception; {:try_start_f2 .. :try_end_f9} :catch_fa
 
-    goto :goto_f7
+    goto :goto_fb
 
-    :catch_f6
+    :catch_fa
     move-exception v3
 
     .line 297
-    :cond_f7
-    :goto_f7
+    :cond_fb
+    :goto_fb
     new-instance v6, Lcom/android/settings/OneROMHelper$9;
 
     invoke-direct {v6, v1}, Lcom/android/settings/OneROMHelper$9;-><init>(Landroid/content/Context;)V
@@ -935,7 +725,7 @@
 
     const-string v4, "Developer"
 
-    const-string v5, "@DaManMikey"
+    const-string v5, "@DaDevMikey"
 
     move-object v10, v2
 
@@ -960,7 +750,9 @@
 
     const-string v4, "Build date"
 
-    const-string v5, "November 19, 2026"
+    invoke-static {}, Lcom/android/settings/OneROMExtras;->getBuildDate()Ljava/lang/String;
+
+    move-result-object v5
 
     move-object v10, v2
 
@@ -1132,8 +924,8 @@
     .line 330
     nop
 
-    :goto_1a7
-    if-ge v8, v0, :cond_1bd
+    :goto_1ab
+    if-ge v8, v0, :cond_1c1
 
     aget-object v2, v1, v8
 
@@ -1142,7 +934,7 @@
 
     move-result v3
 
-    if-eqz v3, :cond_1ba
+    if-eqz v3, :cond_1be
 
     .line 332
     invoke-interface {v7, v2}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
@@ -1154,18 +946,18 @@
     invoke-virtual {p0, v2}, Landroidx/preference/PreferenceCategory;->addPreference(Landroidx/preference/Preference;)Z
 
     .line 330
-    :cond_1ba
+    :cond_1be
     add-int/lit8 v8, v8, 0x1
 
-    goto :goto_1a7
+    goto :goto_1ab
 
     .line 335
-    :cond_1bd
+    :cond_1c1
     return-void
 
     .line 233
-    :cond_1be
-    :goto_1be
+    :cond_1c2
+    :goto_1c2
     return-void
 .end method
 
@@ -1278,7 +1070,7 @@
     .line 553
     const-string v4, "Spoof hardware attestation keybox"
 
-    const-string/jumbo v2, "unica_keybox"
+    const-string v2, "unica_keybox"
 
     const-string v3, "Keybox attestation spoofing"
 
@@ -1289,7 +1081,7 @@
 
     invoke-direct {v5, v1}, Lcom/android/settings/OneROMHelper$23;-><init>(Landroid/content/Context;)V
 
-    const-string/jumbo v2, "unica_keybox_load"
+    const-string v2, "unica_keybox_load"
 
     const-string v3, "Load keybox file"
 
@@ -1302,7 +1094,7 @@
 
     invoke-direct {v5, v1}, Lcom/android/settings/OneROMHelper$24;-><init>(Landroid/content/Context;)V
 
-    const-string/jumbo v2, "unica_keybox_clear"
+    const-string v2, "unica_keybox_clear"
 
     const-string v3, "Clear keybox"
 
@@ -1315,7 +1107,7 @@
 
     const/4 v5, 0x1
 
-    const-string/jumbo v2, "unica_pif"
+    const-string v2, "unica_pif"
 
     const-string v3, "Play Integrity fix (PIF)"
 
@@ -1326,7 +1118,7 @@
 
     const/4 v5, 0x0
 
-    const-string/jumbo v2, "unica_hide_dev"
+    const-string v2, "unica_hide_dev"
 
     const-string v3, "Hide developer status"
 
@@ -1491,27 +1283,27 @@
 
     aput-object v4, p0, v3
 
-    if-ltz v2, :cond_a3
+    if-ltz v2, :anim_default
 
     const/4 v3, 0x4
 
-    if-ge v2, v3, :cond_a3
+    if-ge v2, v3, :anim_default
 
     aget-object v4, p0, v2
 
-    goto :goto_a6
+    goto :goto_anim_done
 
-    :cond_a3
+    :anim_default
     const/4 v2, 0x1
 
     aget-object v4, p0, v2
 
-    :goto_a6
+    :goto_anim_done
     new-instance v5, Lcom/android/settings/OneROMHelper$22;
 
     invoke-direct {v5, v1, p0}, Lcom/android/settings/OneROMHelper$22;-><init>(Landroid/content/Context;[Ljava/lang/String;)V
 
-    const-string/jumbo v2, "unica_launcher_anim_type"
+    const-string v2, "unica_launcher_anim_type"
 
     const-string v3, "Launcher animation type"
 
@@ -1617,11 +1409,11 @@
 
     invoke-direct {v6, v1}, Lcom/android/settings/OneROMHelper$11;-><init>(Landroid/content/Context;)V
 
-    const/16 v2, 0x82
+    const/16 v2, 0x96
 
-    const-string v3, ""
+    const-string v3, "OneROM Zeta 9.5"
 
-    const-string v4, "Android 17 QPR2 \u2022 Exynos 9820 \u2022 OneKERNEL+ 9.5"
+    const-string v4, "Android 17 QPR2 \u2022 Exynos 9820 \u2022 OneKernel-9.5"
 
     const/4 v5, 0x1
 
@@ -1635,7 +1427,7 @@
     invoke-direct {v2, v1, v0}, Lcom/android/settingslib/widget/LayoutPreference;-><init>(Landroid/content/Context;Landroid/view/View;)V
 
     .line 359
-    const-string/jumbo v0, "unica_banner_header"
+    const-string v0, "unica_banner_header"
 
     invoke-virtual {v2, v0}, Lcom/android/settingslib/widget/LayoutPreference;->setKey(Ljava/lang/String;)V
 
@@ -1671,11 +1463,11 @@
 
     invoke-direct {v5, v1}, Lcom/android/settings/OneROMHelper$13;-><init>(Landroid/content/Context;)V
 
-    const-string/jumbo v2, "unica_rom_version"
+    const-string v2, "unica_rom_version"
 
     const-string v3, "ROM version"
 
-    const-string v4, "Zeta 9.5.0.1"
+    const-string v4, "Zeta 9.5.0.2"
 
     invoke-static/range {v0 .. v5}, Lcom/android/settings/OneROMHelper;->addPreference(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroidx/preference/Preference$OnPreferenceClickListener;)Landroidx/preference/Preference;
 
@@ -1744,14 +1536,14 @@
     invoke-virtual {v3, v5}, Landroidx/preference/SecSwitchPreference;->setSummary(Ljava/lang/CharSequence;)V
 
     .line 390
-    if-eqz v2, :cond_a3
+    if-eqz v2, :cond_a1
 
-    goto :goto_a4
+    goto :goto_a2
 
-    :cond_a3
+    :cond_a1
     const/4 v6, 0x0
 
-    :goto_a4
+    :goto_a2
     invoke-virtual {v3, v6}, Landroidx/preference/SecSwitchPreference;->setChecked(Z)V
 
     .line 391
@@ -1796,7 +1588,7 @@
 
     invoke-direct {v6, v1}, Lcom/android/settings/OneROMHelper$17;-><init>(Landroid/content/Context;)V
 
-    const-string/jumbo v3, "unica_ui_settings"
+    const-string v3, "unica_ui_settings"
 
     const-string v4, "UI"
 
@@ -1834,31 +1626,31 @@
     move-result v0
 
     .line 432
-    if-eqz v0, :cond_fe
+    if-eqz v0, :cond_fb
 
     .line 433
-    :try_start_f5
+    :try_start_f2
     invoke-virtual {v1, v0}, Landroid/content/Context;->getDrawable(I)Landroid/graphics/drawable/Drawable;
 
     move-result-object v0
 
     invoke-virtual {p0, v0}, Landroidx/preference/Preference;->setIcon(Landroid/graphics/drawable/Drawable;)V
-    :try_end_fc
-    .catch Ljava/lang/Exception; {:try_start_f5 .. :try_end_fc} :catch_fd
+    :try_end_f9
+    .catch Ljava/lang/Exception; {:try_start_f2 .. :try_end_f9} :catch_fa
 
-    goto :goto_fe
+    goto :goto_fb
 
-    :catch_fd
+    :catch_fa
     move-exception v0
 
     .line 436
-    :cond_fe
-    :goto_fe
+    :cond_fb
+    :goto_fb
     new-instance v6, Lcom/android/settings/OneROMHelper$18;
 
     invoke-direct {v6, v1}, Lcom/android/settings/OneROMHelper$18;-><init>(Landroid/content/Context;)V
 
-    const-string/jumbo v3, "unica_spoof_settings"
+    const-string v3, "unica_spoof_settings"
 
     const-string v4, "Spoofing"
 
@@ -1896,31 +1688,31 @@
     move-result v0
 
     .line 444
-    if-eqz v0, :cond_12d
+    if-eqz v0, :cond_129
 
     .line 445
-    :try_start_124
+    :try_start_120
     invoke-virtual {v1, v0}, Landroid/content/Context;->getDrawable(I)Landroid/graphics/drawable/Drawable;
 
     move-result-object v0
 
     invoke-virtual {p0, v0}, Landroidx/preference/Preference;->setIcon(Landroid/graphics/drawable/Drawable;)V
-    :try_end_12b
-    .catch Ljava/lang/Exception; {:try_start_124 .. :try_end_12b} :catch_12c
+    :try_end_127
+    .catch Ljava/lang/Exception; {:try_start_120 .. :try_end_127} :catch_128
 
-    goto :goto_12d
+    goto :goto_129
 
-    :catch_12c
+    :catch_128
     move-exception v0
 
     .line 448
-    :cond_12d
-    :goto_12d
+    :cond_129
+    :goto_129
     new-instance v6, Lcom/android/settings/OneROMHelper$19;
 
     invoke-direct {v6, v1}, Lcom/android/settings/OneROMHelper$19;-><init>(Landroid/content/Context;)V
 
-    const-string/jumbo v3, "unica_extra_settings"
+    const-string v3, "unica_extra_settings"
 
     const-string v4, "Extra"
 
@@ -1954,26 +1746,26 @@
     move-result v0
 
     .line 456
-    if-eqz v0, :cond_15a
+    if-eqz v0, :cond_155
 
     .line 457
-    :try_start_151
+    :try_start_14c
     invoke-virtual {v1, v0}, Landroid/content/Context;->getDrawable(I)Landroid/graphics/drawable/Drawable;
 
     move-result-object v0
 
     invoke-virtual {p0, v0}, Landroidx/preference/Preference;->setIcon(Landroid/graphics/drawable/Drawable;)V
-    :try_end_158
-    .catch Ljava/lang/Exception; {:try_start_151 .. :try_end_158} :catch_159
+    :try_end_153
+    .catch Ljava/lang/Exception; {:try_start_14c .. :try_end_153} :catch_154
 
-    goto :goto_15a
+    goto :goto_155
 
-    :catch_159
+    :catch_154
     move-exception v0
 
     .line 459
-    :cond_15a
-    :goto_15a
+    :cond_155
+    :goto_155
     return-void
 .end method
 
@@ -2098,7 +1890,7 @@
     invoke-virtual {v5, v7}, Landroid/widget/ImageView;->setScaleType(Landroid/widget/ImageView$ScaleType;)V
 
     .line 69
-    :try_start_6d
+    :try_start_wp
     invoke-static {v0}, Landroid/app/WallpaperManager;->getInstance(Landroid/content/Context;)Landroid/app/WallpaperManager;
 
     move-result-object v7
@@ -2107,28 +1899,27 @@
 
     move-result-object v7
 
-    if-eqz v7, :cond_7b
+    if-eqz v7, :cond_file_wp
 
     invoke-virtual {v5, v7}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    goto :goto_86
-    :try_end_7b
-    .catch Ljava/lang/Throwable; {:try_start_6d .. :try_end_7b} :catch_7b
+    goto :cond_78
 
-    :catch_7b
-    :cond_7b
+    :try_end_wp
+    .catch Ljava/lang/Throwable; {:try_start_wp .. :try_end_wp} :cond_file_wp
+
+    :cond_file_wp
     const-string v7, "/system/media/onerom_wallpaper.png"
 
     invoke-static {v7}, Landroid/graphics/BitmapFactory;->decodeFile(Ljava/lang/String;)Landroid/graphics/Bitmap;
 
     move-result-object v7
 
-    if-eqz v7, :cond_86
+    if-eqz v7, :cond_78
 
     invoke-virtual {v5, v7}, Landroid/widget/ImageView;->setImageBitmap(Landroid/graphics/Bitmap;)V
 
-    :cond_86
-    :goto_86
+    :cond_78
     invoke-virtual {v9, v5}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;)V
 
     .line 75
@@ -2178,7 +1969,7 @@
     .line 89
     const/high16 v8, 0x40800000    # 4.0f
 
-    if-eqz p4, :cond_fb
+    if-eqz p4, :cond_e0
 
     .line 90
     const-string v10, "/system/media/rom_logo.png"
@@ -2188,7 +1979,7 @@
     move-result-object v10
 
     .line 91
-    if-nez v10, :cond_c9
+    if-nez v10, :cond_bb
 
     .line 92
     const-string v10, "/system/media/unica_logo.webp"
@@ -2198,8 +1989,8 @@
     move-result-object v10
 
     .line 94
-    :cond_c9
-    if-eqz v10, :cond_fb
+    :cond_bb
+    if-eqz v10, :cond_e0
 
     .line 95
     new-instance v12, Landroid/widget/ImageView;
@@ -2253,14 +2044,14 @@
     invoke-virtual {v5, v12}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     .line 105
-    :cond_fb
+    :cond_e0
 
     .line 130
-    :cond_17a
+    :cond_15f
     invoke-virtual {v9, v5}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;)V
 
     .line 132
-    if-eqz v2, :cond_18d
+    if-eqz v2, :cond_172
 
     .line 133
     invoke-virtual {v9, v4}, Landroid/widget/FrameLayout;->setClickable(Z)V
@@ -2276,7 +2067,7 @@
     invoke-virtual {v9, v0}, Landroid/widget/FrameLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
     .line 143
-    :cond_18d
+    :cond_172
     return-object v9
 .end method
 
@@ -2299,7 +2090,7 @@
     if-eqz v0, :cond_11
 
     .line 703
-    const-string v0, "KernelSU Next v3.4.0 (33294) (12104)"
+    const-string v0, "KernelSU Next v3.4.2 (33355) (12140)"
     :try_end_f
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_f} :catch_10
 
@@ -2318,79 +2109,25 @@
     return-object v0
 .end method
 
-.method public static handleBixbyIntent(Landroid/app/Activity;)Z
-    .registers 4
-
-    const/4 v0, 0x0
-
-    if-nez p0, :cond_4
-
-    return v0
-
-    :cond_4
-    invoke-virtual {p0}, Landroid/app/Activity;->getIntent()Landroid/content/Intent;
-
-    move-result-object v1
-
-    if-nez v1, :cond_b
-
-    return v0
-
-    :cond_b
-    const-string v2, "onerom_action"
-
-    invoke-virtual {v1, v2}, Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v1
-
-    if-eqz v1, :cond_28
-
-    invoke-virtual {v1}, Ljava/lang/String;->isEmpty()Z
-
-    move-result v2
-
-    if-nez v2, :cond_28
-
-    const/4 v0, 0x1
-
-    :try_start_1a
-    invoke-virtual {p0, v0}, Landroid/app/Activity;->setShowWhenLocked(Z)V
-
-    invoke-virtual {p0}, Landroid/app/Activity;->getApplicationContext()Landroid/content/Context;
-
-    move-result-object v2
-
-    invoke-static {v2, v1}, Lio/mesalabs/unica/BixbyKeyActionActivity;->run(Landroid/content/Context;Ljava/lang/String;)V
-    :try_end_24
-    .catch Ljava/lang/Throwable; {:try_start_1a .. :try_end_24} :catch_24
-
-    :catch_24
-    invoke-virtual {p0}, Landroid/app/Activity;->finish()V
-
-    return v0
-
-    :cond_28
-    return v0
-.end method
-
 .method public static initAboutBanner(Landroidx/preference/PreferenceFragmentCompat;)V
     .registers 8
 
     return-void
 
     .line 205
+    :cond_10
     const-string v6, "onerom_about_banner"
 
     invoke-virtual {p0, v6}, Landroidx/preference/PreferenceScreen;->findPreference(Ljava/lang/CharSequence;)Landroidx/preference/Preference;
 
     move-result-object v1
 
-    if-eqz v1, :cond_a
+    if-eqz v1, :cond_19
 
     return-void
 
     .line 207
-    :cond_a
+    :cond_19
     new-instance v5, Lcom/android/settings/OneROMHelper$3;
 
     invoke-direct {v5, v0}, Lcom/android/settings/OneROMHelper$3;-><init>(Landroid/content/Context;)V
@@ -2439,6 +2176,8 @@
     return-void
 
     .line 203
+    :cond_45
+    :goto_45
     return-void
 .end method
 
@@ -2524,12 +2263,12 @@
     iput v2, v1, Lcom/android/settings/core/SubSettingLauncher$LaunchRequest;->mSourceMetricsCategory:I
 
     invoke-virtual {v0}, Lcom/android/settings/core/SubSettingLauncher;->launch()V
-    :try_end_15
-    .catch Ljava/lang/Exception; {:try_start_3 .. :try_end_15} :catch_16
+    :try_end_23
+    .catch Ljava/lang/Exception; {:try_start_3 .. :try_end_23} :catch_24
 
-    goto :goto_32
+    goto :goto_40
 
-    :catch_16
+    :catch_24
     move-exception p1
 
     new-instance p1, Ljava/lang/StringBuilder;
@@ -2558,7 +2297,7 @@
 
     invoke-virtual {p0}, Landroid/widget/Toast;->show()V
 
-    :goto_32
+    :goto_40
     return-void
 .end method
 
@@ -2734,7 +2473,7 @@
     move-result-object p0
 
     .line 655
-    const-string v0, "OneROM Zeta 9.5.0.1 (Android 17 QPR2)\nBuild: S948BXXU6ZZKN \u2022 Exynos 9820\nKernel: OneKernel-9.5+ (Linux 4.14.336)\n\nChanges in Zeta 9.5:\n\u2022 One UI 9.5 ported to Galaxy S10 / S10+\n\u2022 Re-engineered Camera stack for S10 sensors\n\u2022 Full camera preview & viewfinder restored\n\u2022 Samsung One UI corner display cutout padding\n\u2022 Dynamic WQHD+ resolution lock (3040x1440)\n\u2022 Complete OneROM Settings mod restored\n\u2022 Authentic Software information categories\n\u2022 Battery Health (BSOH) & cycle count reporting\n\u2022 SSRM and internal build warning popups suppressed\n\u2022 S Pen hardware configuration stripped\n\u2022 Privacy masking: IMEI and Serial masked\n\u2022 Physical Bixby key mapping & actions\n\u2022 Cached App Freezer enabled"
+    const-string v0, "OneROM Zeta 9.5.0.2 (Android 17 QPR2)\nBuild: S948BXXU6ZZKU \u2022 Exynos 9820\nKernel: OneKernel-9.5 (Linux 4.14.356)\n\nChanges in Zeta 9.5.0.2:\n\u2022 Rebased onto S26 Ultra Beta 2 (S948BXXU6ZZKU)\n\u2022 Fixed KnoxGuard lockscreen block & SystemUI VerifyError\n\u2022 Fixed Settings, Display, NFC & Developer Options crashes\n\u2022 Fixed Camera top quick-settings cutout alignment\n\u2022 Fixed About phone relative links & Software info layout\n\u2022 Full S10 Face Unlock, Fingerprint, Quick Share & Hotspot"
 
     invoke-virtual {p0, v0}, Landroid/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
@@ -2782,53 +2521,6 @@
     invoke-virtual {p0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
 
     .line 755
-    return-void
-.end method
-
-.method public static showRebootDialog(Landroid/content/Context;)V
-    .registers 5
-
-    if-nez p0, :cond_3
-
-    return-void
-
-    :cond_3
-    const/4 v0, 0x4
-
-    new-array v1, v0, [Ljava/lang/String;
-
-    const/4 v2, 0x0
-
-    const-string v3, "Reboot"
-
-    aput-object v3, v1, v2
-
-    const/4 v2, 0x1
-
-    const-string v3, "Quick Reboot"
-
-    aput-object v3, v1, v2
-
-    const/4 v2, 0x2
-
-    const-string v3, "Recovery"
-
-    aput-object v3, v1, v2
-
-    const/4 v2, 0x3
-
-    const-string v3, "Download"
-
-    aput-object v3, v1, v2
-
-    new-instance v0, Lcom/android/settings/OneROMHelper$RebootCallback;
-
-    invoke-direct {v0, p0}, Lcom/android/settings/OneROMHelper$RebootCallback;-><init>(Landroid/content/Context;)V
-
-    const-string v2, "Reboot options"
-
-    invoke-static {p0, v2, v1, v0}, Lcom/android/settings/OneROMHelper;->showChoiceDialog(Landroid/content/Context;Ljava/lang/String;[Ljava/lang/String;Lcom/android/settings/OneROMHelper$DialogCallback;)V
-
     return-void
 .end method
 
@@ -2882,5 +2574,228 @@
     invoke-virtual {p0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
 
     .line 741
+    return-void
+.end method
+
+.method public static showRebootDialog(Landroid/content/Context;)V
+    .registers 5
+
+    if-nez p0, :cond_0
+    return-void
+
+    :cond_0
+    const/4 v0, 0x4
+    new-array v1, v0, [Ljava/lang/String;
+    const/4 v2, 0x0
+    const-string v3, "Reboot"
+    aput-object v3, v1, v2
+    const/4 v2, 0x1
+    const-string v3, "Quick Reboot"
+    aput-object v3, v1, v2
+    const/4 v2, 0x2
+    const-string v3, "Recovery"
+    aput-object v3, v1, v2
+    const/4 v2, 0x3
+    const-string v3, "Download"
+    aput-object v3, v1, v2
+
+    new-instance v0, Lcom/android/settings/OneROMHelper$RebootCallback;
+    invoke-direct {v0, p0}, Lcom/android/settings/OneROMHelper$RebootCallback;-><init>(Landroid/content/Context;)V
+
+    const-string v2, "Reboot options"
+    invoke-static {p0, v2, v1, v0}, Lcom/android/settings/OneROMHelper;->showChoiceDialog(Landroid/content/Context;Ljava/lang/String;[Ljava/lang/String;Lcom/android/settings/OneROMHelper$DialogCallback;)V
+    return-void
+.end method
+
+
+.method public static handleBixbyIntent(Landroid/app/Activity;)Z
+    .registers 4
+
+    const/4 v0, 0x0
+
+    if-nez p0, :cond_null
+
+    return v0
+
+    :cond_null
+    invoke-virtual {p0}, Landroid/app/Activity;->getIntent()Landroid/content/Intent;
+
+    move-result-object v1
+
+    if-nez v1, :cond_no_intent
+
+    return v0
+
+    :cond_no_intent
+    const-string v2, "onerom_action"
+
+    invoke-virtual {v1, v2}, Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_ret_false
+
+    invoke-virtual {v1}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v2
+
+    if-nez v2, :cond_ret_false
+
+    const/4 v0, 0x1
+
+    :try_start_bixby
+    invoke-virtual {p0, v0}, Landroid/app/Activity;->setShowWhenLocked(Z)V
+
+    invoke-virtual {p0}, Landroid/app/Activity;->getApplicationContext()Landroid/content/Context;
+
+    move-result-object v2
+
+    invoke-static {v2, v1}, Lio/mesalabs/unica/BixbyKeyActionActivity;->run(Landroid/content/Context;Ljava/lang/String;)V
+    :try_end_bixby
+    .catch Ljava/lang/Throwable; {:try_start_bixby .. :try_end_bixby} :catch_bixby
+
+    :catch_bixby
+    invoke-virtual {p0}, Landroid/app/Activity;->finish()V
+
+    return v0
+
+    :cond_ret_false
+    return v0
+.end method
+
+.method public static applyBixbyCustomization(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
+    .locals 8
+
+    if-eqz p0, :cond_exit
+    if-eqz p1, :cond_exit
+    if-nez p2, :cond_check_key
+
+    return-void
+
+    :cond_check_key
+    const/4 v0, 0x3
+
+    const-string v1, "onerom_bixby_double_action"
+    invoke-virtual {v1, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v1
+    if-eqz v1, :cond_check_hold
+
+    const/16 v0, 0x8
+    goto :goto_key_done
+
+    :cond_check_hold
+    const-string v1, "onerom_bixby_hold_action"
+    invoke-virtual {v1, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v1
+    if-eqz v1, :cond_goto_key_done
+
+    const/4 v0, 0x4
+
+    :cond_goto_key_done
+    :goto_key_done
+
+    const-string v1, "Voice assistant"
+    invoke-virtual {v1, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v1
+    if-eqz v1, :cond_c_cam
+    const-string v1, "voice"
+    goto :goto_action_done
+
+    :cond_c_cam
+    const-string v1, "Camera"
+    invoke-virtual {v1, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v1
+    if-eqz v1, :cond_c_torch
+    const-string v1, "camera"
+    goto :goto_action_done
+
+    :cond_c_torch
+    const-string v1, "Flashlight"
+    invoke-virtual {v1, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v1
+    if-eqz v1, :cond_c_ss
+    const-string v1, "torch"
+    goto :goto_action_done
+
+    :cond_c_ss
+    const-string v1, "Screenshot"
+    invoke-virtual {v1, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v1
+    if-eqz v1, :cond_c_power
+    const-string v1, "screenshot"
+    goto :goto_action_done
+
+    :cond_c_power
+    const-string v1, "Power menu"
+    invoke-virtual {v1, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v1
+    if-eqz v1, :cond_c_none
+    const-string v1, "power"
+    goto :goto_action_done
+
+    :cond_c_none
+    const-string v1, "none"
+
+    :goto_action_done
+
+    :try_start_reg
+    invoke-static {}, Landroid/view/WindowManagerGlobal;->getWindowManagerService()Landroid/view/IWindowManager;
+    move-result-object v6
+
+    if-eqz v6, :cond_exit
+
+    const/16 v2, 0x44f
+    const/16 v3, 0x3f7
+    invoke-interface {v6, v2, v0, v3}, Landroid/view/IWindowManager;->removeKeyCustomizationInfo(III)V
+
+    const/16 v3, 0x437
+    invoke-interface {v6, v2, v0, v3}, Landroid/view/IWindowManager;->removeKeyCustomizationInfo(III)V
+
+    const-string v2, "none"
+    invoke-virtual {v2, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v2
+    if-nez v2, :cond_skip_put
+
+    new-instance v7, Landroid/content/Intent;
+    invoke-direct {v7}, Landroid/content/Intent;-><init>()V
+    const-string v2, "com.android.settings"
+    const-string v3, "io.mesalabs.unica.BixbyKeyActionActivity"
+    invoke-virtual {v7, v2, v3}, Landroid/content/Intent;->setClassName(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+    const-string v2, "onerom_action"
+    invoke-virtual {v7, v2, v1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+    const v1, 0x10810000
+    invoke-virtual {v7, v1}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
+
+    move v1, v0
+    new-instance v0, Lcom/samsung/android/view/SemWindowManager$KeyCustomizationInfo;
+    const/16 v2, 0x44f
+    const/16 v3, 0x3f7
+    const/4 v4, 0x1
+    move-object v5, v7
+    invoke-direct/range {v0 .. v5}, Lcom/samsung/android/view/SemWindowManager$KeyCustomizationInfo;-><init>(IIIILandroid/content/Intent;)V
+    const-string v2, "com.android.settings"
+    iput-object v2, v0, Lcom/samsung/android/view/SemWindowManager$KeyCustomizationInfo;->ownerPackage:Ljava/lang/String;
+    invoke-interface {v6, v0}, Landroid/view/IWindowManager;->putKeyCustomizationInfo(Lcom/samsung/android/view/SemWindowManager$KeyCustomizationInfo;)V
+
+    new-instance v0, Lcom/samsung/android/view/SemWindowManager$KeyCustomizationInfo;
+    const/16 v2, 0x44f
+    const/16 v3, 0x437
+    const/4 v4, 0x1
+    move-object v5, v7
+    invoke-direct/range {v0 .. v5}, Lcom/samsung/android/view/SemWindowManager$KeyCustomizationInfo;-><init>(IIIILandroid/content/Intent;)V
+    const-string v2, "com.android.settings"
+    iput-object v2, v0, Lcom/samsung/android/view/SemWindowManager$KeyCustomizationInfo;->ownerPackage:Ljava/lang/String;
+    invoke-interface {v6, v0}, Landroid/view/IWindowManager;->putKeyCustomizationInfo(Lcom/samsung/android/view/SemWindowManager$KeyCustomizationInfo;)V
+
+    :cond_skip_put
+    invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
+    move-result-object v0
+    const-string v1, "xcover_top_key_on_lockscreen"
+    const/4 v2, 0x1
+    invoke-static {v0, v1, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
+    :try_end_reg
+    .catch Ljava/lang/Throwable; {:try_start_reg .. :try_end_reg} :cond_exit
+
+    :cond_exit
     return-void
 .end method
