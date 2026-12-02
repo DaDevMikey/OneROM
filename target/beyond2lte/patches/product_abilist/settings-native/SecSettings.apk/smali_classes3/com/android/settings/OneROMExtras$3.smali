@@ -46,7 +46,7 @@
     .line 123
     iget-object p1, p0, Lcom/android/settings/OneROMExtras$3;->val$ctx:Landroid/content/Context;
 
-    const-string p2, "https://paypal.com/damanmikey"
+    const-string p2, "https://paypal.me/DaManMikey"
 
     invoke-static {p1, p2}, Lcom/android/settings/OneROMExtras;->-$$Nest$smopenUrl(Landroid/content/Context;Ljava/lang/String;)V
 

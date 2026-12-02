@@ -84,6 +84,28 @@ LOG_STEP_OUT
 LOG_STEP_IN "- Cleaning SamsungCamera OAT"
 if [ "$TARGET_SINGLE_SYSTEM_IMAGE" = "s26u_95_native" ]; then
     ADD_TO_WORK_DIR "$SOURCE_FIRMWARE" "system" "system/priv-app/SamsungCamera/SamsungCamera.apk" 0 0 644 "u:object_r:system_file:s0"
+    DECODE_APK "system" "system/priv-app/SamsungCamera/SamsungCamera.apk"
+    python3 - "$APKTOOL_DIR/system/priv-app/SamsungCamera/SamsungCamera.apk" <<'CAM_NODE_EOF'
+import re, sys
+from pathlib import Path
+apk_dir = Path(sys.argv[1])
+patched = False
+for p in apk_dir.glob("smali*/com/samsung/android/camera/core2/node/Node.smali"):
+    src = p.read_text(encoding="utf-8")
+    new_src, count = re.subn(
+        r"(\.method public dummyInitialize\(\)V\n)(.*?)(\.end method)",
+        r"\1    .locals 0\n\n    return-void\n\3",
+        src,
+        count=1,
+        flags=re.S,
+    )
+    if count:
+        p.write_text(new_src, encoding="utf-8")
+        patched = True
+if not patched:
+    raise SystemExit("Node.dummyInitialize() not found in SamsungCamera.apk")
+print("  + Patched Node.dummyInitialize() in SamsungCamera.apk")
+CAM_NODE_EOF
 fi
 DELETE_FROM_WORK_DIR "system" "system/priv-app/SamsungCamera/oat"
 DELETE_FROM_WORK_DIR "system" "system/priv-app/SamsungCamera/SamsungCamera.apk.prof"

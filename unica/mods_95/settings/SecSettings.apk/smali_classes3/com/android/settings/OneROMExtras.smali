@@ -612,7 +612,7 @@
     move-result-object v0
 
     .line 119
-    const-string v1, "Lead Developer: Mikey (@DaDevMikey)\n\nCredits & Upstream:\n- ExtremeROM / ExtremeXT\n  https://github.com/ExtremeXT/ExtremeROM\n- UN1CA / Salvo Giangreco\n  https://github.com/salvogiangri/UN1CA\n- Creeeeger (Exynos 9820 Extreme Kernel)\n  https://github.com/Creeeeger/9820_kernel\n- ArtisanROM (9820 kernel & vendor bringup)\n- Rodrigo Brown (@rodrigonbrown-rgb) (S10+ & cutouts)\n- KernelSU Next Team (Android 17 root)\n- AaronB (aaronthetechie1) (KSU, tilt, face unlock)\n- Joshua Malava (Note10 One UI 9.5 app)\n- OneROM Contributors\n\nLinks:\n- OneROM: https://github.com/DaDevMikey/OneROM\n- Donate: https://paypal.com/damanmikey"
+    const-string v1, "Lead Developer: Mikey (@DaDevMikey)\n\nCredits & Upstream:\n- ExtremeROM / ExtremeXT\n  https://github.com/ExtremeXT/ExtremeROM\n- UN1CA / Salvo Giangreco\n  https://github.com/salvogiangri/UN1CA\n- Creeeeger (Exynos 9820 Extreme Kernel)\n  https://github.com/Creeeeger/9820_kernel\n- ArtisanROM (9820 kernel & vendor bringup)\n- Rodrigo Brown (@rodrigonbrown-rgb) (S10+ & cutouts)\n- KernelSU Next Team (Android 17 root)\n- AaronB (aaronthetechie1) (KSU, tilt, face unlock)\n- Joshua Malava (Note10 One UI 9.5 app)\n- OneROM Contributors\n\nLinks:\n- OneROM: https://github.com/DaDevMikey/OneROM\n- Donate: https://paypal.me/DaManMikey"
 
     invoke-virtual {v0, v1}, Landroid/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
