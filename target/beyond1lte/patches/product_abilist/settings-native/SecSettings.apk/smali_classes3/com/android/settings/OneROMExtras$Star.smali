@@ -1,4 +1,4 @@
-.class final Lcom/android/settings/OneROMExtras$Spark;
+.class final Lcom/android/settings/OneROMExtras$Star;
 .super Ljava/lang/Object;
 .source "OneROMExtras.java"
 
@@ -10,18 +10,16 @@
 
 .annotation system Ldalvik/annotation/InnerClass;
     accessFlags = 0x1a
-    name = "Spark"
+    name = "Star"
 .end annotation
 
 
 # instance fields
-.field color:I
+.field alpha:I
 
-.field life:F
+.field size:F
 
-.field vx:F
-
-.field vy:F
+.field speed:F
 
 .field x:F
 
@@ -32,7 +30,7 @@
 .method private constructor <init>()V
     .registers 1
 
-    .line 176
+    .line 187
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -41,7 +39,7 @@
 .method synthetic constructor <init>(Lcom/android/settings/OneROMExtras-IA;)V
     .registers 2
 
-    invoke-direct {p0}, Lcom/android/settings/OneROMExtras$Spark;-><init>()V
+    invoke-direct {p0}, Lcom/android/settings/OneROMExtras$Star;-><init>()V
 
     return-void
 .end method

@@ -6,8 +6,11 @@
 # annotations
 .annotation system Ldalvik/annotation/MemberClasses;
     value = {
-        Lcom/android/settings/OneROMExtras$ZetaEggView;,
-        Lcom/android/settings/OneROMExtras$Spark;
+        Lcom/android/settings/OneROMExtras$ZetaNovaView;,
+        Lcom/android/settings/OneROMExtras$Particle;,
+        Lcom/android/settings/OneROMExtras$Enemy;,
+        Lcom/android/settings/OneROMExtras$Bolt;,
+        Lcom/android/settings/OneROMExtras$Star;
     }
 .end annotation
 
@@ -34,22 +37,22 @@
 .method static constructor <clinit>()V
     .registers 3
 
-    .line 22
+    .line 31
     const/4 v0, 0x0
 
     sput v0, Lcom/android/settings/OneROMExtras;->sBuildDateTaps:I
 
-    .line 23
+    .line 32
     const-wide/16 v1, 0x0
 
     sput-wide v1, Lcom/android/settings/OneROMExtras;->sLastTapMs:J
 
-    .line 24
+    .line 33
     const/4 v1, 0x0
 
     sput-object v1, Lcom/android/settings/OneROMExtras;->sActiveToast:Landroid/widget/Toast;
 
-    .line 26
+    .line 35
     const/16 v1, 0xc
 
     new-array v1, v1, [Ljava/lang/String;
@@ -132,7 +135,7 @@
 .method private constructor <init>()V
     .registers 1
 
-    .line 31
+    .line 40
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -141,7 +144,7 @@
 .method public static getBuildDate()Ljava/lang/String;
     .registers 6
 
-    .line 34
+    .line 43
     const-string v0, "ro.onerom.build_date"
 
     const-string v1, ""
@@ -150,7 +153,7 @@
 
     move-result-object v0
 
-    .line 35
+    .line 44
     if-eqz v0, :cond_10
 
     invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
@@ -159,11 +162,11 @@
 
     if-eqz v1, :cond_12
 
-    .line 36
+    .line 45
     :cond_10
     const-string v0, "2026-12-02"
 
-    .line 38
+    .line 47
     :cond_12
     invoke-virtual {v0}, Ljava/lang/String;->trim()Ljava/lang/String;
 
@@ -175,14 +178,14 @@
 
     move-result-object v1
 
-    .line 39
+    .line 48
     array-length v2, v1
 
     const/4 v3, 0x3
 
     if-ne v2, v3, :cond_64
 
-    .line 41
+    .line 50
     const/4 v2, 0x0
 
     :try_start_21
@@ -192,7 +195,7 @@
 
     move-result v2
 
-    .line 42
+    .line 51
     const/4 v3, 0x1
 
     aget-object v4, v1, v3
@@ -201,7 +204,7 @@
 
     move-result v4
 
-    .line 43
+    .line 52
     const/4 v5, 0x2
 
     aget-object v1, v1, v5
@@ -210,14 +213,14 @@
 
     move-result v1
 
-    .line 44
+    .line 53
     if-lt v4, v3, :cond_62
 
     const/16 v5, 0xc
 
     if-gt v4, v5, :cond_62
 
-    .line 45
+    .line 54
     sget-object v5, Lcom/android/settings/OneROMExtras;->MONTHS:[Ljava/lang/String;
 
     sub-int/2addr v4, v3
@@ -260,15 +263,15 @@
 
     return-object v0
 
-    .line 48
+    .line 57
     :cond_62
     goto :goto_64
 
-    .line 47
+    .line 56
     :catch_63
     move-exception v1
 
-    .line 50
+    .line 59
     :cond_64
     :goto_64
     return-object v0
@@ -277,7 +280,7 @@
 .method private static getProp(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
     .registers 7
 
-    .line 55
+    .line 64
     :try_start_0
     const-string v0, "android.os.SystemProperties"
 
@@ -285,7 +288,7 @@
 
     move-result-object v0
 
-    .line 56
+    .line 65
     const-string v1, "get"
 
     const/4 v2, 0x2
@@ -308,7 +311,7 @@
 
     move-result-object v0
 
-    .line 57
+    .line 66
     filled-new-array {p0, p1}, [Ljava/lang/Object;
 
     move-result-object p0
@@ -319,7 +322,7 @@
 
     move-result-object p0
 
-    .line 58
+    .line 67
     if-eqz p0, :cond_28
 
     invoke-virtual {p0}, Ljava/lang/Object;->toString()Ljava/lang/String;
@@ -331,29 +334,29 @@
     :cond_28
     return-object p1
 
-    .line 59
+    .line 68
     :catchall_29
     move-exception p0
 
-    .line 60
+    .line 69
     return-object p1
 .end method
 
 .method public static onBuildDateClick(Landroid/content/Context;)V
     .registers 7
 
-    .line 138
+    .line 147
     if-nez p0, :cond_3
 
     return-void
 
-    .line 139
+    .line 148
     :cond_3
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
     move-result-wide v0
 
-    .line 140
+    .line 149
     sget-wide v2, Lcom/android/settings/OneROMExtras;->sLastTapMs:J
 
     sub-long v2, v0, v2
@@ -366,52 +369,52 @@
 
     if-lez v2, :cond_14
 
-    .line 141
+    .line 150
     sput v3, Lcom/android/settings/OneROMExtras;->sBuildDateTaps:I
 
-    .line 143
+    .line 152
     :cond_14
     sput-wide v0, Lcom/android/settings/OneROMExtras;->sLastTapMs:J
 
-    .line 144
+    .line 153
     sget v0, Lcom/android/settings/OneROMExtras;->sBuildDateTaps:I
 
     add-int/lit8 v0, v0, 0x1
 
     sput v0, Lcom/android/settings/OneROMExtras;->sBuildDateTaps:I
 
-    .line 145
+    .line 154
     sget v0, Lcom/android/settings/OneROMExtras;->sBuildDateTaps:I
 
     const/16 v1, 0xa
 
     if-lt v0, v1, :cond_34
 
-    .line 146
+    .line 155
     sput v3, Lcom/android/settings/OneROMExtras;->sBuildDateTaps:I
 
-    .line 147
+    .line 156
     sget-object v0, Lcom/android/settings/OneROMExtras;->sActiveToast:Landroid/widget/Toast;
 
     if-eqz v0, :cond_30
 
-    .line 148
+    .line 157
     sget-object v0, Lcom/android/settings/OneROMExtras;->sActiveToast:Landroid/widget/Toast;
 
     invoke-virtual {v0}, Landroid/widget/Toast;->cancel()V
 
-    .line 149
+    .line 158
     const/4 v0, 0x0
 
     sput-object v0, Lcom/android/settings/OneROMExtras;->sActiveToast:Landroid/widget/Toast;
 
-    .line 151
+    .line 160
     :cond_30
     invoke-static {p0}, Lcom/android/settings/OneROMExtras;->showEasterEgg(Landroid/content/Context;)V
 
     goto :goto_69
 
-    .line 152
+    .line 161
     :cond_34
     sget v0, Lcom/android/settings/OneROMExtras;->sBuildDateTaps:I
 
@@ -419,17 +422,17 @@
 
     if-lt v0, v2, :cond_69
 
-    .line 153
+    .line 162
     sget-object v0, Lcom/android/settings/OneROMExtras;->sActiveToast:Landroid/widget/Toast;
 
     if-eqz v0, :cond_42
 
-    .line 154
+    .line 163
     sget-object v0, Lcom/android/settings/OneROMExtras;->sActiveToast:Landroid/widget/Toast;
 
     invoke-virtual {v0}, Landroid/widget/Toast;->cancel()V
 
-    .line 156
+    .line 165
     :cond_42
     sget v0, Lcom/android/settings/OneROMExtras;->sBuildDateTaps:I
 
@@ -465,12 +468,12 @@
 
     sput-object p0, Lcom/android/settings/OneROMExtras;->sActiveToast:Landroid/widget/Toast;
 
-    .line 161
+    .line 170
     sget-object p0, Lcom/android/settings/OneROMExtras;->sActiveToast:Landroid/widget/Toast;
 
     invoke-virtual {p0}, Landroid/widget/Toast;->show()V
 
-    .line 163
+    .line 172
     :cond_69
     :goto_69
     return-void
@@ -479,7 +482,7 @@
 .method private static openUrl(Landroid/content/Context;Ljava/lang/String;)V
     .registers 5
 
-    .line 129
+    .line 138
     :try_start_0
     new-instance v0, Landroid/content/Intent;
 
@@ -491,24 +494,24 @@
 
     invoke-direct {v0, v1, v2}, Landroid/content/Intent;-><init>(Ljava/lang/String;Landroid/net/Uri;)V
 
-    .line 130
+    .line 139
     const/high16 v1, 0x10000000
 
     invoke-virtual {v0, v1}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
 
-    .line 131
+    .line 140
     invoke-virtual {p0, v0}, Landroid/content/Context;->startActivity(Landroid/content/Intent;)V
     :try_end_13
     .catchall {:try_start_0 .. :try_end_13} :catchall_14
 
-    .line 134
+    .line 143
     goto :goto_1d
 
-    .line 132
+    .line 141
     :catchall_14
     move-exception v0
 
-    .line 133
+    .line 142
     const/4 v0, 0x1
 
     invoke-static {p0, p1, v0}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
@@ -517,7 +520,7 @@
 
     invoke-virtual {p0}, Landroid/widget/Toast;->show()V
 
-    .line 135
+    .line 144
     :goto_1d
     return-void
 .end method
@@ -525,12 +528,12 @@
 .method public static scrollToTop(Ljava/lang/Object;)V
     .registers 5
 
-    .line 65
+    .line 74
     if-nez p0, :cond_3
 
     return-void
 
-    .line 67
+    .line 76
     :cond_3
     :try_start_3
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
@@ -547,22 +550,22 @@
 
     move-result-object v0
 
-    .line 68
+    .line 77
     new-array v1, v2, [Ljava/lang/Object;
 
     invoke-virtual {v0, p0, v1}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object p0
 
-    .line 69
+    .line 78
     instance-of v0, p0, Landroid/view/View;
 
     if-eqz v0, :cond_24
 
-    .line 70
+    .line 79
     check-cast p0, Landroid/view/View;
 
-    .line 71
+    .line 80
     new-instance v0, Lcom/android/settings/OneROMExtras$1;
 
     invoke-direct {v0, p0}, Lcom/android/settings/OneROMExtras$1;-><init>(Landroid/view/View;)V
@@ -571,15 +574,15 @@
     :try_end_24
     .catchall {:try_start_3 .. :try_end_24} :catchall_25
 
-    .line 84
+    .line 93
     :cond_24
     goto :goto_26
 
-    .line 83
+    .line 92
     :catchall_25
     move-exception p0
 
-    .line 85
+    .line 94
     :goto_26
     return-void
 .end method
@@ -587,28 +590,28 @@
 .method public static showCreditsDialog(Landroid/content/Context;)V
     .registers 4
 
-    .line 88
+    .line 97
     if-nez p0, :cond_3
 
     return-void
 
-    .line 89
+    .line 98
     :cond_3
     nop
 
-    .line 108
+    .line 117
     new-instance v0, Landroid/app/AlertDialog$Builder;
 
     invoke-direct {v0, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
 
-    .line 109
+    .line 118
     const-string v1, "OneROM Zeta 9.5.0.2 - Credits"
 
     invoke-virtual {v0, v1}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
     move-result-object v0
 
-    .line 110
+    .line 119
     const-string v1, "Lead Developer: Mikey (@DaDevMikey)\n\nCredits & Upstream:\n- ExtremeROM / ExtremeXT\n  https://github.com/ExtremeXT/ExtremeROM\n- UN1CA / Salvo Giangreco\n  https://github.com/salvogiangri/UN1CA\n- Creeeeger (Exynos 9820 Extreme Kernel)\n  https://github.com/Creeeeger/9820_kernel\n- ArtisanROM (9820 kernel & vendor bringup)\n- Rodrigo Brown (@rodrigonbrown-rgb) (S10+ & cutouts)\n- KernelSU Next Team (Android 17 root)\n- AaronB (aaronthetechie1) (KSU, tilt, face unlock)\n- Joshua Malava (Note10 One UI 9.5 app)\n- OneROM Contributors\n\nLinks:\n- OneROM: https://github.com/DaDevMikey/OneROM\n- Donate: https://paypal.com/damanmikey"
 
     invoke-virtual {v0, v1}, Landroid/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
@@ -619,7 +622,7 @@
 
     invoke-direct {v1, p0}, Lcom/android/settings/OneROMExtras$3;-><init>(Landroid/content/Context;)V
 
-    .line 111
+    .line 120
     const-string v2, "Donate (PayPal)"
 
     invoke-virtual {v0, v2, v1}, Landroid/app/AlertDialog$Builder;->setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
@@ -630,14 +633,14 @@
 
     invoke-direct {v1, p0}, Lcom/android/settings/OneROMExtras$2;-><init>(Landroid/content/Context;)V
 
-    .line 117
+    .line 126
     const-string p0, "Source"
 
     invoke-virtual {v0, p0, v1}, Landroid/app/AlertDialog$Builder;->setNeutralButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
 
     move-result-object p0
 
-    .line 123
+    .line 132
     const-string v0, "Close"
 
     const/4 v1, 0x0
@@ -646,70 +649,43 @@
 
     move-result-object p0
 
-    .line 124
+    .line 133
     invoke-virtual {p0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
 
-    .line 125
+    .line 134
     return-void
 .end method
 
 .method private static showEasterEgg(Landroid/content/Context;)V
     .registers 4
 
-    .line 166
-    new-instance v0, Lcom/android/settings/OneROMExtras$ZetaEggView;
+    .line 175
+    new-instance v0, Landroid/app/Dialog;
 
-    invoke-direct {v0, p0}, Lcom/android/settings/OneROMExtras$ZetaEggView;-><init>(Landroid/content/Context;)V
+    const v1, 0x103000a
 
-    .line 167
-    invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+    invoke-direct {v0, p0, v1}, Landroid/app/Dialog;-><init>(Landroid/content/Context;I)V
 
-    move-result-object v1
+    .line 176
+    new-instance v1, Lcom/android/settings/OneROMExtras$ZetaNovaView;
 
-    invoke-virtual {v1}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+    new-instance v2, Lcom/android/settings/OneROMExtras$4;
 
-    move-result-object v1
+    invoke-direct {v2, v0}, Lcom/android/settings/OneROMExtras$4;-><init>(Landroid/app/Dialog;)V
 
-    iget v1, v1, Landroid/util/DisplayMetrics;->density:F
+    invoke-direct {v1, p0, v2}, Lcom/android/settings/OneROMExtras$ZetaNovaView;-><init>(Landroid/content/Context;Ljava/lang/Runnable;)V
 
-    const/high16 v2, 0x43a00000    # 320.0f
+    .line 182
+    invoke-virtual {v0, v1}, Landroid/app/Dialog;->setContentView(Landroid/view/View;)V
 
-    mul-float/2addr v1, v2
+    .line 183
+    const/4 p0, 0x1
 
-    float-to-int v1, v1
+    invoke-virtual {v0, p0}, Landroid/app/Dialog;->setCancelable(Z)V
 
-    .line 168
-    invoke-virtual {v0, v1}, Lcom/android/settings/OneROMExtras$ZetaEggView;->setMinimumHeight(I)V
+    .line 184
+    invoke-virtual {v0}, Landroid/app/Dialog;->show()V
 
-    .line 169
-    new-instance v1, Landroid/app/AlertDialog$Builder;
-
-    invoke-direct {v1, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
-
-    .line 170
-    const-string p0, "OneROM Zeta 9.5.0.2"
-
-    invoke-virtual {v1, p0}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
-
-    move-result-object p0
-
-    .line 171
-    invoke-virtual {p0, v0}, Landroid/app/AlertDialog$Builder;->setView(Landroid/view/View;)Landroid/app/AlertDialog$Builder;
-
-    move-result-object p0
-
-    .line 172
-    const-string v0, "Awesome"
-
-    const/4 v1, 0x0
-
-    invoke-virtual {p0, v0, v1}, Landroid/app/AlertDialog$Builder;->setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
-
-    move-result-object p0
-
-    .line 173
-    invoke-virtual {p0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
-
-    .line 174
+    .line 185
     return-void
 .end method

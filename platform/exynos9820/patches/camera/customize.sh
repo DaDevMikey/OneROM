@@ -82,6 +82,9 @@ ADD_TO_WORK_DIR "a26xxx" "system" "system/lib64/libTracking.polarr.so" 0 0 644 "
 LOG_STEP_OUT
 
 LOG_STEP_IN "- Cleaning SamsungCamera OAT"
+if [ "$TARGET_SINGLE_SYSTEM_IMAGE" = "s26u_95_native" ]; then
+    ADD_TO_WORK_DIR "$SOURCE_FIRMWARE" "system" "system/priv-app/SamsungCamera/SamsungCamera.apk" 0 0 644 "u:object_r:system_file:s0"
+fi
 DELETE_FROM_WORK_DIR "system" "system/priv-app/SamsungCamera/oat"
 DELETE_FROM_WORK_DIR "system" "system/priv-app/SamsungCamera/SamsungCamera.apk.prof"
 DELETE_FROM_WORK_DIR "system" "system/app/FilterProvider/oat"
