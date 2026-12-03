@@ -4,6 +4,12 @@
 on property:persist.bluetooth.a2dp_offload.disabled=false
     setprop persist.bluetooth.a2dp_offload.disabled true
 
+on property:persist.sys.unica.vulkan=true
+    setprop debug.hwui.renderer skiavk
+
+on property:persist.sys.unica.vulkan=false
+    setprop debug.hwui.renderer skiagl
+
 service s10-user-defaults /system/bin/sh /system/etc/s10-user-defaults.sh
     class late_start
     user shell

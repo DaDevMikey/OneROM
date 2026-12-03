@@ -1348,6 +1348,23 @@
     invoke-static/range {v0 .. v5}, Lcom/android/settings/OneROMHelper;->addSwitch(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)Landroidx/preference/SecSwitchPreference;
 
     .line 531
+    const-string v4, "Show One UI 9.5 Headline pill in status bar"
+
+    const-string v2, "onerom_headline_pill"
+
+    const-string v3, "Status bar Headline pill"
+
+    invoke-static/range {v0 .. v5}, Lcom/android/settings/OneROMHelper;->addSwitch(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)Landroidx/preference/SecSwitchPreference;
+
+    .line 532
+    const-string v4, "Pulse rear flash and heartbeat sensor LEDs"
+
+    const-string v2, "onerom_disco_mode"
+
+    const-string v3, "Back light Disco mode"
+
+    invoke-static/range {v0 .. v5}, Lcom/android/settings/OneROMHelper;->addSwitch(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)Landroidx/preference/SecSwitchPreference;
+
     return-void
 .end method
 

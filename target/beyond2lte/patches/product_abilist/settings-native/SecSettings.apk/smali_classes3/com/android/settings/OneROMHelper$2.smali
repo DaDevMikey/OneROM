@@ -62,6 +62,54 @@
 
     invoke-static {p2, v0, p1}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
 
+    const-string p2, "onerom_headline_pill"
+
+    iget-object v0, p0, Lcom/android/settings/OneROMHelper$2;->val$key:Ljava/lang/String;
+
+    invoke-virtual {p2, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p2
+
+    if-eqz p2, :cond_check_disco
+
+    if-eqz p1, :set_hl_off
+
+    const-string p2, "true"
+
+    goto :apply_hl_prop
+
+    :set_hl_off
+    const-string p2, "false"
+
+    :apply_hl_prop
+    const-string v0, "persist.debug.sysui.headline"
+
+    invoke-static {v0, p2}, Landroid/os/SemSystemProperties;->set(Ljava/lang/String;Ljava/lang/String;)V
+
+    iget-object p2, p0, Lcom/android/settings/OneROMHelper$2;->val$context:Landroid/content/Context;
+
+    invoke-static {p2}, Lcom/android/settings/OneROMExtras;->showSystemUiRestartDialog(Landroid/content/Context;)V
+
+    goto :cond_done
+
+    :cond_check_disco
+    const-string p2, "onerom_disco_mode"
+
+    iget-object v0, p0, Lcom/android/settings/OneROMHelper$2;->val$key:Ljava/lang/String;
+
+    invoke-virtual {p2, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p2
+
+    if-eqz p2, :cond_check_vk_key
+
+    iget-object p2, p0, Lcom/android/settings/OneROMHelper$2;->val$context:Landroid/content/Context;
+
+    invoke-static {p2, p1}, Lcom/android/settings/OneROMExtras;->setDiscoMode(Landroid/content/Context;Z)V
+
+    goto :cond_done
+
+    :cond_check_vk_key
     const-string p2, "onerom_vulkan"
 
     iget-object v0, p0, Lcom/android/settings/OneROMHelper$2;->val$key:Ljava/lang/String;
@@ -105,18 +153,9 @@
 
     invoke-static {p2, v0}, Landroid/os/SemSystemProperties;->set(Ljava/lang/String;Ljava/lang/String;)V
 
-    :try_start_dialog
     iget-object p2, p0, Lcom/android/settings/OneROMHelper$2;->val$context:Landroid/content/Context;
 
-    invoke-static {p2}, Lio/mesalabs/unica/utils/Utils;->createRebootDialog(Landroid/content/Context;)Landroidx/appcompat/app/AlertDialog;
-
-    move-result-object p2
-
-    if-eqz p2, :cond_done
-
-    invoke-virtual {p2}, Landroid/app/Dialog;->show()V
-    :try_end_dialog
-    .catch Ljava/lang/Throwable; {:try_start_dialog .. :try_end_dialog} :cond_done
+    invoke-static {p2}, Lcom/android/settings/OneROMExtras;->showRebootDialog(Landroid/content/Context;)V
 
     :cond_done
     const/4 p1, 0x1

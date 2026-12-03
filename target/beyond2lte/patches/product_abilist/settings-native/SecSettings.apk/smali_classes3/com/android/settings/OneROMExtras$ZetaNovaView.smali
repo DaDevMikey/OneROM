@@ -108,10 +108,10 @@
 .method constructor <init>(Landroid/content/Context;Ljava/lang/Runnable;)V
     .registers 6
 
-    .line 235
+    .line 243
     invoke-direct {p0, p1}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 207
+    .line 215
     new-instance v0, Landroid/graphics/Paint;
 
     const/4 v1, 0x1
@@ -120,100 +120,100 @@
 
     iput-object v0, p0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mPaint:Landroid/graphics/Paint;
 
-    .line 208
+    .line 216
     new-instance v0, Landroid/graphics/Paint;
 
     invoke-direct {v0, v1}, Landroid/graphics/Paint;-><init>(I)V
 
     iput-object v0, p0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mText:Landroid/graphics/Paint;
 
-    .line 209
+    .line 217
     new-instance v0, Landroid/graphics/Path;
 
     invoke-direct {v0}, Landroid/graphics/Path;-><init>()V
 
     iput-object v0, p0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mShipPath:Landroid/graphics/Path;
 
-    .line 210
+    .line 218
     new-instance v0, Ljava/util/Random;
 
     invoke-direct {v0}, Ljava/util/Random;-><init>()V
 
     iput-object v0, p0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mRng:Ljava/util/Random;
 
-    .line 214
+    .line 222
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
     iput-object v0, p0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mStars:Ljava/util/List;
 
-    .line 215
+    .line 223
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
     iput-object v0, p0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mBolts:Ljava/util/List;
 
-    .line 216
+    .line 224
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
     iput-object v0, p0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mEnemies:Ljava/util/List;
 
-    .line 217
+    .line 225
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
     iput-object v0, p0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mParticles:Ljava/util/List;
 
-    .line 222
+    .line 230
     const/4 v0, 0x0
 
     iput-boolean v0, p0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mHasShield:Z
 
-    .line 223
+    .line 231
     iput-boolean v0, p0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mGameOver:Z
 
-    .line 224
+    .line 232
     iput-boolean v0, p0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mStarted:Z
 
-    .line 225
+    .line 233
     iput-boolean v0, p0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mNewBest:Z
 
-    .line 226
+    .line 234
     iput v0, p0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mScore:I
 
-    .line 227
+    .line 235
     iput v0, p0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mBest:I
 
-    .line 228
+    .line 236
     iput v1, p0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mWave:I
 
-    .line 229
+    .line 237
     const-wide/16 v1, 0x0
 
     iput-wide v1, p0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mLastFrameMs:J
 
-    .line 230
+    .line 238
     iput-wide v1, p0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mLastFireMs:J
 
-    .line 231
+    .line 239
     iput-wide v1, p0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mLastSpawnMs:J
 
-    .line 232
+    .line 240
     new-instance v1, Landroid/graphics/RectF;
 
     invoke-direct {v1}, Landroid/graphics/RectF;-><init>()V
 
     iput-object v1, p0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mExitBtn:Landroid/graphics/RectF;
 
-    .line 236
+    .line 244
     iput-object p2, p0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mOnExit:Ljava/lang/Runnable;
 
-    .line 237
+    .line 245
     invoke-virtual {p1}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
     move-result-object p2
@@ -226,7 +226,7 @@
 
     iput p2, p0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mDensity:F
 
-    .line 238
+    .line 246
     const-string p2, "onerom_zeta_egg"
 
     invoke-virtual {p1, p2, v0}, Landroid/content/Context;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;
@@ -235,7 +235,7 @@
 
     iput-object p1, p0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mPrefs:Landroid/content/SharedPreferences;
 
-    .line 239
+    .line 247
     iget-object p1, p0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mPrefs:Landroid/content/SharedPreferences;
 
     const-string p2, "best_score"
@@ -246,20 +246,20 @@
 
     iput p1, p0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mBest:I
 
-    .line 240
+    .line 248
     return-void
 .end method
 
 .method private initScene(II)V
     .registers 9
 
-    .line 243
+    .line 251
     iput p1, p0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mWidth:I
 
-    .line 244
+    .line 252
     iput p2, p0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mHeight:I
 
-    .line 245
+    .line 253
     int-to-float p1, p1
 
     const/high16 v0, 0x3f000000    # 0.5f
@@ -268,12 +268,12 @@
 
     iput v0, p0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mShipX:F
 
-    .line 246
+    .line 254
     iget v0, p0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mShipX:F
 
     iput v0, p0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mTargetX:F
 
-    .line 247
+    .line 255
     int-to-float p2, p2
 
     const v0, 0x3f4ccccd    # 0.8f
@@ -282,12 +282,12 @@
 
     iput v0, p0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mShipY:F
 
-    .line 248
+    .line 256
     iget-object v0, p0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mStars:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->clear()V
 
-    .line 249
+    .line 257
     const/4 v0, 0x0
 
     :goto_1b
@@ -295,14 +295,14 @@
 
     if-ge v0, v1, :cond_62
 
-    .line 250
+    .line 258
     new-instance v1, Lcom/android/settings/OneROMExtras$Star;
 
     const/4 v2, 0x0
 
     invoke-direct {v1, v2}, Lcom/android/settings/OneROMExtras$Star;-><init>(Lcom/android/settings/OneROMExtras-IA;)V
 
-    .line 251
+    .line 259
     iget-object v2, p0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mRng:Ljava/util/Random;
 
     invoke-virtual {v2}, Ljava/util/Random;->nextFloat()F
@@ -313,7 +313,7 @@
 
     iput v2, v1, Lcom/android/settings/OneROMExtras$Star;->x:F
 
-    .line 252
+    .line 260
     iget-object v2, p0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mRng:Ljava/util/Random;
 
     invoke-virtual {v2}, Ljava/util/Random;->nextFloat()F
@@ -324,10 +324,10 @@
 
     iput v2, v1, Lcom/android/settings/OneROMExtras$Star;->y:F
 
-    .line 253
+    .line 261
     rem-int/lit8 v2, v0, 0x3
 
-    .line 254
+    .line 262
     int-to-float v3, v2
 
     const v4, 0x3fb33333    # 1.4f
@@ -344,7 +344,7 @@
 
     iput v4, v1, Lcom/android/settings/OneROMExtras$Star;->speed:F
 
-    .line 255
+    .line 263
     const v4, 0x3f333333    # 0.7f
 
     mul-float/2addr v3, v4
@@ -359,24 +359,24 @@
 
     iput v3, v1, Lcom/android/settings/OneROMExtras$Star;->size:F
 
-    .line 256
+    .line 264
     mul-int/lit8 v2, v2, 0x41
 
     add-int/lit8 v2, v2, 0x50
 
     iput v2, v1, Lcom/android/settings/OneROMExtras$Star;->alpha:I
 
-    .line 257
+    .line 265
     iget-object v2, p0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mStars:Ljava/util/List;
 
     invoke-interface {v2, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 249
+    .line 257
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_1b
 
-    .line 259
+    .line 267
     :cond_62
     const/high16 p1, 0x42300000    # 44.0f
 
@@ -384,21 +384,21 @@
 
     mul-float/2addr p2, p1
 
-    .line 260
+    .line 268
     const/high16 p1, 0x42940000    # 74.0f
 
     iget v0, p0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mDensity:F
 
     mul-float/2addr v0, p1
 
-    .line 261
+    .line 269
     const/high16 p1, 0x42080000    # 34.0f
 
     iget v1, p0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mDensity:F
 
     mul-float/2addr v1, p1
 
-    .line 262
+    .line 270
     iget-object p1, p0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mExitBtn:Landroid/graphics/RectF;
 
     iget v2, p0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mDensity:F
@@ -417,51 +417,51 @@
 
     invoke-virtual {p1, v2, p2, v4, v1}, Landroid/graphics/RectF;->set(FFFF)V
 
-    .line 263
+    .line 271
     return-void
 .end method
 
 .method private resetGame()V
     .registers 3
 
-    .line 266
+    .line 274
     iget-object v0, p0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mBolts:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->clear()V
 
-    .line 267
+    .line 275
     iget-object v0, p0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mEnemies:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->clear()V
 
-    .line 268
+    .line 276
     iget-object v0, p0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mParticles:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->clear()V
 
-    .line 269
+    .line 277
     const/4 v0, 0x0
 
     iput v0, p0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mScore:I
 
-    .line 270
+    .line 278
     const/4 v1, 0x1
 
     iput v1, p0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mWave:I
 
-    .line 271
+    .line 279
     iput-boolean v0, p0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mHasShield:Z
 
-    .line 272
+    .line 280
     iput-boolean v0, p0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mGameOver:Z
 
-    .line 273
+    .line 281
     iput-boolean v0, p0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mNewBest:Z
 
-    .line 274
+    .line 282
     iput-boolean v1, p0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mStarted:Z
 
-    .line 275
+    .line 283
     iget v0, p0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mWidth:I
 
     int-to-float v0, v0
@@ -472,47 +472,47 @@
 
     iput v0, p0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mShipX:F
 
-    .line 276
+    .line 284
     iget v0, p0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mShipX:F
 
     iput v0, p0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mTargetX:F
 
-    .line 277
+    .line 285
     const/4 v0, 0x0
 
     iput v0, p0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mBank:F
 
-    .line 278
+    .line 286
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
     move-result-wide v0
 
     iput-wide v0, p0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mLastFrameMs:J
 
-    .line 279
+    .line 287
     iget-wide v0, p0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mLastFrameMs:J
 
     iput-wide v0, p0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mLastFireMs:J
 
-    .line 280
+    .line 288
     iget-wide v0, p0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mLastFrameMs:J
 
     iput-wide v0, p0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mLastSpawnMs:J
 
-    .line 281
+    .line 289
     return-void
 .end method
 
 .method private spawnBurst(FFII)V
     .registers 13
 
-    .line 319
+    .line 327
     const/4 v0, 0x0
 
     :goto_1
     if-ge v0, p4, :cond_58
 
-    .line 320
+    .line 328
     iget-object v1, p0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mRng:Ljava/util/Random;
 
     invoke-virtual {v1}, Ljava/util/Random;->nextDouble()D
@@ -527,7 +527,7 @@
 
     mul-double/2addr v1, v3
 
-    .line 321
+    .line 329
     iget-object v3, p0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mRng:Ljava/util/Random;
 
     invoke-virtual {v3}, Ljava/util/Random;->nextFloat()F
@@ -546,20 +546,20 @@
 
     mul-float/2addr v3, v5
 
-    .line 322
+    .line 330
     new-instance v5, Lcom/android/settings/OneROMExtras$Particle;
 
     const/4 v6, 0x0
 
     invoke-direct {v5, v6}, Lcom/android/settings/OneROMExtras$Particle;-><init>(Lcom/android/settings/OneROMExtras-IA;)V
 
-    .line 323
+    .line 331
     iput p1, v5, Lcom/android/settings/OneROMExtras$Particle;->x:F
 
-    .line 324
+    .line 332
     iput p2, v5, Lcom/android/settings/OneROMExtras$Particle;->y:F
 
-    .line 325
+    .line 333
     invoke-static {v1, v2}, Ljava/lang/Math;->cos(D)D
 
     move-result-wide v6
@@ -570,7 +570,7 @@
 
     iput v6, v5, Lcom/android/settings/OneROMExtras$Particle;->vx:F
 
-    .line 326
+    .line 334
     invoke-static {v1, v2}, Ljava/lang/Math;->sin(D)D
 
     move-result-wide v1
@@ -581,12 +581,12 @@
 
     iput v1, v5, Lcom/android/settings/OneROMExtras$Particle;->vy:F
 
-    .line 327
+    .line 335
     const/high16 v1, 0x3f800000    # 1.0f
 
     iput v1, v5, Lcom/android/settings/OneROMExtras$Particle;->life:F
 
-    .line 328
+    .line 336
     iget-object v1, p0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mRng:Ljava/util/Random;
 
     invoke-virtual {v1}, Ljava/util/Random;->nextFloat()F
@@ -605,20 +605,20 @@
 
     iput v1, v5, Lcom/android/settings/OneROMExtras$Particle;->size:F
 
-    .line 329
+    .line 337
     iput p3, v5, Lcom/android/settings/OneROMExtras$Particle;->color:I
 
-    .line 330
+    .line 338
     iget-object v1, p0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mParticles:Ljava/util/List;
 
     invoke-interface {v1, v5}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 319
+    .line 327
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_1
 
-    .line 332
+    .line 340
     :cond_58
     return-void
 .end method
@@ -626,7 +626,7 @@
 .method private update(F)V
     .registers 18
 
-    .line 335
+    .line 343
     move-object/from16 v0, p0
 
     iget-object v1, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mStars:Ljava/util/List;
@@ -652,7 +652,7 @@
 
     check-cast v2, Lcom/android/settings/OneROMExtras$Star;
 
-    .line 336
+    .line 344
     iget v5, v2, Lcom/android/settings/OneROMExtras$Star;->y:F
 
     iget v6, v2, Lcom/android/settings/OneROMExtras$Star;->speed:F
@@ -691,7 +691,7 @@
 
     iput v5, v2, Lcom/android/settings/OneROMExtras$Star;->y:F
 
-    .line 337
+    .line 345
     iget v3, v2, Lcom/android/settings/OneROMExtras$Star;->y:F
 
     iget v4, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mHeight:I
@@ -702,12 +702,12 @@
 
     if-lez v3, :cond_50
 
-    .line 338
+    .line 346
     const/high16 v3, -0x3f800000    # -4.0f
 
     iput v3, v2, Lcom/android/settings/OneROMExtras$Star;->y:F
 
-    .line 339
+    .line 347
     iget-object v3, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mRng:Ljava/util/Random;
 
     invoke-virtual {v3}, Ljava/util/Random;->nextFloat()F
@@ -722,11 +722,11 @@
 
     iput v3, v2, Lcom/android/settings/OneROMExtras$Star;->x:F
 
-    .line 341
+    .line 349
     :cond_50
     goto :goto_8
 
-    .line 343
+    .line 351
     :cond_51
     iget-object v1, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mParticles:Ljava/util/List;
 
@@ -734,7 +734,7 @@
 
     move-result-object v1
 
-    .line 344
+    .line 352
     :goto_57
     invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
 
@@ -742,14 +742,14 @@
 
     if-eqz v2, :cond_9a
 
-    .line 345
+    .line 353
     invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
     move-result-object v2
 
     check-cast v2, Lcom/android/settings/OneROMExtras$Particle;
 
-    .line 346
+    .line 354
     iget v5, v2, Lcom/android/settings/OneROMExtras$Particle;->x:F
 
     iget v6, v2, Lcom/android/settings/OneROMExtras$Particle;->vx:F
@@ -762,7 +762,7 @@
 
     iput v5, v2, Lcom/android/settings/OneROMExtras$Particle;->x:F
 
-    .line 347
+    .line 355
     iget v5, v2, Lcom/android/settings/OneROMExtras$Particle;->y:F
 
     iget v6, v2, Lcom/android/settings/OneROMExtras$Particle;->vy:F
@@ -775,7 +775,7 @@
 
     iput v5, v2, Lcom/android/settings/OneROMExtras$Particle;->y:F
 
-    .line 348
+    .line 356
     iget v5, v2, Lcom/android/settings/OneROMExtras$Particle;->vx:F
 
     const v6, 0x3f75c28f    # 0.96f
@@ -784,14 +784,14 @@
 
     iput v5, v2, Lcom/android/settings/OneROMExtras$Particle;->vx:F
 
-    .line 349
+    .line 357
     iget v5, v2, Lcom/android/settings/OneROMExtras$Particle;->vy:F
 
     mul-float/2addr v5, v6
 
     iput v5, v2, Lcom/android/settings/OneROMExtras$Particle;->vy:F
 
-    .line 350
+    .line 358
     iget v5, v2, Lcom/android/settings/OneROMExtras$Particle;->life:F
 
     const v6, 0x3d03126f    # 0.032f
@@ -804,7 +804,7 @@
 
     iput v5, v2, Lcom/android/settings/OneROMExtras$Particle;->life:F
 
-    .line 351
+    .line 359
     iget v2, v2, Lcom/android/settings/OneROMExtras$Particle;->life:F
 
     const/4 v5, 0x0
@@ -815,11 +815,11 @@
 
     invoke-interface {v1}, Ljava/util/Iterator;->remove()V
 
-    .line 352
+    .line 360
     :cond_99
     goto :goto_57
 
-    .line 354
+    .line 362
     :cond_9a
     iget-boolean v1, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mStarted:Z
 
@@ -831,7 +831,7 @@
 
     goto/16 :goto_311
 
-    .line 356
+    .line 364
     :cond_a4
     iget v1, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mTargetX:F
 
@@ -839,7 +839,7 @@
 
     sub-float/2addr v1, v2
 
-    .line 357
+    .line 365
     iget v2, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mShipX:F
 
     const/high16 v5, 0x41700000    # 15.0f
@@ -856,7 +856,7 @@
 
     iput v2, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mShipX:F
 
-    .line 358
+    .line 366
     const/high16 v2, 0x43200000    # 160.0f
 
     iget v3, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mDensity:F
@@ -879,12 +879,12 @@
 
     iput v1, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mBank:F
 
-    .line 360
+    .line 368
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
     move-result-wide v1
 
-    .line 361
+    .line 369
     iget-wide v6, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mLastFireMs:J
 
     sub-long v6, v1, v6
@@ -901,28 +901,28 @@
 
     if-ltz v3, :cond_10c
 
-    .line 362
+    .line 370
     iput-wide v1, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mLastFireMs:J
 
-    .line 363
+    .line 371
     const/high16 v3, 0x41300000    # 11.0f
 
     iget v9, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mDensity:F
 
     mul-float/2addr v9, v3
 
-    .line 364
+    .line 372
     const/4 v3, -0x1
 
     :goto_e7
     if-gt v3, v8, :cond_10c
 
-    .line 365
+    .line 373
     new-instance v10, Lcom/android/settings/OneROMExtras$Bolt;
 
     invoke-direct {v10, v7}, Lcom/android/settings/OneROMExtras$Bolt;-><init>(Lcom/android/settings/OneROMExtras-IA;)V
 
-    .line 366
+    .line 374
     iget v11, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mShipX:F
 
     int-to-float v12, v3
@@ -933,7 +933,7 @@
 
     iput v11, v10, Lcom/android/settings/OneROMExtras$Bolt;->x:F
 
-    .line 367
+    .line 375
     iget v11, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mShipY:F
 
     iget v12, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mDensity:F
@@ -944,7 +944,7 @@
 
     iput v11, v10, Lcom/android/settings/OneROMExtras$Bolt;->y:F
 
-    .line 368
+    .line 376
     const/high16 v11, -0x3eb00000    # -13.0f
 
     iget v12, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mDensity:F
@@ -953,17 +953,17 @@
 
     iput v12, v10, Lcom/android/settings/OneROMExtras$Bolt;->vy:F
 
-    .line 369
+    .line 377
     iget-object v11, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mBolts:Ljava/util/List;
 
     invoke-interface {v11, v10}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 364
+    .line 372
     add-int/lit8 v3, v3, 0x2
 
     goto :goto_e7
 
-    .line 373
+    .line 381
     :cond_10c
     iget v3, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mWave:I
 
@@ -983,7 +983,7 @@
 
     move-result-wide v9
 
-    .line 374
+    .line 382
     iget-wide v11, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mLastSpawnMs:J
 
     sub-long v11, v1, v11
@@ -1002,15 +1002,15 @@
 
     if-ltz v3, :cond_1c1
 
-    .line 375
+    .line 383
     iput-wide v1, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mLastSpawnMs:J
 
-    .line 376
+    .line 384
     new-instance v1, Lcom/android/settings/OneROMExtras$Enemy;
 
     invoke-direct {v1, v7}, Lcom/android/settings/OneROMExtras$Enemy;-><init>(Lcom/android/settings/OneROMExtras-IA;)V
 
-    .line 377
+    .line 385
     iget-object v2, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mRng:Ljava/util/Random;
 
     invoke-virtual {v2, v10}, Ljava/util/Random;->nextInt(I)I
@@ -1026,11 +1026,11 @@
     :cond_13c
     move v2, v13
 
-    .line 378
+    .line 386
     :goto_13d
     iput v2, v1, Lcom/android/settings/OneROMExtras$Enemy;->kind:I
 
-    .line 379
+    .line 387
     if-eqz v2, :cond_142
 
     goto :goto_14b
@@ -1053,7 +1053,7 @@
 
     iput v5, v1, Lcom/android/settings/OneROMExtras$Enemy;->radius:F
 
-    .line 380
+    .line 388
     iget v3, v1, Lcom/android/settings/OneROMExtras$Enemy;->radius:F
 
     iget-object v5, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mRng:Ljava/util/Random;
@@ -1078,7 +1078,7 @@
 
     iput v3, v1, Lcom/android/settings/OneROMExtras$Enemy;->x:F
 
-    .line 381
+    .line 389
     iget v3, v1, Lcom/android/settings/OneROMExtras$Enemy;->radius:F
 
     neg-float v3, v3
@@ -1087,7 +1087,7 @@
 
     iput v3, v1, Lcom/android/settings/OneROMExtras$Enemy;->y:F
 
-    .line 382
+    .line 390
     if-eqz v2, :cond_16e
 
     const/high16 v3, 0x40600000    # 3.5f
@@ -1126,7 +1126,7 @@
 
     iput v3, v1, Lcom/android/settings/OneROMExtras$Enemy;->vy:F
 
-    .line 383
+    .line 391
     iget-object v3, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mRng:Ljava/util/Random;
 
     invoke-virtual {v3}, Ljava/util/Random;->nextFloat()F
@@ -1139,7 +1139,7 @@
 
     iput v3, v1, Lcom/android/settings/OneROMExtras$Enemy;->rot:F
 
-    .line 384
+    .line 392
     iget-object v3, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mRng:Ljava/util/Random;
 
     invoke-virtual {v3}, Ljava/util/Random;->nextFloat()F
@@ -1156,7 +1156,7 @@
 
     iput v3, v1, Lcom/android/settings/OneROMExtras$Enemy;->vrot:F
 
-    .line 385
+    .line 393
     if-eqz v2, :cond_1a6
 
     move v2, v8
@@ -1189,17 +1189,17 @@
     :goto_1b6
     iput v2, v1, Lcom/android/settings/OneROMExtras$Enemy;->maxHp:I
 
-    .line 386
+    .line 394
     iget v2, v1, Lcom/android/settings/OneROMExtras$Enemy;->maxHp:I
 
     iput v2, v1, Lcom/android/settings/OneROMExtras$Enemy;->hp:I
 
-    .line 387
+    .line 395
     iget-object v2, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mEnemies:Ljava/util/List;
 
     invoke-interface {v2, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 390
+    .line 398
     :cond_1c1
     iget-object v1, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mBolts:Ljava/util/List;
 
@@ -1207,7 +1207,7 @@
 
     move-result-object v1
 
-    .line 391
+    .line 399
     :goto_1c7
     invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
 
@@ -1215,14 +1215,14 @@
 
     if-eqz v2, :cond_1ec
 
-    .line 392
+    .line 400
     invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
     move-result-object v2
 
     check-cast v2, Lcom/android/settings/OneROMExtras$Bolt;
 
-    .line 393
+    .line 401
     iget v3, v2, Lcom/android/settings/OneROMExtras$Bolt;->y:F
 
     iget v5, v2, Lcom/android/settings/OneROMExtras$Bolt;->vy:F
@@ -1235,7 +1235,7 @@
 
     iput v3, v2, Lcom/android/settings/OneROMExtras$Bolt;->y:F
 
-    .line 394
+    .line 402
     iget v2, v2, Lcom/android/settings/OneROMExtras$Bolt;->y:F
 
     const/high16 v3, -0x3e600000    # -20.0f
@@ -1248,27 +1248,27 @@
 
     if-gez v2, :cond_1eb
 
-    .line 395
+    .line 403
     invoke-interface {v1}, Ljava/util/Iterator;->remove()V
 
-    .line 397
+    .line 405
     :cond_1eb
     goto :goto_1c7
 
-    .line 399
+    .line 407
     :cond_1ec
     iget v1, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mDensity:F
 
     mul-float/2addr v1, v9
 
-    .line 400
+    .line 408
     iget-object v2, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mEnemies:Ljava/util/List;
 
     invoke-interface {v2}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object v2
 
-    .line 401
+    .line 409
     :goto_1f5
     invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
 
@@ -1276,14 +1276,14 @@
 
     if-eqz v3, :cond_310
 
-    .line 402
+    .line 410
     invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
     move-result-object v3
 
     check-cast v3, Lcom/android/settings/OneROMExtras$Enemy;
 
-    .line 403
+    .line 411
     iget v5, v3, Lcom/android/settings/OneROMExtras$Enemy;->y:F
 
     iget v6, v3, Lcom/android/settings/OneROMExtras$Enemy;->vy:F
@@ -1296,7 +1296,7 @@
 
     iput v5, v3, Lcom/android/settings/OneROMExtras$Enemy;->y:F
 
-    .line 404
+    .line 412
     iget v5, v3, Lcom/android/settings/OneROMExtras$Enemy;->rot:F
 
     iget v6, v3, Lcom/android/settings/OneROMExtras$Enemy;->vrot:F
@@ -1309,7 +1309,7 @@
 
     iput v5, v3, Lcom/android/settings/OneROMExtras$Enemy;->rot:F
 
-    .line 406
+    .line 414
     iget v5, v3, Lcom/android/settings/OneROMExtras$Enemy;->y:F
 
     iget v6, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mHeight:I
@@ -1326,13 +1326,13 @@
 
     if-lez v5, :cond_226
 
-    .line 407
+    .line 415
     invoke-interface {v2}, Ljava/util/Iterator;->remove()V
 
-    .line 408
+    .line 416
     goto :goto_1f5
 
-    .line 411
+    .line 419
     :cond_226
     iget v5, v3, Lcom/android/settings/OneROMExtras$Enemy;->kind:I
 
@@ -1340,17 +1340,17 @@
 
     if-nez v5, :cond_28e
 
-    .line 412
+    .line 420
     iget-object v5, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mBolts:Ljava/util/List;
 
     invoke-interface {v5}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object v5
 
-    .line 413
+    .line 421
     nop
 
-    .line 414
+    .line 422
     :goto_234
     invoke-interface {v5}, Ljava/util/Iterator;->hasNext()Z
 
@@ -1358,28 +1358,28 @@
 
     if-eqz v7, :cond_289
 
-    .line 415
+    .line 423
     invoke-interface {v5}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
     move-result-object v7
 
     check-cast v7, Lcom/android/settings/OneROMExtras$Bolt;
 
-    .line 416
+    .line 424
     iget v9, v7, Lcom/android/settings/OneROMExtras$Bolt;->x:F
 
     iget v14, v3, Lcom/android/settings/OneROMExtras$Enemy;->x:F
 
     sub-float/2addr v9, v14
 
-    .line 417
+    .line 425
     iget v14, v7, Lcom/android/settings/OneROMExtras$Bolt;->y:F
 
     iget v15, v3, Lcom/android/settings/OneROMExtras$Enemy;->y:F
 
     sub-float/2addr v14, v15
 
-    .line 418
+    .line 426
     mul-float/2addr v9, v9
 
     mul-float/2addr v14, v14
@@ -1396,17 +1396,17 @@
 
     if-gtz v9, :cond_288
 
-    .line 419
+    .line 427
     invoke-interface {v5}, Ljava/util/Iterator;->remove()V
 
-    .line 420
+    .line 428
     iget v9, v3, Lcom/android/settings/OneROMExtras$Enemy;->hp:I
 
     sub-int/2addr v9, v8
 
     iput v9, v3, Lcom/android/settings/OneROMExtras$Enemy;->hp:I
 
-    .line 421
+    .line 429
     iget v9, v7, Lcom/android/settings/OneROMExtras$Bolt;->x:F
 
     iget v7, v7, Lcom/android/settings/OneROMExtras$Bolt;->y:F
@@ -1417,19 +1417,19 @@
 
     invoke-direct {v0, v9, v7, v14, v15}, Lcom/android/settings/OneROMExtras$ZetaNovaView;->spawnBurst(FFII)V
 
-    .line 422
+    .line 430
     iget v7, v3, Lcom/android/settings/OneROMExtras$Enemy;->hp:I
 
     if-gtz v7, :cond_288
 
-    .line 423
+    .line 431
     iget v5, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mScore:I
 
     add-int/2addr v5, v10
 
     iput v5, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mScore:I
 
-    .line 424
+    .line 432
     iget v5, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mScore:I
 
     div-int/lit16 v5, v5, 0x96
@@ -1438,7 +1438,7 @@
 
     iput v5, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mWave:I
 
-    .line 425
+    .line 433
     iget v5, v3, Lcom/android/settings/OneROMExtras$Enemy;->x:F
 
     iget v7, v3, Lcom/android/settings/OneROMExtras$Enemy;->y:F
@@ -1447,32 +1447,32 @@
 
     invoke-direct {v0, v5, v7, v6, v9}, Lcom/android/settings/OneROMExtras$ZetaNovaView;->spawnBurst(FFII)V
 
-    .line 426
+    .line 434
     invoke-interface {v2}, Ljava/util/Iterator;->remove()V
 
-    .line 427
+    .line 435
     nop
 
-    .line 428
+    .line 436
     move v5, v8
 
     goto :goto_28a
 
-    .line 431
+    .line 439
     :cond_288
     goto :goto_234
 
-    .line 414
+    .line 422
     :cond_289
     move v5, v13
 
-    .line 432
+    .line 440
     :goto_28a
     if-eqz v5, :cond_28e
 
     goto/16 :goto_1f5
 
-    .line 435
+    .line 443
     :cond_28e
     iget v5, v3, Lcom/android/settings/OneROMExtras$Enemy;->x:F
 
@@ -1480,19 +1480,19 @@
 
     sub-float/2addr v5, v7
 
-    .line 436
+    .line 444
     iget v7, v3, Lcom/android/settings/OneROMExtras$Enemy;->y:F
 
     iget v9, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mShipY:F
 
     sub-float/2addr v7, v9
 
-    .line 437
+    .line 445
     iget v9, v3, Lcom/android/settings/OneROMExtras$Enemy;->radius:F
 
     add-float/2addr v9, v1
 
-    .line 438
+    .line 446
     mul-float/2addr v5, v5
 
     mul-float/2addr v7, v7
@@ -1505,24 +1505,24 @@
 
     if-gtz v5, :cond_30e
 
-    .line 439
+    .line 447
     iget v5, v3, Lcom/android/settings/OneROMExtras$Enemy;->kind:I
 
     const v7, -0xc71083
 
     if-ne v5, v8, :cond_2c9
 
-    .line 440
+    .line 448
     iput-boolean v8, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mHasShield:Z
 
-    .line 441
+    .line 449
     iget v5, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mScore:I
 
     add-int/lit8 v5, v5, 0x19
 
     iput v5, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mScore:I
 
-    .line 442
+    .line 450
     iget v5, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mScore:I
 
     div-int/lit16 v5, v5, 0x96
@@ -1531,10 +1531,10 @@
 
     iput v5, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mWave:I
 
-    .line 443
+    .line 451
     invoke-virtual {v0, v11}, Lcom/android/settings/OneROMExtras$ZetaNovaView;->performHapticFeedback(I)Z
 
-    .line 444
+    .line 452
     iget v5, v3, Lcom/android/settings/OneROMExtras$Enemy;->x:F
 
     iget v3, v3, Lcom/android/settings/OneROMExtras$Enemy;->y:F
@@ -1543,24 +1543,24 @@
 
     invoke-direct {v0, v5, v3, v7, v6}, Lcom/android/settings/OneROMExtras$ZetaNovaView;->spawnBurst(FFII)V
 
-    .line 445
+    .line 453
     invoke-interface {v2}, Ljava/util/Iterator;->remove()V
 
     goto :goto_30e
 
-    .line 446
+    .line 454
     :cond_2c9
     iget-boolean v3, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mHasShield:Z
 
     if-eqz v3, :cond_2df
 
-    .line 447
+    .line 455
     iput-boolean v13, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mHasShield:Z
 
-    .line 448
+    .line 456
     invoke-virtual {v0, v8}, Lcom/android/settings/OneROMExtras$ZetaNovaView;->performHapticFeedback(I)Z
 
-    .line 449
+    .line 457
     iget v3, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mShipX:F
 
     iget v5, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mShipY:F
@@ -1569,19 +1569,19 @@
 
     invoke-direct {v0, v3, v5, v7, v6}, Lcom/android/settings/OneROMExtras$ZetaNovaView;->spawnBurst(FFII)V
 
-    .line 450
+    .line 458
     invoke-interface {v2}, Ljava/util/Iterator;->remove()V
 
     goto :goto_30e
 
-    .line 452
+    .line 460
     :cond_2df
     iput-boolean v8, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mGameOver:Z
 
-    .line 453
+    .line 461
     invoke-virtual {v0, v13}, Lcom/android/settings/OneROMExtras$ZetaNovaView;->performHapticFeedback(I)Z
 
-    .line 454
+    .line 462
     iget v1, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mShipX:F
 
     iget v3, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mShipY:F
@@ -1590,22 +1590,22 @@
 
     invoke-direct {v0, v1, v3, v6, v4}, Lcom/android/settings/OneROMExtras$ZetaNovaView;->spawnBurst(FFII)V
 
-    .line 455
+    .line 463
     iget v1, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mScore:I
 
     iget v3, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mBest:I
 
     if-le v1, v3, :cond_30a
 
-    .line 456
+    .line 464
     iget v1, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mScore:I
 
     iput v1, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mBest:I
 
-    .line 457
+    .line 465
     iput-boolean v8, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mNewBest:Z
 
-    .line 458
+    .line 466
     iget-object v1, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mPrefs:Landroid/content/SharedPreferences;
 
     invoke-interface {v1}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
@@ -1622,24 +1622,24 @@
 
     invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
 
-    .line 460
+    .line 468
     :cond_30a
     invoke-interface {v2}, Ljava/util/Iterator;->remove()V
 
-    .line 461
+    .line 469
     goto :goto_310
 
-    .line 464
+    .line 472
     :cond_30e
     :goto_30e
     goto/16 :goto_1f5
 
-    .line 465
+    .line 473
     :cond_310
     :goto_310
     return-void
 
-    .line 354
+    .line 362
     :cond_311
     :goto_311
     return-void
@@ -1650,7 +1650,7 @@
 .method protected onDraw(Landroid/graphics/Canvas;)V
     .registers 32
 
-    .line 469
+    .line 477
     move-object/from16 v0, p0
 
     move-object/from16 v1, p1
@@ -1665,13 +1665,13 @@
 
     goto/16 :goto_543
 
-    .line 471
+    .line 479
     :cond_e
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
     move-result-wide v9
 
-    .line 472
+    .line 480
     iget-wide v2, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mLastFrameMs:J
 
     const-wide/16 v4, 0x0
@@ -1701,26 +1701,26 @@
 
     move-result v2
 
-    .line 473
+    .line 481
     :goto_2d
     iput-wide v9, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mLastFrameMs:J
 
-    .line 474
+    .line 482
     invoke-direct {v0, v2}, Lcom/android/settings/OneROMExtras$ZetaNovaView;->update(F)V
 
-    .line 476
+    .line 484
     const v2, -0xfaf8ef
 
     invoke-virtual {v1, v2}, Landroid/graphics/Canvas;->drawColor(I)V
 
-    .line 478
+    .line 486
     iget-object v2, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mPaint:Landroid/graphics/Paint;
 
     sget-object v3, Landroid/graphics/Paint$Style;->FILL:Landroid/graphics/Paint$Style;
 
     invoke-virtual {v2, v3}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 479
+    .line 487
     iget-object v2, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mPaint:Landroid/graphics/Paint;
 
     new-instance v11, Landroid/graphics/RadialGradient;
@@ -1759,7 +1759,7 @@
 
     invoke-virtual {v2, v11}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    .line 482
+    .line 490
     iget v2, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mWidth:I
 
     int-to-float v4, v2
@@ -1776,14 +1776,14 @@
 
     invoke-virtual/range {v1 .. v6}, Landroid/graphics/Canvas;->drawRect(FFFFLandroid/graphics/Paint;)V
 
-    .line 483
+    .line 491
     iget-object v2, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mPaint:Landroid/graphics/Paint;
 
     const/4 v11, 0x0
 
     invoke-virtual {v2, v11}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    .line 485
+    .line 493
     iget-object v2, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mStars:Ljava/util/List;
 
     invoke-interface {v2}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -1805,19 +1805,19 @@
 
     check-cast v3, Lcom/android/settings/OneROMExtras$Star;
 
-    .line 486
+    .line 494
     iget-object v4, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mPaint:Landroid/graphics/Paint;
 
     invoke-virtual {v4, v12}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 487
+    .line 495
     iget-object v4, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mPaint:Landroid/graphics/Paint;
 
     iget v5, v3, Lcom/android/settings/OneROMExtras$Star;->alpha:I
 
     invoke-virtual {v4, v5}, Landroid/graphics/Paint;->setAlpha(I)V
 
-    .line 488
+    .line 496
     iget v4, v3, Lcom/android/settings/OneROMExtras$Star;->x:F
 
     iget v5, v3, Lcom/android/settings/OneROMExtras$Star;->y:F
@@ -1828,10 +1828,10 @@
 
     invoke-virtual {v1, v4, v5, v3, v6}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 489
+    .line 497
     goto :goto_80
 
-    .line 491
+    .line 499
     :cond_a5
     iget-object v2, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mPaint:Landroid/graphics/Paint;
 
@@ -1839,7 +1839,7 @@
 
     invoke-virtual {v2, v13}, Landroid/graphics/Paint;->setAlpha(I)V
 
-    .line 492
+    .line 500
     iget-object v2, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mBolts:Ljava/util/List;
 
     invoke-interface {v2}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -1867,12 +1867,12 @@
 
     check-cast v2, Lcom/android/settings/OneROMExtras$Bolt;
 
-    .line 493
+    .line 501
     iget-object v3, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mPaint:Landroid/graphics/Paint;
 
     invoke-virtual {v3, v15}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 494
+    .line 502
     iget v3, v2, Lcom/android/settings/OneROMExtras$Bolt;->x:F
 
     iget v4, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mDensity:F
@@ -1929,10 +1929,10 @@
 
     invoke-virtual/range {v1 .. v8}, Landroid/graphics/Canvas;->drawRoundRect(FFFFFFLandroid/graphics/Paint;)V
 
-    .line 498
+    .line 506
     goto :goto_b2
 
-    .line 500
+    .line 508
     :cond_fc
     iget-object v2, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mEnemies:Ljava/util/List;
 
@@ -1959,10 +1959,10 @@
 
     check-cast v2, Lcom/android/settings/OneROMExtras$Enemy;
 
-    .line 501
+    .line 509
     invoke-virtual {v1}, Landroid/graphics/Canvas;->save()I
 
-    .line 502
+    .line 510
     iget v6, v2, Lcom/android/settings/OneROMExtras$Enemy;->x:F
 
     move/from16 v17, v7
@@ -1971,36 +1971,36 @@
 
     invoke-virtual {v1, v6, v7}, Landroid/graphics/Canvas;->translate(FF)V
 
-    .line 503
+    .line 511
     iget v6, v2, Lcom/android/settings/OneROMExtras$Enemy;->rot:F
 
     invoke-virtual {v1, v6}, Landroid/graphics/Canvas;->rotate(F)V
 
-    .line 504
+    .line 512
     iget v6, v2, Lcom/android/settings/OneROMExtras$Enemy;->kind:I
 
     if-ne v6, v4, :cond_180
 
-    .line 505
+    .line 513
     iget-object v4, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mPaint:Landroid/graphics/Paint;
 
     sget-object v5, Landroid/graphics/Paint$Style;->FILL:Landroid/graphics/Paint$Style;
 
     invoke-virtual {v4, v5}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 506
+    .line 514
     iget-object v4, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mPaint:Landroid/graphics/Paint;
 
     invoke-virtual {v4, v3}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 507
+    .line 515
     iget-object v3, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mPaint:Landroid/graphics/Paint;
 
     const/16 v4, 0xd2
 
     invoke-virtual {v3, v4}, Landroid/graphics/Paint;->setAlpha(I)V
 
-    .line 508
+    .line 516
     new-instance v3, Landroid/graphics/RectF;
 
     iget v4, v2, Lcom/android/settings/OneROMExtras$Enemy;->radius:F
@@ -2025,7 +2025,7 @@
 
     invoke-direct {v3, v4, v5, v6, v2}, Landroid/graphics/RectF;-><init>(FFFF)V
 
-    .line 509
+    .line 517
     iget v2, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mDensity:F
 
     const/high16 v4, 0x40800000    # 4.0f
@@ -2040,14 +2040,14 @@
 
     invoke-virtual {v1, v3, v2, v5, v6}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    .line 510
+    .line 518
     iget-object v2, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mPaint:Landroid/graphics/Paint;
 
     sget-object v5, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
 
     invoke-virtual {v2, v5}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 511
+    .line 519
     iget-object v2, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mPaint:Landroid/graphics/Paint;
 
     iget v5, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mDensity:F
@@ -2056,12 +2056,12 @@
 
     invoke-virtual {v2, v5}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 512
+    .line 520
     iget-object v2, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mPaint:Landroid/graphics/Paint;
 
     invoke-virtual {v2, v12}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 513
+    .line 521
     iget v2, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mDensity:F
 
     mul-float/2addr v2, v4
@@ -2074,21 +2074,21 @@
 
     invoke-virtual {v1, v3, v2, v5, v4}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    .line 514
+    .line 522
     goto :goto_1ca
 
-    .line 515
+    .line 523
     :cond_180
     iget v3, v2, Lcom/android/settings/OneROMExtras$Enemy;->radius:F
 
-    .line 516
+    .line 524
     iget-object v6, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mPaint:Landroid/graphics/Paint;
 
     sget-object v7, Landroid/graphics/Paint$Style;->FILL:Landroid/graphics/Paint$Style;
 
     invoke-virtual {v6, v7}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 517
+    .line 525
     iget-object v6, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mPaint:Landroid/graphics/Paint;
 
     iget v2, v2, Lcom/android/settings/OneROMExtras$Enemy;->hp:I
@@ -2105,26 +2105,26 @@
     :goto_195
     invoke-virtual {v6, v2}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 518
+    .line 526
     iget-object v2, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mPaint:Landroid/graphics/Paint;
 
     const/16 v4, 0x2d
 
     invoke-virtual {v2, v4}, Landroid/graphics/Paint;->setAlpha(I)V
 
-    .line 519
+    .line 527
     iget-object v2, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mPaint:Landroid/graphics/Paint;
 
     invoke-virtual {v1, v5, v5, v3, v2}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 520
+    .line 528
     iget-object v2, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mPaint:Landroid/graphics/Paint;
 
     sget-object v4, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
 
     invoke-virtual {v2, v4}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 521
+    .line 529
     iget-object v2, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mPaint:Landroid/graphics/Paint;
 
     const v4, 0x4019999a    # 2.4f
@@ -2135,14 +2135,14 @@
 
     invoke-virtual {v2, v5}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 522
+    .line 530
     iget-object v2, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mPaint:Landroid/graphics/Paint;
 
     const/16 v4, 0xeb
 
     invoke-virtual {v2, v4}, Landroid/graphics/Paint;->setAlpha(I)V
 
-    .line 523
+    .line 531
     neg-float v2, v3
 
     const v4, 0x3f3851ec    # 0.72f
@@ -2159,16 +2159,16 @@
 
     invoke-virtual/range {v1 .. v6}, Landroid/graphics/Canvas;->drawRect(FFFFLandroid/graphics/Paint;)V
 
-    .line 525
+    .line 533
     :goto_1ca
     invoke-virtual {v1}, Landroid/graphics/Canvas;->restore()V
 
-    .line 526
+    .line 534
     move/from16 v7, v17
 
     goto/16 :goto_102
 
-    .line 528
+    .line 536
     :cond_1d1
     move/from16 v17, v7
 
@@ -2178,7 +2178,7 @@
 
     invoke-virtual {v2, v6}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 529
+    .line 537
     iget-object v2, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mParticles:Ljava/util/List;
 
     invoke-interface {v2}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -2198,14 +2198,14 @@
 
     check-cast v6, Lcom/android/settings/OneROMExtras$Particle;
 
-    .line 530
+    .line 538
     iget-object v7, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mPaint:Landroid/graphics/Paint;
 
     iget v14, v6, Lcom/android/settings/OneROMExtras$Particle;->color:I
 
     invoke-virtual {v7, v14}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 531
+    .line 539
     iget-object v7, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mPaint:Landroid/graphics/Paint;
 
     iget v14, v6, Lcom/android/settings/OneROMExtras$Particle;->life:F
@@ -2222,7 +2222,7 @@
 
     invoke-virtual {v7, v14}, Landroid/graphics/Paint;->setAlpha(I)V
 
-    .line 532
+    .line 540
     iget v7, v6, Lcom/android/settings/OneROMExtras$Particle;->x:F
 
     iget v14, v6, Lcom/android/settings/OneROMExtras$Particle;->y:F
@@ -2239,12 +2239,12 @@
 
     invoke-virtual {v1, v7, v14, v8, v6}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 533
+    .line 541
     move/from16 v8, v19
 
     goto :goto_1e0
 
-    .line 534
+    .line 542
     :cond_216
     move/from16 v19, v8
 
@@ -2252,7 +2252,7 @@
 
     invoke-virtual {v2, v13}, Landroid/graphics/Paint;->setAlpha(I)V
 
-    .line 536
+    .line 544
     iget-boolean v2, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mGameOver:Z
 
     const/high16 v7, 0x40a00000    # 5.0f
@@ -2263,10 +2263,10 @@
 
     if-nez v2, :cond_325
 
-    .line 537
+    .line 545
     invoke-virtual {v1}, Landroid/graphics/Canvas;->save()I
 
-    .line 538
+    .line 546
     iget v2, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mShipX:F
 
     const/high16 v20, 0x41900000    # 18.0f
@@ -2275,7 +2275,7 @@
 
     invoke-virtual {v1, v2, v6}, Landroid/graphics/Canvas;->translate(FF)V
 
-    .line 539
+    .line 547
     iget v2, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mBank:F
 
     const/high16 v6, 0x41f00000    # 30.0f
@@ -2284,19 +2284,19 @@
 
     invoke-virtual {v1, v2}, Landroid/graphics/Canvas;->rotate(F)V
 
-    .line 541
+    .line 549
     iget-boolean v2, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mHasShield:Z
 
     if-eqz v2, :cond_267
 
-    .line 542
+    .line 550
     iget-object v2, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mPaint:Landroid/graphics/Paint;
 
     sget-object v6, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
 
     invoke-virtual {v2, v6}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 543
+    .line 551
     iget-object v2, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mPaint:Landroid/graphics/Paint;
 
     const/high16 v21, 0x40200000    # 2.5f
@@ -2307,19 +2307,19 @@
 
     invoke-virtual {v2, v6}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 544
+    .line 552
     iget-object v2, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mPaint:Landroid/graphics/Paint;
 
     invoke-virtual {v2, v3}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 545
+    .line 553
     iget-object v2, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mPaint:Landroid/graphics/Paint;
 
     const/16 v3, 0xb9
 
     invoke-virtual {v2, v3}, Landroid/graphics/Paint;->setAlpha(I)V
 
-    .line 546
+    .line 554
     const/high16 v2, 0x41e00000    # 28.0f
 
     iget v3, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mDensity:F
@@ -2330,7 +2330,7 @@
 
     invoke-virtual {v1, v5, v5, v3, v2}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 549
+    .line 557
     :cond_267
     long-to-double v2, v9
 
@@ -2352,26 +2352,26 @@
 
     mul-float/2addr v2, v3
 
-    .line 550
+    .line 558
     iget-object v3, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mPaint:Landroid/graphics/Paint;
 
     sget-object v6, Landroid/graphics/Paint$Style;->FILL:Landroid/graphics/Paint$Style;
 
     invoke-virtual {v3, v6}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 551
+    .line 559
     iget-object v3, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mPaint:Landroid/graphics/Paint;
 
     invoke-virtual {v3, v15}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 552
+    .line 560
     iget-object v3, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mPaint:Landroid/graphics/Paint;
 
     const/16 v6, 0xc8
 
     invoke-virtual {v3, v6}, Landroid/graphics/Paint;->setAlpha(I)V
 
-    .line 553
+    .line 561
     iget v3, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mDensity:F
 
     mul-float/2addr v3, v14
@@ -2392,12 +2392,12 @@
 
     invoke-virtual {v1, v5, v3, v6, v2}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 555
+    .line 563
     iget-object v2, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mShipPath:Landroid/graphics/Path;
 
     invoke-virtual {v2}, Landroid/graphics/Path;->reset()V
 
-    .line 556
+    .line 564
     iget-object v2, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mShipPath:Landroid/graphics/Path;
 
     iget v3, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mDensity:F
@@ -2408,7 +2408,7 @@
 
     invoke-virtual {v2, v5, v3}, Landroid/graphics/Path;->moveTo(FF)V
 
-    .line 557
+    .line 565
     iget-object v2, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mShipPath:Landroid/graphics/Path;
 
     iget v3, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mDensity:F
@@ -2421,7 +2421,7 @@
 
     invoke-virtual {v2, v3, v9}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 558
+    .line 566
     iget-object v2, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mShipPath:Landroid/graphics/Path;
 
     iget v3, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mDensity:F
@@ -2436,7 +2436,7 @@
 
     invoke-virtual {v2, v3, v10}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 559
+    .line 567
     iget-object v2, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mShipPath:Landroid/graphics/Path;
 
     iget v3, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mDensity:F
@@ -2445,7 +2445,7 @@
 
     invoke-virtual {v2, v5, v3}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 560
+    .line 568
     iget-object v2, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mShipPath:Landroid/graphics/Path;
 
     const/high16 v3, -0x3f400000    # -6.0f
@@ -2462,7 +2462,7 @@
 
     invoke-virtual {v2, v5, v9}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 561
+    .line 569
     iget-object v2, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mShipPath:Landroid/graphics/Path;
 
     const/high16 v3, -0x3e700000    # -18.0f
@@ -2477,12 +2477,12 @@
 
     invoke-virtual {v2, v5, v3}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 562
+    .line 570
     iget-object v2, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mShipPath:Landroid/graphics/Path;
 
     invoke-virtual {v2}, Landroid/graphics/Path;->close()V
 
-    .line 564
+    .line 572
     iget-object v2, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mPaint:Landroid/graphics/Paint;
 
     new-instance v21, Landroid/graphics/LinearGradient;
@@ -2511,33 +2511,33 @@
 
     invoke-virtual {v2, v3}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    .line 567
+    .line 575
     iget-object v2, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mPaint:Landroid/graphics/Paint;
 
     invoke-virtual {v2, v13}, Landroid/graphics/Paint;->setAlpha(I)V
 
-    .line 568
+    .line 576
     iget-object v2, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mShipPath:Landroid/graphics/Path;
 
     iget-object v3, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mPaint:Landroid/graphics/Paint;
 
     invoke-virtual {v1, v2, v3}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
-    .line 569
+    .line 577
     iget-object v2, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mPaint:Landroid/graphics/Paint;
 
     invoke-virtual {v2, v11}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    .line 570
+    .line 578
     invoke-virtual {v1}, Landroid/graphics/Canvas;->restore()V
 
     goto :goto_327
 
-    .line 536
+    .line 544
     :cond_325
     const/high16 v20, 0x41900000    # 18.0f
 
-    .line 574
+    .line 582
     :goto_327
     iget-object v2, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mPaint:Landroid/graphics/Paint;
 
@@ -2545,14 +2545,14 @@
 
     invoke-virtual {v2, v3}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 575
+    .line 583
     iget-object v2, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mPaint:Landroid/graphics/Paint;
 
     const v3, 0x33ffffff
 
     invoke-virtual {v2, v3}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 576
+    .line 584
     iget-object v2, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mExitBtn:Landroid/graphics/RectF;
 
     iget v3, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mDensity:F
@@ -2569,24 +2569,24 @@
 
     invoke-virtual {v1, v2, v3, v6, v9}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    .line 578
+    .line 586
     iget-object v2, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mText:Landroid/graphics/Paint;
 
     invoke-virtual {v2, v12}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 579
+    .line 587
     iget-object v2, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mText:Landroid/graphics/Paint;
 
     sget-object v3, Landroid/graphics/Paint$Align;->CENTER:Landroid/graphics/Paint$Align;
 
     invoke-virtual {v2, v3}, Landroid/graphics/Paint;->setTextAlign(Landroid/graphics/Paint$Align;)V
 
-    .line 580
+    .line 588
     iget-object v2, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mText:Landroid/graphics/Paint;
 
     invoke-virtual {v2, v4}, Landroid/graphics/Paint;->setFakeBoldText(Z)V
 
-    .line 581
+    .line 589
     iget-object v2, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mText:Landroid/graphics/Paint;
 
     const/high16 v3, 0x41500000    # 13.0f
@@ -2597,7 +2597,7 @@
 
     invoke-virtual {v2, v6}, Landroid/graphics/Paint;->setTextSize(F)V
 
-    .line 582
+    .line 590
     iget-object v2, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mExitBtn:Landroid/graphics/RectF;
 
     invoke-virtual {v2}, Landroid/graphics/RectF;->centerX()F
@@ -2624,7 +2624,7 @@
 
     invoke-virtual {v1, v9, v2, v3, v6}, Landroid/graphics/Canvas;->drawText(Ljava/lang/String;FFLandroid/graphics/Paint;)V
 
-    .line 584
+    .line 592
     iget-object v2, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mExitBtn:Landroid/graphics/RectF;
 
     invoke-virtual {v2}, Landroid/graphics/RectF;->centerY()F
@@ -2637,14 +2637,14 @@
 
     add-float/2addr v2, v3
 
-    .line 585
+    .line 593
     iget-object v3, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mText:Landroid/graphics/Paint;
 
     sget-object v6, Landroid/graphics/Paint$Align;->LEFT:Landroid/graphics/Paint$Align;
 
     invoke-virtual {v3, v6}, Landroid/graphics/Paint;->setTextAlign(Landroid/graphics/Paint$Align;)V
 
-    .line 586
+    .line 594
     iget-object v3, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mText:Landroid/graphics/Paint;
 
     iget v6, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mDensity:F
@@ -2653,14 +2653,14 @@
 
     invoke-virtual {v3, v6}, Landroid/graphics/Paint;->setTextSize(F)V
 
-    .line 587
+    .line 595
     iget-object v3, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mText:Landroid/graphics/Paint;
 
     const v6, -0x1f1901
 
     invoke-virtual {v3, v6}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 588
+    .line 596
     iget v3, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mScore:I
 
     iget v6, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mWave:I
@@ -2707,7 +2707,7 @@
 
     invoke-virtual {v1, v3, v6, v2, v7}, Landroid/graphics/Canvas;->drawText(Ljava/lang/String;FFLandroid/graphics/Paint;)V
 
-    .line 590
+    .line 598
     iget-object v3, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mText:Landroid/graphics/Paint;
 
     const/high16 v6, 0x41400000    # 12.0f
@@ -2718,14 +2718,14 @@
 
     invoke-virtual {v3, v7}, Landroid/graphics/Paint;->setTextSize(F)V
 
-    .line 591
+    .line 599
     iget-object v3, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mText:Landroid/graphics/Paint;
 
     const v6, -0x655a32
 
     invoke-virtual {v3, v6}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 592
+    .line 600
     iget v3, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mBest:I
 
     iget-boolean v6, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mHasShield:Z
@@ -2782,7 +2782,7 @@
 
     invoke-virtual {v1, v3, v6, v2, v7}, Landroid/graphics/Canvas;->drawText(Ljava/lang/String;FFLandroid/graphics/Paint;)V
 
-    .line 595
+    .line 603
     iget-boolean v2, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mStarted:Z
 
     if-eqz v2, :cond_416
@@ -2791,7 +2791,7 @@
 
     if-eqz v2, :cond_53f
 
-    .line 596
+    .line 604
     :cond_416
     iget v2, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mWidth:I
 
@@ -2801,14 +2801,14 @@
 
     mul-float/2addr v2, v3
 
-    .line 597
+    .line 605
     const/high16 v3, 0x433e0000    # 190.0f
 
     iget v6, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mDensity:F
 
     mul-float/2addr v6, v3
 
-    .line 598
+    .line 606
     new-instance v3, Landroid/graphics/RectF;
 
     iget v7, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mWidth:I
@@ -2849,14 +2849,14 @@
 
     invoke-direct {v3, v7, v8, v9, v2}, Landroid/graphics/RectF;-><init>(FFFF)V
 
-    .line 601
+    .line 609
     iget-object v2, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mPaint:Landroid/graphics/Paint;
 
     const v6, -0x19efead8
 
     invoke-virtual {v2, v6}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 602
+    .line 610
     iget v2, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mDensity:F
 
     const/high16 v6, 0x41b00000    # 22.0f
@@ -2871,14 +2871,14 @@
 
     invoke-virtual {v1, v3, v2, v7, v8}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    .line 603
+    .line 611
     iget-object v2, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mPaint:Landroid/graphics/Paint;
 
     sget-object v7, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
 
     invoke-virtual {v2, v7}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 604
+    .line 612
     iget-object v2, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mPaint:Landroid/graphics/Paint;
 
     iget v7, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mDensity:F
@@ -2887,14 +2887,14 @@
 
     invoke-virtual {v2, v7}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 605
+    .line 613
     iget-object v2, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mPaint:Landroid/graphics/Paint;
 
     const v7, -0x939c01
 
     invoke-virtual {v2, v7}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 606
+    .line 614
     iget v2, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mDensity:F
 
     mul-float/2addr v2, v6
@@ -2907,19 +2907,19 @@
 
     invoke-virtual {v1, v3, v2, v7, v6}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    .line 608
+    .line 616
     iget-object v2, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mText:Landroid/graphics/Paint;
 
     sget-object v6, Landroid/graphics/Paint$Align;->CENTER:Landroid/graphics/Paint$Align;
 
     invoke-virtual {v2, v6}, Landroid/graphics/Paint;->setTextAlign(Landroid/graphics/Paint$Align;)V
 
-    .line 609
+    .line 617
     iget-object v2, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mText:Landroid/graphics/Paint;
 
     invoke-virtual {v2, v4}, Landroid/graphics/Paint;->setFakeBoldText(Z)V
 
-    .line 610
+    .line 618
     iget-object v2, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mText:Landroid/graphics/Paint;
 
     const/high16 v6, 0x41c00000    # 24.0f
@@ -2930,12 +2930,12 @@
 
     invoke-virtual {v2, v7}, Landroid/graphics/Paint;->setTextSize(F)V
 
-    .line 611
+    .line 619
     iget-object v2, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mText:Landroid/graphics/Paint;
 
     invoke-virtual {v2, v12}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 612
+    .line 620
     iget-boolean v2, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mGameOver:Z
 
     if-eqz v2, :cond_49d
@@ -2966,14 +2966,14 @@
 
     invoke-virtual {v1, v2, v6, v7, v8}, Landroid/graphics/Canvas;->drawText(Ljava/lang/String;FFLandroid/graphics/Paint;)V
 
-    .line 614
+    .line 622
     iget-object v2, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mText:Landroid/graphics/Paint;
 
     const/4 v6, 0x0
 
     invoke-virtual {v2, v6}, Landroid/graphics/Paint;->setFakeBoldText(Z)V
 
-    .line 615
+    .line 623
     iget-object v2, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mText:Landroid/graphics/Paint;
 
     iget v6, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mDensity:F
@@ -2982,19 +2982,19 @@
 
     invoke-virtual {v2, v6}, Landroid/graphics/Paint;->setTextSize(F)V
 
-    .line 616
+    .line 624
     iget-object v2, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mText:Landroid/graphics/Paint;
 
     const v6, -0x4b3f18
 
     invoke-virtual {v2, v6}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 617
+    .line 625
     iget-boolean v2, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mGameOver:Z
 
     if-eqz v2, :cond_500
 
-    .line 618
+    .line 626
     iget v2, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mScore:I
 
     iget-boolean v6, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mNewBest:Z
@@ -3051,11 +3051,11 @@
 
     goto :goto_502
 
-    .line 619
+    .line 627
     :cond_500
     const-string v2, "OneROM Zeta 9.5.0.2  |  Drag to steer"
 
-    .line 620
+    .line 628
     :goto_502
     invoke-virtual {v3}, Landroid/graphics/RectF;->centerX()F
 
@@ -3075,12 +3075,12 @@
 
     invoke-virtual {v1, v2, v6, v7, v8}, Landroid/graphics/Canvas;->drawText(Ljava/lang/String;FFLandroid/graphics/Paint;)V
 
-    .line 622
+    .line 630
     iget-object v2, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mText:Landroid/graphics/Paint;
 
     invoke-virtual {v2, v4}, Landroid/graphics/Paint;->setFakeBoldText(Z)V
 
-    .line 623
+    .line 631
     iget-object v2, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mText:Landroid/graphics/Paint;
 
     iget v4, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mDensity:F
@@ -3089,12 +3089,12 @@
 
     invoke-virtual {v2, v4}, Landroid/graphics/Paint;->setTextSize(F)V
 
-    .line 624
+    .line 632
     iget-object v2, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mText:Landroid/graphics/Paint;
 
     invoke-virtual {v2, v15}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 625
+    .line 633
     iget-boolean v2, v0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mGameOver:Z
 
     if-eqz v2, :cond_52c
@@ -3125,14 +3125,14 @@
 
     invoke-virtual {v1, v2, v4, v3, v5}, Landroid/graphics/Canvas;->drawText(Ljava/lang/String;FFLandroid/graphics/Paint;)V
 
-    .line 628
+    .line 636
     :cond_53f
     invoke-virtual {v0}, Lcom/android/settings/OneROMExtras$ZetaNovaView;->postInvalidateOnAnimation()V
 
-    .line 629
+    .line 637
     return-void
 
-    .line 469
+    .line 477
     :cond_543
     :goto_543
     return-void
@@ -3141,18 +3141,18 @@
 .method protected onSizeChanged(IIII)V
     .registers 5
 
-    .line 285
+    .line 293
     invoke-super {p0, p1, p2, p3, p4}, Landroid/view/View;->onSizeChanged(IIII)V
 
-    .line 286
+    .line 294
     if-lez p1, :cond_a
 
     if-lez p2, :cond_a
 
-    .line 287
+    .line 295
     invoke-direct {p0, p1, p2}, Lcom/android/settings/OneROMExtras$ZetaNovaView;->initScene(II)V
 
-    .line 289
+    .line 297
     :cond_a
     return-void
 .end method
@@ -3160,27 +3160,27 @@
 .method public onTouchEvent(Landroid/view/MotionEvent;)Z
     .registers 7
 
-    .line 293
+    .line 301
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getActionMasked()I
 
     move-result v0
 
-    .line 294
+    .line 302
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getX()F
 
     move-result v1
 
-    .line 295
+    .line 303
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getY()F
 
     move-result v2
 
-    .line 297
+    .line 305
     const/4 v3, 0x1
 
     if-nez v0, :cond_33
 
-    .line 298
+    .line 306
     iget-object v4, p0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mExitBtn:Landroid/graphics/RectF;
 
     invoke-virtual {v4, v1, v2}, Landroid/graphics/RectF;->contains(FF)Z
@@ -3189,10 +3189,10 @@
 
     if-eqz v2, :cond_24
 
-    .line 299
+    .line 307
     invoke-virtual {p0, v3}, Lcom/android/settings/OneROMExtras$ZetaNovaView;->performHapticFeedback(I)Z
 
-    .line 300
+    .line 308
     iget-object p1, p0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mOnExit:Ljava/lang/Runnable;
 
     if-eqz p1, :cond_23
@@ -3201,11 +3201,11 @@
 
     invoke-interface {p1}, Ljava/lang/Runnable;->run()V
 
-    .line 301
+    .line 309
     :cond_23
     return v3
 
-    .line 303
+    .line 311
     :cond_24
     iget-boolean v2, p0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mStarted:Z
 
@@ -3215,17 +3215,17 @@
 
     if-eqz v2, :cond_33
 
-    .line 304
+    .line 312
     :cond_2c
     invoke-virtual {p0, v3}, Lcom/android/settings/OneROMExtras$ZetaNovaView;->performHapticFeedback(I)Z
 
-    .line 305
+    .line 313
     invoke-direct {p0}, Lcom/android/settings/OneROMExtras$ZetaNovaView;->resetGame()V
 
-    .line 306
+    .line 314
     return v3
 
-    .line 309
+    .line 317
     :cond_33
     if-eqz v0, :cond_3e
 
@@ -3235,7 +3235,7 @@
 
     goto :goto_3e
 
-    .line 315
+    .line 323
     :cond_39
     invoke-super {p0, p1}, Landroid/view/View;->onTouchEvent(Landroid/view/MotionEvent;)Z
 
@@ -3243,7 +3243,7 @@
 
     return p1
 
-    .line 310
+    .line 318
     :cond_3e
     :goto_3e
     iget-boolean p1, p0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mStarted:Z
@@ -3254,7 +3254,7 @@
 
     if-nez p1, :cond_5c
 
-    .line 311
+    .line 319
     iget p1, p0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mDensity:F
 
     const/high16 v0, 0x41c00000    # 24.0f
@@ -3281,7 +3281,7 @@
 
     iput p1, p0, Lcom/android/settings/OneROMExtras$ZetaNovaView;->mTargetX:F
 
-    .line 313
+    .line 321
     :cond_5c
     return v3
 .end method
