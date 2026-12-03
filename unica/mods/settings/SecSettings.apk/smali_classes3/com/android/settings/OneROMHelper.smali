@@ -1358,51 +1358,6 @@
 
     invoke-static/range {v0 .. v5}, Lcom/android/settings/OneROMHelper;->addSwitch(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)Landroidx/preference/SecSwitchPreference;
 
-    .line 532
-    const-string v4, "Pulse rear torch and RGB heartbeat LEDs"
-
-    const-string v2, "onerom_disco_mode"
-
-    const-string v3, "Back light: Disco mode"
-
-    invoke-static/range {v0 .. v5}, Lcom/android/settings/OneROMHelper;->addSwitch(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)Landroidx/preference/SecSwitchPreference;
-
-    .line 533
-    const-string v4, "Toggle rear camera flash LED"
-
-    const-string v2, "onerom_backlight_torch"
-
-    const-string v3, "Back light: Torch"
-
-    invoke-static/range {v0 .. v5}, Lcom/android/settings/OneROMHelper;->addSwitch(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)Landroidx/preference/SecSwitchPreference;
-
-    .line 534
-    const-string v4, "Toggle rear heartbeat sensor Red LED"
-
-    const-string v2, "onerom_backlight_red"
-
-    const-string v3, "Back light: Red LED"
-
-    invoke-static/range {v0 .. v5}, Lcom/android/settings/OneROMHelper;->addSwitch(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)Landroidx/preference/SecSwitchPreference;
-
-    .line 535
-    const-string v4, "Toggle rear heartbeat sensor Green LED"
-
-    const-string v2, "onerom_backlight_green"
-
-    const-string v3, "Back light: Green LED"
-
-    invoke-static/range {v0 .. v5}, Lcom/android/settings/OneROMHelper;->addSwitch(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)Landroidx/preference/SecSwitchPreference;
-
-    .line 536
-    const-string v4, "Toggle rear heartbeat sensor Blue LED"
-
-    const-string v2, "onerom_backlight_blue"
-
-    const-string v3, "Back light: Blue LED"
-
-    invoke-static/range {v0 .. v5}, Lcom/android/settings/OneROMHelper;->addSwitch(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)Landroidx/preference/SecSwitchPreference;
-
     return-void
 .end method
 

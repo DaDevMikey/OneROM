@@ -209,6 +209,12 @@ the public AOSP test key and will not produce byte-identical release ZIPs.
 
 ---
 
+## Planned Features
+
+- **Rear Heartbeat Sensor RGB LEDs & Disco Mode**: Kernel support for exposing the MAX86915 rear heartbeat sensor LEDs (Red, Green, Blue) alongside the rear flash/torch, with separate per-color toggles and a Disco mode inside a OneROM Settings popup (requires kernel driver support in `OneKernel-9820`; currently only the rear flash is supported).
+
+---
+
 ## License
 
 This project is licensed under [GNU General Public License v3.0](LICENSE). Upstream components, tools, and proprietary blobs retain their respective licenses and copyrights.

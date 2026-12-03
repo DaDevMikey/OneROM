@@ -70,118 +70,12 @@
 
     move-result p2
 
-    if-eqz p2, :cond_check_disco
-
-    if-eqz p1, :set_hl_off
-
-    const-string p2, "true"
-
-    goto :apply_hl_prop
-
-    :set_hl_off
-    const-string p2, "false"
-
-    :apply_hl_prop
-    const-string v0, "persist.debug.sysui.headline"
-
-    invoke-static {v0, p2}, Landroid/os/SemSystemProperties;->set(Ljava/lang/String;Ljava/lang/String;)V
-
-    iget-object p2, p0, Lcom/android/settings/OneROMHelper$2;->val$context:Landroid/content/Context;
-
-    invoke-static {p2}, Lcom/android/settings/OneROMExtras;->showSystemUiRestartDialog(Landroid/content/Context;)V
-
-    goto :cond_done
-
-    :cond_check_disco
-    const-string p2, "onerom_disco_mode"
-
-    iget-object v0, p0, Lcom/android/settings/OneROMHelper$2;->val$key:Ljava/lang/String;
-
-    invoke-virtual {p2, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result p2
-
-    if-eqz p2, :cond_check_torch
-
-    iget-object p2, p0, Lcom/android/settings/OneROMHelper$2;->val$context:Landroid/content/Context;
-
-    invoke-static {p2, p1}, Lcom/android/settings/OneROMExtras;->setDiscoMode(Landroid/content/Context;Z)V
-
-    goto :cond_done
-
-    :cond_check_torch
-    const-string p2, "onerom_backlight_torch"
-
-    iget-object v0, p0, Lcom/android/settings/OneROMHelper$2;->val$key:Ljava/lang/String;
-
-    invoke-virtual {p2, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result p2
-
-    if-eqz p2, :cond_check_red
-
-    iget-object p2, p0, Lcom/android/settings/OneROMHelper$2;->val$context:Landroid/content/Context;
-
-    invoke-static {p2, p1}, Lcom/android/settings/OneROMExtras;->setTorchEnabled(Landroid/content/Context;Z)V
-
-    goto :cond_done
-
-    :cond_check_red
-    const-string p2, "onerom_backlight_red"
-
-    iget-object v0, p0, Lcom/android/settings/OneROMHelper$2;->val$key:Ljava/lang/String;
-
-    invoke-virtual {p2, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result p2
-
-    if-eqz p2, :cond_check_green
-
-    iget-object p2, p0, Lcom/android/settings/OneROMHelper$2;->val$context:Landroid/content/Context;
-
-    const-string v0, "red"
-
-    invoke-static {p2, v0, p1}, Lcom/android/settings/OneROMExtras;->setRearLedEnabled(Landroid/content/Context;Ljava/lang/String;Z)V
-
-    goto :goto_done
-
-    :cond_check_green
-    const-string p2, "onerom_backlight_green"
-
-    iget-object v0, p0, Lcom/android/settings/OneROMHelper$2;->val$key:Ljava/lang/String;
-
-    invoke-virtual {p2, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result p2
-
-    if-eqz p2, :cond_check_blue
-
-    iget-object p2, p0, Lcom/android/settings/OneROMHelper$2;->val$context:Landroid/content/Context;
-
-    const-string v0, "green"
-
-    invoke-static {p2, v0, p1}, Lcom/android/settings/OneROMExtras;->setRearLedEnabled(Landroid/content/Context;Ljava/lang/String;Z)V
-
-    goto :goto_done
-
-    :cond_check_blue
-    const-string p2, "onerom_backlight_blue"
-
-    iget-object v0, p0, Lcom/android/settings/OneROMHelper$2;->val$key:Ljava/lang/String;
-
-    invoke-virtual {p2, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result p2
-
     if-eqz p2, :cond_check_vk_key
 
     iget-object p2, p0, Lcom/android/settings/OneROMHelper$2;->val$context:Landroid/content/Context;
 
-    const-string v0, "blue"
+    invoke-static {p2, p1}, Lcom/android/settings/OneROMExtras;->onHeadlinePillToggled(Landroid/content/Context;Z)V
 
-    invoke-static {p2, v0, p1}, Lcom/android/settings/OneROMExtras;->setRearLedEnabled(Landroid/content/Context;Ljava/lang/String;Z)V
-
-    :goto_done
     goto :cond_done
 
     :cond_check_vk_key

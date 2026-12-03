@@ -14,6 +14,8 @@ OneROM Zeta 9.5 packages **OneKERNEL+ 9.5** for the Samsung Galaxy S10 LTE (`bey
   - GPU frequency optimizations (806 MHz GPU default)
   - Integrated KernelSU Next (v3.4.0-legacy, ksuver 33294, UAPI 4)
   - Full compatibility with One UI 9.5 / Android 17 QPR2 on Exynos 9820
+- **Planned Features**:
+  - Rear heartbeat sensor (MAX86915) Red, Green, and Blue LED control from userspace/sysfs for OneROM Settings back-light toggles and Disco mode.
 
 ## Bundled Kernel Binaries
 

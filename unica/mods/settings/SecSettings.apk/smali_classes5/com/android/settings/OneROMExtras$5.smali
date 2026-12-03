@@ -30,7 +30,7 @@
         }
     .end annotation
 
-    .line 647
+    .line 639
     iput-object p1, p0, Lcom/android/settings/OneROMExtras$5;->val$ctx:Landroid/content/Context;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -43,7 +43,7 @@
 .method public onClick(Landroid/content/DialogInterface;I)V
     .registers 4
 
-    .line 651
+    .line 643
     :try_start_0
     iget-object p1, p0, Lcom/android/settings/OneROMExtras$5;->val$ctx:Landroid/content/Context;
 
@@ -55,7 +55,7 @@
 
     check-cast p1, Landroid/os/PowerManager;
 
-    .line 652
+    .line 644
     if-eqz p1, :cond_10
 
     const/4 p2, 0x0
@@ -64,15 +64,15 @@
     :try_end_10
     .catchall {:try_start_0 .. :try_end_10} :catchall_11
 
-    .line 655
+    .line 647
     :cond_10
     goto :goto_1e
 
-    .line 653
+    .line 645
     :catchall_11
     move-exception p1
 
-    .line 654
+    .line 646
     iget-object p1, p0, Lcom/android/settings/OneROMExtras$5;->val$ctx:Landroid/content/Context;
 
     const-string p2, "Please restart your device manually."
@@ -85,7 +85,7 @@
 
     invoke-virtual {p1}, Landroid/widget/Toast;->show()V
 
-    .line 656
+    .line 648
     :goto_1e
     return-void
 .end method

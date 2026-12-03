@@ -1,20 +1,6 @@
 LOG_STEP_IN "- Customizing SecSettings for OneROM Zeta 9.5"
 DECODE_APK "system" "system/priv-app/SecSettings/SecSettings.apk"
 
-# Ensure SecSettings has sensor permissions for rear RGB heartbeat LED toggles
-python3 - "$APKTOOL_DIR/system/priv-app/SecSettings/SecSettings.apk/AndroidManifest.xml" <<'PERM_EOF'
-import sys
-path = sys.argv[1]
-with open(path, "r", encoding="utf-8") as f:
-    s = f.read()
-for perm in ("android.permission.BODY_SENSORS", "com.samsung.permission.HRM_EXT"):
-    tag = f'<uses-permission android:name="{perm}"/>'
-    if perm not in s and "<application" in s:
-        s = s.replace("<application", f"    {tag}\n    <application", 1)
-with open(path, "w", encoding="utf-8") as f:
-    f.write(s)
-PERM_EOF
-
 # 1. Unica OneROM features, banners, drawables, strings, IMEI privacy, and fragment validation
 python3 "$MODPATH/prepare.py" "$MODPATH" "$APKTOOL_DIR/system/priv-app/SecSettings/SecSettings.apk" || exit 1
 

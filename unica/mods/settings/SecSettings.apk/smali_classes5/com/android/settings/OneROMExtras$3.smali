@@ -30,7 +30,7 @@
         }
     .end annotation
 
-    .line 129
+    .line 121
     iput-object p1, p0, Lcom/android/settings/OneROMExtras$3;->val$ctx:Landroid/content/Context;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -43,13 +43,13 @@
 .method public onClick(Landroid/content/DialogInterface;I)V
     .registers 3
 
-    .line 132
+    .line 124
     iget-object p1, p0, Lcom/android/settings/OneROMExtras$3;->val$ctx:Landroid/content/Context;
 
     const-string p2, "https://paypal.me/DaManMikey"
 
     invoke-static {p1, p2}, Lcom/android/settings/OneROMExtras;->-$$Nest$smopenUrl(Landroid/content/Context;Ljava/lang/String;)V
 
-    .line 133
+    .line 125
     return-void
 .end method

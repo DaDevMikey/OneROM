@@ -22,33 +22,10 @@
 
 .field private static sBuildDateTaps:I
 
-.field private static volatile sDiscoRunning:Z
-
-.field private static sDiscoThread:Ljava/lang/Thread;
-
 .field private static sLastTapMs:J
-
-.field private static final sLedListeners:Ljava/util/HashMap;
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "Ljava/util/HashMap<",
-            "Ljava/lang/String;",
-            "Landroid/hardware/SensorEventListener;",
-            ">;"
-        }
-    .end annotation
-.end field
 
 
 # direct methods
-.method static bridge synthetic -$$Nest$sfgetsDiscoRunning()Z
-    .registers 1
-
-    sget-boolean v0, Lcom/android/settings/OneROMExtras;->sDiscoRunning:Z
-
-    return v0
-.end method
-
 .method static bridge synthetic -$$Nest$smopenUrl(Landroid/content/Context;Ljava/lang/String;)V
     .registers 2
 
@@ -60,35 +37,22 @@
 .method static constructor <clinit>()V
     .registers 3
 
-    .line 37
+    .line 32
     const/4 v0, 0x0
 
     sput v0, Lcom/android/settings/OneROMExtras;->sBuildDateTaps:I
 
-    .line 38
+    .line 33
     const-wide/16 v1, 0x0
 
     sput-wide v1, Lcom/android/settings/OneROMExtras;->sLastTapMs:J
 
-    .line 39
+    .line 34
     const/4 v1, 0x0
 
     sput-object v1, Lcom/android/settings/OneROMExtras;->sActiveToast:Landroid/widget/Toast;
 
-    .line 40
-    sput-boolean v0, Lcom/android/settings/OneROMExtras;->sDiscoRunning:Z
-
-    .line 41
-    sput-object v1, Lcom/android/settings/OneROMExtras;->sDiscoThread:Ljava/lang/Thread;
-
-    .line 42
-    new-instance v1, Ljava/util/HashMap;
-
-    invoke-direct {v1}, Ljava/util/HashMap;-><init>()V
-
-    sput-object v1, Lcom/android/settings/OneROMExtras;->sLedListeners:Ljava/util/HashMap;
-
-    .line 44
+    .line 36
     const/16 v1, 0xc
 
     new-array v1, v1, [Ljava/lang/String;
@@ -171,7 +135,7 @@
 .method private constructor <init>()V
     .registers 1
 
-    .line 49
+    .line 41
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -180,7 +144,7 @@
 .method public static getBuildDate()Ljava/lang/String;
     .registers 6
 
-    .line 52
+    .line 44
     const-string v0, "ro.onerom.build_date"
 
     const-string v1, ""
@@ -189,7 +153,7 @@
 
     move-result-object v0
 
-    .line 53
+    .line 45
     if-eqz v0, :cond_10
 
     invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
@@ -198,11 +162,11 @@
 
     if-eqz v1, :cond_12
 
-    .line 54
+    .line 46
     :cond_10
     const-string v0, "2026-12-02"
 
-    .line 56
+    .line 48
     :cond_12
     invoke-virtual {v0}, Ljava/lang/String;->trim()Ljava/lang/String;
 
@@ -214,14 +178,14 @@
 
     move-result-object v1
 
-    .line 57
+    .line 49
     array-length v2, v1
 
     const/4 v3, 0x3
 
     if-ne v2, v3, :cond_64
 
-    .line 59
+    .line 51
     const/4 v2, 0x0
 
     :try_start_21
@@ -231,7 +195,7 @@
 
     move-result v2
 
-    .line 60
+    .line 52
     const/4 v3, 0x1
 
     aget-object v4, v1, v3
@@ -240,7 +204,7 @@
 
     move-result v4
 
-    .line 61
+    .line 53
     const/4 v5, 0x2
 
     aget-object v1, v1, v5
@@ -249,14 +213,14 @@
 
     move-result v1
 
-    .line 62
+    .line 54
     if-lt v4, v3, :cond_62
 
     const/16 v5, 0xc
 
     if-gt v4, v5, :cond_62
 
-    .line 63
+    .line 55
     sget-object v5, Lcom/android/settings/OneROMExtras;->MONTHS:[Ljava/lang/String;
 
     sub-int/2addr v4, v3
@@ -299,15 +263,15 @@
 
     return-object v0
 
-    .line 66
+    .line 58
     :cond_62
     goto :goto_64
 
-    .line 65
+    .line 57
     :catch_63
     move-exception v1
 
-    .line 68
+    .line 60
     :cond_64
     :goto_64
     return-object v0
@@ -316,7 +280,7 @@
 .method private static getProp(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
     .registers 7
 
-    .line 73
+    .line 65
     :try_start_0
     const-string v0, "android.os.SystemProperties"
 
@@ -324,7 +288,7 @@
 
     move-result-object v0
 
-    .line 74
+    .line 66
     const-string v1, "get"
 
     const/4 v2, 0x2
@@ -347,7 +311,7 @@
 
     move-result-object v0
 
-    .line 75
+    .line 67
     filled-new-array {p0, p1}, [Ljava/lang/Object;
 
     move-result-object p0
@@ -358,7 +322,7 @@
 
     move-result-object p0
 
-    .line 76
+    .line 68
     if-eqz p0, :cond_28
 
     invoke-virtual {p0}, Ljava/lang/Object;->toString()Ljava/lang/String;
@@ -370,72 +334,29 @@
     :cond_28
     return-object p1
 
-    .line 77
+    .line 69
     :catchall_29
     move-exception p0
 
-    .line 78
+    .line 70
     return-object p1
-.end method
-
-.method private static getTorchId(Landroid/hardware/camera2/CameraManager;)Ljava/lang/String;
-    .registers 3
-
-    .line 685
-    const-string v0, "0"
-
-    if-nez p0, :cond_5
-
-    return-object v0
-
-    .line 687
-    :cond_5
-    :try_start_5
-    invoke-virtual {p0}, Landroid/hardware/camera2/CameraManager;->getCameraIdList()[Ljava/lang/String;
-
-    move-result-object p0
-
-    .line 688
-    if-eqz p0, :cond_13
-
-    array-length v1, p0
-
-    if-lez v1, :cond_13
-
-    const/4 v1, 0x0
-
-    aget-object p0, p0, v1
-    :try_end_11
-    .catchall {:try_start_5 .. :try_end_11} :catchall_12
-
-    return-object p0
-
-    .line 689
-    :catchall_12
-    move-exception p0
-
-    :cond_13
-    nop
-
-    .line 690
-    return-object v0
 .end method
 
 .method public static onBuildDateClick(Landroid/content/Context;)V
     .registers 7
 
-    .line 156
+    .line 148
     if-nez p0, :cond_3
 
     return-void
 
-    .line 157
+    .line 149
     :cond_3
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
     move-result-wide v0
 
-    .line 158
+    .line 150
     sget-wide v2, Lcom/android/settings/OneROMExtras;->sLastTapMs:J
 
     sub-long v2, v0, v2
@@ -448,52 +369,52 @@
 
     if-lez v2, :cond_14
 
-    .line 159
+    .line 151
     sput v3, Lcom/android/settings/OneROMExtras;->sBuildDateTaps:I
 
-    .line 161
+    .line 153
     :cond_14
     sput-wide v0, Lcom/android/settings/OneROMExtras;->sLastTapMs:J
 
-    .line 162
+    .line 154
     sget v0, Lcom/android/settings/OneROMExtras;->sBuildDateTaps:I
 
     add-int/lit8 v0, v0, 0x1
 
     sput v0, Lcom/android/settings/OneROMExtras;->sBuildDateTaps:I
 
-    .line 163
+    .line 155
     sget v0, Lcom/android/settings/OneROMExtras;->sBuildDateTaps:I
 
     const/16 v1, 0xa
 
     if-lt v0, v1, :cond_34
 
-    .line 164
+    .line 156
     sput v3, Lcom/android/settings/OneROMExtras;->sBuildDateTaps:I
 
-    .line 165
+    .line 157
     sget-object v0, Lcom/android/settings/OneROMExtras;->sActiveToast:Landroid/widget/Toast;
 
     if-eqz v0, :cond_30
 
-    .line 166
+    .line 158
     sget-object v0, Lcom/android/settings/OneROMExtras;->sActiveToast:Landroid/widget/Toast;
 
     invoke-virtual {v0}, Landroid/widget/Toast;->cancel()V
 
-    .line 167
+    .line 159
     const/4 v0, 0x0
 
     sput-object v0, Lcom/android/settings/OneROMExtras;->sActiveToast:Landroid/widget/Toast;
 
-    .line 169
+    .line 161
     :cond_30
     invoke-static {p0}, Lcom/android/settings/OneROMExtras;->showEasterEgg(Landroid/content/Context;)V
 
     goto :goto_69
 
-    .line 170
+    .line 162
     :cond_34
     sget v0, Lcom/android/settings/OneROMExtras;->sBuildDateTaps:I
 
@@ -501,17 +422,17 @@
 
     if-lt v0, v2, :cond_69
 
-    .line 171
+    .line 163
     sget-object v0, Lcom/android/settings/OneROMExtras;->sActiveToast:Landroid/widget/Toast;
 
     if-eqz v0, :cond_42
 
-    .line 172
+    .line 164
     sget-object v0, Lcom/android/settings/OneROMExtras;->sActiveToast:Landroid/widget/Toast;
 
     invoke-virtual {v0}, Landroid/widget/Toast;->cancel()V
 
-    .line 174
+    .line 166
     :cond_42
     sget v0, Lcom/android/settings/OneROMExtras;->sBuildDateTaps:I
 
@@ -547,21 +468,201 @@
 
     sput-object p0, Lcom/android/settings/OneROMExtras;->sActiveToast:Landroid/widget/Toast;
 
-    .line 179
+    .line 171
     sget-object p0, Lcom/android/settings/OneROMExtras;->sActiveToast:Landroid/widget/Toast;
 
     invoke-virtual {p0}, Landroid/widget/Toast;->show()V
 
-    .line 181
+    .line 173
     :cond_69
     :goto_69
+    return-void
+.end method
+
+.method public static onHeadlinePillToggled(Landroid/content/Context;Z)V
+    .registers 10
+
+    .line 656
+    if-eqz p1, :cond_5
+
+    const-string p1, "true"
+
+    goto :goto_7
+
+    :cond_5
+    const-string p1, "false"
+
+    .line 658
+    :goto_7
+    const/4 v0, 0x0
+
+    const/4 v1, 0x1
+
+    const/4 v2, 0x0
+
+    const/4 v3, 0x2
+
+    :try_start_b
+    const-string v4, "android.os.SystemProperties"
+
+    invoke-static {v4}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
+
+    move-result-object v4
+
+    .line 659
+    const-string v5, "set"
+
+    new-array v6, v3, [Ljava/lang/Class;
+
+    const-class v7, Ljava/lang/String;
+
+    aput-object v7, v6, v2
+
+    const-class v7, Ljava/lang/String;
+
+    aput-object v7, v6, v1
+
+    invoke-virtual {v4, v5, v6}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+
+    move-result-object v4
+
+    .line 660
+    const-string v5, "persist.sys.onerom.headline"
+
+    filled-new-array {v5, p1}, [Ljava/lang/Object;
+
+    move-result-object v5
+
+    invoke-virtual {v4, v0, v5}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    :try_end_2a
+    .catchall {:try_start_b .. :try_end_2a} :catchall_2b
+
+    goto :goto_2c
+
+    .line 661
+    :catchall_2b
+    move-exception v4
+
+    :goto_2c
+    nop
+
+    .line 663
+    :try_start_2d
+    invoke-static {}, Ljava/lang/Runtime;->getRuntime()Ljava/lang/Runtime;
+
+    move-result-object v4
+
+    const/4 v5, 0x3
+
+    new-array v5, v5, [Ljava/lang/String;
+
+    const-string v6, "su"
+
+    aput-object v6, v5, v2
+
+    const-string v2, "-c"
+
+    aput-object v2, v5, v1
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v2, "setprop persist.debug.sysui.headline "
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    aput-object v1, v5, v3
+
+    invoke-virtual {v4, v5}, Ljava/lang/Runtime;->exec([Ljava/lang/String;)Ljava/lang/Process;
+    :try_end_54
+    .catchall {:try_start_2d .. :try_end_54} :catchall_55
+
+    goto :goto_56
+
+    .line 664
+    :catchall_55
+    move-exception v1
+
+    :goto_56
+    nop
+
+    .line 666
+    if-nez p0, :cond_5a
+
+    return-void
+
+    .line 668
+    :cond_5a
+    :try_start_5a
+    new-instance v1, Landroid/app/AlertDialog$Builder;
+
+    invoke-direct {v1, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
+
+    const-string p0, "Restart System UI"
+
+    .line 669
+    invoke-virtual {v1, p0}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
+
+    move-result-object p0
+
+    const-string v1, "Restart System UI now to apply the status bar Headline pill change?"
+
+    .line 670
+    invoke-virtual {p0, v1}, Landroid/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
+
+    move-result-object p0
+
+    const-string v1, "Restart now"
+
+    new-instance v2, Lcom/android/settings/OneROMExtras$6;
+
+    invoke-direct {v2, p1}, Lcom/android/settings/OneROMExtras$6;-><init>(Ljava/lang/String;)V
+
+    .line 671
+    invoke-virtual {p0, v1, v2}, Landroid/app/AlertDialog$Builder;->setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+
+    move-result-object p0
+
+    const-string p1, "Later"
+
+    .line 683
+    invoke-virtual {p0, p1, v0}, Landroid/app/AlertDialog$Builder;->setNegativeButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+
+    move-result-object p0
+
+    .line 684
+    invoke-virtual {p0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
+    :try_end_7f
+    .catchall {:try_start_5a .. :try_end_7f} :catchall_80
+
+    goto :goto_81
+
+    .line 685
+    :catchall_80
+    move-exception p0
+
+    :goto_81
+    nop
+
+    .line 686
     return-void
 .end method
 
 .method private static openUrl(Landroid/content/Context;Ljava/lang/String;)V
     .registers 5
 
-    .line 147
+    .line 139
     :try_start_0
     new-instance v0, Landroid/content/Intent;
 
@@ -573,24 +674,24 @@
 
     invoke-direct {v0, v1, v2}, Landroid/content/Intent;-><init>(Ljava/lang/String;Landroid/net/Uri;)V
 
-    .line 148
+    .line 140
     const/high16 v1, 0x10000000
 
     invoke-virtual {v0, v1}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
 
-    .line 149
+    .line 141
     invoke-virtual {p0, v0}, Landroid/content/Context;->startActivity(Landroid/content/Intent;)V
     :try_end_13
     .catchall {:try_start_0 .. :try_end_13} :catchall_14
 
-    .line 152
+    .line 144
     goto :goto_1d
 
-    .line 150
+    .line 142
     :catchall_14
     move-exception v0
 
-    .line 151
+    .line 143
     const/4 v0, 0x1
 
     invoke-static {p0, p1, v0}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
@@ -599,7 +700,7 @@
 
     invoke-virtual {p0}, Landroid/widget/Toast;->show()V
 
-    .line 153
+    .line 145
     :goto_1d
     return-void
 .end method
@@ -607,12 +708,12 @@
 .method public static scrollToTop(Ljava/lang/Object;)V
     .registers 5
 
-    .line 83
+    .line 75
     if-nez p0, :cond_3
 
     return-void
 
-    .line 85
+    .line 77
     :cond_3
     :try_start_3
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
@@ -629,22 +730,22 @@
 
     move-result-object v0
 
-    .line 86
+    .line 78
     new-array v1, v2, [Ljava/lang/Object;
 
     invoke-virtual {v0, p0, v1}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object p0
 
-    .line 87
+    .line 79
     instance-of v0, p0, Landroid/view/View;
 
     if-eqz v0, :cond_24
 
-    .line 88
+    .line 80
     check-cast p0, Landroid/view/View;
 
-    .line 89
+    .line 81
     new-instance v0, Lcom/android/settings/OneROMExtras$1;
 
     invoke-direct {v0, p0}, Lcom/android/settings/OneROMExtras$1;-><init>(Landroid/view/View;)V
@@ -653,555 +754,44 @@
     :try_end_24
     .catchall {:try_start_3 .. :try_end_24} :catchall_25
 
-    .line 102
+    .line 94
     :cond_24
     goto :goto_26
 
-    .line 101
+    .line 93
     :catchall_25
     move-exception p0
 
-    .line 103
+    .line 95
     :goto_26
-    return-void
-.end method
-
-.method public static setDiscoMode(Landroid/content/Context;Z)V
-    .registers 3
-
-    .line 755
-    sput-boolean p1, Lcom/android/settings/OneROMExtras;->sDiscoRunning:Z
-
-    .line 756
-    if-nez p1, :cond_24
-
-    .line 757
-    sget-object p1, Lcom/android/settings/OneROMExtras;->sDiscoThread:Ljava/lang/Thread;
-
-    if-eqz p1, :cond_10
-
-    .line 758
-    sget-object p1, Lcom/android/settings/OneROMExtras;->sDiscoThread:Ljava/lang/Thread;
-
-    invoke-virtual {p1}, Ljava/lang/Thread;->interrupt()V
-
-    .line 759
-    const/4 p1, 0x0
-
-    sput-object p1, Lcom/android/settings/OneROMExtras;->sDiscoThread:Ljava/lang/Thread;
-
-    .line 761
-    :cond_10
-    const/4 p1, 0x0
-
-    invoke-static {p0, p1}, Lcom/android/settings/OneROMExtras;->setTorchEnabled(Landroid/content/Context;Z)V
-
-    .line 762
-    const-string v0, "red"
-
-    invoke-static {p0, v0, p1}, Lcom/android/settings/OneROMExtras;->setRearLedEnabled(Landroid/content/Context;Ljava/lang/String;Z)V
-
-    .line 763
-    const-string v0, "green"
-
-    invoke-static {p0, v0, p1}, Lcom/android/settings/OneROMExtras;->setRearLedEnabled(Landroid/content/Context;Ljava/lang/String;Z)V
-
-    .line 764
-    const-string v0, "blue"
-
-    invoke-static {p0, v0, p1}, Lcom/android/settings/OneROMExtras;->setRearLedEnabled(Landroid/content/Context;Ljava/lang/String;Z)V
-
-    .line 765
-    return-void
-
-    .line 767
-    :cond_24
-    invoke-virtual {p0}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
-
-    move-result-object p0
-
-    .line 768
-    sget-object p1, Lcom/android/settings/OneROMExtras;->sDiscoThread:Ljava/lang/Thread;
-
-    if-eqz p1, :cond_35
-
-    sget-object p1, Lcom/android/settings/OneROMExtras;->sDiscoThread:Ljava/lang/Thread;
-
-    invoke-virtual {p1}, Ljava/lang/Thread;->isAlive()Z
-
-    move-result p1
-
-    if-eqz p1, :cond_35
-
-    return-void
-
-    .line 769
-    :cond_35
-    new-instance p1, Ljava/lang/Thread;
-
-    new-instance v0, Lcom/android/settings/OneROMExtras$8;
-
-    invoke-direct {v0, p0}, Lcom/android/settings/OneROMExtras$8;-><init>(Landroid/content/Context;)V
-
-    const-string p0, "OneROM-Disco"
-
-    invoke-direct {p1, v0, p0}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
-
-    sput-object p1, Lcom/android/settings/OneROMExtras;->sDiscoThread:Ljava/lang/Thread;
-
-    .line 793
-    sget-object p0, Lcom/android/settings/OneROMExtras;->sDiscoThread:Ljava/lang/Thread;
-
-    const/4 p1, 0x1
-
-    invoke-virtual {p0, p1}, Ljava/lang/Thread;->setDaemon(Z)V
-
-    .line 794
-    sget-object p0, Lcom/android/settings/OneROMExtras;->sDiscoThread:Ljava/lang/Thread;
-
-    invoke-virtual {p0}, Ljava/lang/Thread;->start()V
-
-    .line 795
-    return-void
-.end method
-
-.method public static declared-synchronized setRearLedEnabled(Landroid/content/Context;Ljava/lang/String;Z)V
-    .registers 7
-
-    const-class v0, Lcom/android/settings/OneROMExtras;
-
-    monitor-enter v0
-
-    .line 706
-    if-eqz p0, :cond_ea
-
-    if-nez p1, :cond_9
-
-    goto/16 :goto_ea
-
-    .line 708
-    :cond_9
-    const/4 v1, 0x0
-
-    :try_start_a
-    invoke-virtual {p0}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
-
-    move-result-object v2
-
-    const-string v3, "sensor"
-
-    invoke-virtual {v2, v3}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
-
-    move-result-object v2
-
-    check-cast v2, Landroid/hardware/SensorManager;
-    :try_end_16
-    .catchall {:try_start_a .. :try_end_16} :catchall_c0
-
-    .line 709
-    if-nez v2, :cond_1a
-
-    monitor-exit v0
-
-    return-void
-
-    .line 710
-    :cond_1a
-    :try_start_1a
-    sget-object v3, Lcom/android/settings/OneROMExtras;->sLedListeners:Ljava/util/HashMap;
-
-    invoke-virtual {v3, p1}, Ljava/util/HashMap;->remove(Ljava/lang/Object;)Ljava/lang/Object;
-
-    move-result-object v3
-
-    check-cast v3, Landroid/hardware/SensorEventListener;
-    :try_end_22
-    .catchall {:try_start_1a .. :try_end_22} :catchall_c0
-
-    .line 711
-    if-eqz v3, :cond_29
-
-    .line 712
-    :try_start_24
-    invoke-virtual {v2, v3}, Landroid/hardware/SensorManager;->unregisterListener(Landroid/hardware/SensorEventListener;)V
-    :try_end_27
-    .catchall {:try_start_24 .. :try_end_27} :catchall_28
-
-    goto :goto_29
-
-    :catchall_28
-    move-exception v3
-
-    .line 714
-    :cond_29
-    :goto_29
-    if-nez p2, :cond_2d
-
-    monitor-exit v0
-
-    return-void
-
-    .line 718
-    :cond_2d
-    :try_start_2d
-    const-string p2, "red"
-
-    invoke-virtual {p2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result p2
-
-    if-eqz p2, :cond_3d
-
-    .line 719
-    nop
-
-    .line 720
-    const p2, 0x1005b
-
-    const v3, 0x10024
-
-    goto :goto_54
-
-    .line 721
-    :cond_3d
-    const-string p2, "green"
-
-    invoke-virtual {p2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result p2
-
-    if-eqz p2, :cond_4d
-
-    .line 722
-    nop
-
-    .line 723
-    const p2, 0x1005c
-
-    const v3, 0x10025
-
-    goto :goto_54
-
-    .line 725
-    :cond_4d
-    nop
-
-    .line 726
-    const p2, 0x1005d
-
-    const v3, 0x10026
-
-    .line 729
-    :goto_54
-    invoke-virtual {v2, p2}, Landroid/hardware/SensorManager;->getDefaultSensor(I)Landroid/hardware/Sensor;
-
-    move-result-object p2
-
-    .line 730
-    if-nez p2, :cond_5e
-
-    invoke-virtual {v2, v3}, Landroid/hardware/SensorManager;->getDefaultSensor(I)Landroid/hardware/Sensor;
-
-    move-result-object p2
-
-    .line 731
-    :cond_5e
-    if-nez p2, :cond_88
-
-    .line 732
-    invoke-static {}, Landroid/os/Looper;->myLooper()Landroid/os/Looper;
-
-    move-result-object p2
-
-    if-eqz p2, :cond_86
-
-    .line 733
-    new-instance p2, Ljava/lang/StringBuilder;
-
-    invoke-direct {p2}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v2, "Rear "
-
-    invoke-virtual {p2, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object p2
-
-    invoke-virtual {p2, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object p1
-
-    const-string p2, " LED sensor not available"
-
-    invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object p1
-
-    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object p1
-
-    invoke-static {p0, p1, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
-
-    move-result-object p1
-
-    invoke-virtual {p1}, Landroid/widget/Toast;->show()V
-    :try_end_86
-    .catchall {:try_start_2d .. :try_end_86} :catchall_c0
-
-    .line 735
-    :cond_86
-    monitor-exit v0
-
-    return-void
-
-    .line 737
-    :cond_88
-    :try_start_88
-    new-instance v3, Lcom/android/settings/OneROMExtras$7;
-
-    invoke-direct {v3}, Lcom/android/settings/OneROMExtras$7;-><init>()V
-
-    .line 741
-    invoke-virtual {v2, v3, p2, v1}, Landroid/hardware/SensorManager;->registerListener(Landroid/hardware/SensorEventListener;Landroid/hardware/Sensor;I)Z
-
-    move-result p2
-
-    .line 742
-    if-eqz p2, :cond_99
-
-    .line 743
-    sget-object p2, Lcom/android/settings/OneROMExtras;->sLedListeners:Ljava/util/HashMap;
-
-    invoke-virtual {p2, p1, v3}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-
-    goto :goto_bf
-
-    .line 744
-    :cond_99
-    invoke-static {}, Landroid/os/Looper;->myLooper()Landroid/os/Looper;
-
-    move-result-object p2
-
-    if-eqz p2, :cond_bf
-
-    .line 745
-    new-instance p2, Ljava/lang/StringBuilder;
-
-    invoke-direct {p2}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v2, "Failed to enable rear "
-
-    invoke-virtual {p2, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object p2
-
-    invoke-virtual {p2, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object p1
-
-    const-string p2, " LED"
-
-    invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object p1
-
-    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object p1
-
-    invoke-static {p0, p1, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
-
-    move-result-object p1
-
-    invoke-virtual {p1}, Landroid/widget/Toast;->show()V
-    :try_end_bf
-    .catchall {:try_start_88 .. :try_end_bf} :catchall_c0
-
-    .line 751
-    :cond_bf
-    :goto_bf
-    goto :goto_e5
-
-    .line 747
-    :catchall_c0
-    move-exception p1
-
-    .line 748
-    :try_start_c1
-    invoke-static {}, Landroid/os/Looper;->myLooper()Landroid/os/Looper;
-
-    move-result-object p2
-
-    if-eqz p2, :cond_e5
-
-    .line 749
-    invoke-virtual {p1}, Ljava/lang/Throwable;->getMessage()Ljava/lang/String;
-
-    move-result-object p1
-
-    new-instance p2, Ljava/lang/StringBuilder;
-
-    invoke-direct {p2}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v2, "LED error: "
-
-    invoke-virtual {p2, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object p2
-
-    invoke-virtual {p2, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object p1
-
-    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object p1
-
-    invoke-static {p0, p1, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
-
-    move-result-object p0
-
-    invoke-virtual {p0}, Landroid/widget/Toast;->show()V
-    :try_end_e5
-    .catchall {:try_start_c1 .. :try_end_e5} :catchall_e7
-
-    .line 752
-    :cond_e5
-    :goto_e5
-    monitor-exit v0
-
-    return-void
-
-    .line 705
-    :catchall_e7
-    move-exception p0
-
-    :try_start_e8
-    monitor-exit v0
-    :try_end_e9
-    .catchall {:try_start_e8 .. :try_end_e9} :catchall_e7
-
-    throw p0
-
-    .line 706
-    :cond_ea
-    :goto_ea
-    monitor-exit v0
-
-    return-void
-.end method
-
-.method public static setTorchEnabled(Landroid/content/Context;Z)V
-    .registers 4
-
-    .line 694
-    if-nez p0, :cond_3
-
-    return-void
-
-    .line 696
-    :cond_3
-    :try_start_3
-    invoke-virtual {p0}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
-
-    move-result-object v0
-
-    const-string v1, "camera"
-
-    invoke-virtual {v0, v1}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
-
-    move-result-object v0
-
-    check-cast v0, Landroid/hardware/camera2/CameraManager;
-
-    .line 697
-    if-eqz v0, :cond_18
-
-    invoke-static {v0}, Lcom/android/settings/OneROMExtras;->getTorchId(Landroid/hardware/camera2/CameraManager;)Ljava/lang/String;
-
-    move-result-object v1
-
-    invoke-virtual {v0, v1, p1}, Landroid/hardware/camera2/CameraManager;->setTorchMode(Ljava/lang/String;Z)V
-    :try_end_18
-    .catchall {:try_start_3 .. :try_end_18} :catchall_19
-
-    .line 702
-    :cond_18
-    goto :goto_3f
-
-    .line 698
-    :catchall_19
-    move-exception p1
-
-    .line 699
-    invoke-static {}, Landroid/os/Looper;->myLooper()Landroid/os/Looper;
-
-    move-result-object v0
-
-    if-eqz v0, :cond_3f
-
-    .line 700
-    invoke-virtual {p1}, Ljava/lang/Throwable;->getMessage()Ljava/lang/String;
-
-    move-result-object p1
-
-    new-instance v0, Ljava/lang/StringBuilder;
-
-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v1, "Torch error: "
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object p1
-
-    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object p1
-
-    const/4 v0, 0x0
-
-    invoke-static {p0, p1, v0}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
-
-    move-result-object p0
-
-    invoke-virtual {p0}, Landroid/widget/Toast;->show()V
-
-    .line 703
-    :cond_3f
-    :goto_3f
     return-void
 .end method
 
 .method public static showCreditsDialog(Landroid/content/Context;)V
     .registers 4
 
-    .line 106
+    .line 98
     if-nez p0, :cond_3
 
     return-void
 
-    .line 107
+    .line 99
     :cond_3
     nop
 
-    .line 126
+    .line 118
     new-instance v0, Landroid/app/AlertDialog$Builder;
 
     invoke-direct {v0, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
 
-    .line 127
+    .line 119
     const-string v1, "OneROM Zeta 9.5.0.2 - Credits"
 
     invoke-virtual {v0, v1}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
     move-result-object v0
 
-    .line 128
+    .line 120
     const-string v1, "Lead Developer: Mikey (@DaDevMikey)\n\nCredits & Upstream:\n- ExtremeROM / ExtremeXT\n  https://github.com/ExtremeXT/ExtremeROM\n- UN1CA / Salvo Giangreco\n  https://github.com/salvogiangri/UN1CA\n- Creeeeger (Exynos 9820 Extreme Kernel)\n  https://github.com/Creeeeger/9820_kernel\n- ArtisanROM (9820 kernel & vendor bringup)\n- Rodrigo Brown (@rodrigonbrown-rgb) (S10+ & cutouts)\n- KernelSU Next Team (Android 17 root)\n- AaronB (aaronthetechie1) (KSU, tilt, face unlock)\n- Joshua Malava (Note10 One UI 9.5 app)\n- OneROM Contributors\n\nLinks:\n- OneROM: https://github.com/DaDevMikey/OneROM\n- Donate: https://paypal.me/DaManMikey"
 
     invoke-virtual {v0, v1}, Landroid/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
@@ -1212,7 +802,7 @@
 
     invoke-direct {v1, p0}, Lcom/android/settings/OneROMExtras$3;-><init>(Landroid/content/Context;)V
 
-    .line 129
+    .line 121
     const-string v2, "Donate (PayPal)"
 
     invoke-virtual {v0, v2, v1}, Landroid/app/AlertDialog$Builder;->setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
@@ -1223,14 +813,14 @@
 
     invoke-direct {v1, p0}, Lcom/android/settings/OneROMExtras$2;-><init>(Landroid/content/Context;)V
 
-    .line 135
+    .line 127
     const-string p0, "Source"
 
     invoke-virtual {v0, p0, v1}, Landroid/app/AlertDialog$Builder;->setNeutralButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
 
     move-result-object p0
 
-    .line 141
+    .line 133
     const-string v0, "Close"
 
     const/4 v1, 0x0
@@ -1239,24 +829,24 @@
 
     move-result-object p0
 
-    .line 142
+    .line 134
     invoke-virtual {p0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
 
-    .line 143
+    .line 135
     return-void
 .end method
 
 .method private static showEasterEgg(Landroid/content/Context;)V
     .registers 4
 
-    .line 184
+    .line 176
     new-instance v0, Landroid/app/Dialog;
 
     const v1, 0x103000a
 
     invoke-direct {v0, p0, v1}, Landroid/app/Dialog;-><init>(Landroid/content/Context;I)V
 
-    .line 185
+    .line 177
     new-instance v1, Lcom/android/settings/OneROMExtras$ZetaNovaView;
 
     new-instance v2, Lcom/android/settings/OneROMExtras$4;
@@ -1265,30 +855,30 @@
 
     invoke-direct {v1, p0, v2}, Lcom/android/settings/OneROMExtras$ZetaNovaView;-><init>(Landroid/content/Context;Ljava/lang/Runnable;)V
 
-    .line 191
+    .line 183
     invoke-virtual {v0, v1}, Landroid/app/Dialog;->setContentView(Landroid/view/View;)V
 
-    .line 192
+    .line 184
     const/4 p0, 0x1
 
     invoke-virtual {v0, p0}, Landroid/app/Dialog;->setCancelable(Z)V
 
-    .line 193
+    .line 185
     invoke-virtual {v0}, Landroid/app/Dialog;->show()V
 
-    .line 194
+    .line 186
     return-void
 .end method
 
 .method public static showRebootDialog(Landroid/content/Context;)V
     .registers 4
 
-    .line 642
+    .line 634
     if-nez p0, :cond_3
 
     return-void
 
-    .line 644
+    .line 636
     :cond_3
     :try_start_3
     new-instance v0, Landroid/app/AlertDialog$Builder;
@@ -1297,14 +887,14 @@
 
     const-string v1, "Restart required"
 
-    .line 645
+    .line 637
     invoke-virtual {v0, v1}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
     move-result-object v0
 
     const-string v1, "A device restart is required to apply the Vulkan rendering change."
 
-    .line 646
+    .line 638
     invoke-virtual {v0, v1}, Landroid/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
     move-result-object v0
@@ -1315,101 +905,34 @@
 
     invoke-direct {v2, p0}, Lcom/android/settings/OneROMExtras$5;-><init>(Landroid/content/Context;)V
 
-    .line 647
+    .line 639
     invoke-virtual {v0, v1, v2}, Landroid/app/AlertDialog$Builder;->setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
 
     move-result-object p0
 
     const-string v0, "Later"
 
-    .line 658
+    .line 650
     const/4 v1, 0x0
 
     invoke-virtual {p0, v0, v1}, Landroid/app/AlertDialog$Builder;->setNegativeButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
 
     move-result-object p0
 
-    .line 659
+    .line 651
     invoke-virtual {p0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
     :try_end_29
     .catchall {:try_start_3 .. :try_end_29} :catchall_2a
 
     goto :goto_2b
 
-    .line 660
+    .line 652
     :catchall_2a
     move-exception p0
 
     :goto_2b
     nop
 
-    .line 661
-    return-void
-.end method
-
-.method public static showSystemUiRestartDialog(Landroid/content/Context;)V
-    .registers 4
-
-    .line 664
-    if-nez p0, :cond_3
-
-    return-void
-
-    .line 666
-    :cond_3
-    :try_start_3
-    new-instance v0, Landroid/app/AlertDialog$Builder;
-
-    invoke-direct {v0, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
-
-    const-string v1, "Restart System UI"
-
-    .line 667
-    invoke-virtual {v0, v1}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
-
-    move-result-object v0
-
-    const-string v1, "Restart System UI now to apply the status bar Headline pill change?"
-
-    .line 668
-    invoke-virtual {v0, v1}, Landroid/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
-
-    move-result-object v0
-
-    const-string v1, "Restart now"
-
-    new-instance v2, Lcom/android/settings/OneROMExtras$6;
-
-    invoke-direct {v2, p0}, Lcom/android/settings/OneROMExtras$6;-><init>(Landroid/content/Context;)V
-
-    .line 669
-    invoke-virtual {v0, v1, v2}, Landroid/app/AlertDialog$Builder;->setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
-
-    move-result-object p0
-
-    const-string v0, "Later"
-
-    .line 679
-    const/4 v1, 0x0
-
-    invoke-virtual {p0, v0, v1}, Landroid/app/AlertDialog$Builder;->setNegativeButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
-
-    move-result-object p0
-
-    .line 680
-    invoke-virtual {p0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
-    :try_end_29
-    .catchall {:try_start_3 .. :try_end_29} :catchall_2a
-
-    goto :goto_2b
-
-    .line 681
-    :catchall_2a
-    move-exception p0
-
-    :goto_2b
-    nop
-
-    .line 682
+    .line 653
     return-void
 .end method

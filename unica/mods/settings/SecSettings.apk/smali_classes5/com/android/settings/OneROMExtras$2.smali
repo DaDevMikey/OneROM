@@ -30,7 +30,7 @@
         }
     .end annotation
 
-    .line 135
+    .line 127
     iput-object p1, p0, Lcom/android/settings/OneROMExtras$2;->val$ctx:Landroid/content/Context;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -43,13 +43,13 @@
 .method public onClick(Landroid/content/DialogInterface;I)V
     .registers 3
 
-    .line 138
+    .line 130
     iget-object p1, p0, Lcom/android/settings/OneROMExtras$2;->val$ctx:Landroid/content/Context;
 
     const-string p2, "https://github.com/DaDevMikey/OneROM"
 
     invoke-static {p1, p2}, Lcom/android/settings/OneROMExtras;->-$$Nest$smopenUrl(Landroid/content/Context;Ljava/lang/String;)V
 
-    .line 139
+    .line 131
     return-void
 .end method
