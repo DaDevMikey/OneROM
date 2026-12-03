@@ -1,3 +1,0 @@
-#!/system/bin/sh
-# SPDX-License-Identifier: GPL-3.0-or-later
-exit 0

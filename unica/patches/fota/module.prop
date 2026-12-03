@@ -1,6 +1,6 @@
 id=fota
-name=OneROM FOTA Updater Interceptor
+name=FOTA patch
 version=1.0
 versionCode=1
-author=mikey
-description=Routes FotaAgent check requests to OneROM Release Tracker
+author=OneROM Team
+description=Configures FOTA agent for OneROM Zeta 9.5

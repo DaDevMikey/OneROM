@@ -12,11 +12,19 @@
   - Fixed `SystemUI` `VerifyError` in `Load-punch-hole-animation-from-override-files.patch`.
   - Added `S10FaceHal` reconnect fallback in `FaceProvider.getHalInstance()` and updated `BiometricSetting` vendorCode 16 patch for `ZZKU`.
 - Camera Fixes:
+  - Restored `ZZKU` `SamsungCamera.apk` (`17.5.00.80`), patched `Node.dummyInitialize()` to prevent `LlHdrDummyNode` `IllegalStateException`, and dropped `hifills.mpi.v1` / `super_night.mpi.v2` from `sff.sh` to fix `PostProcessThread` hangs and Night mode crashes.
   - Shifted `SamsungCamera` top quick-settings bar and preview guideline (`QUICK_SETTING_INDICATOR_GUIDE_LINE` and `TOP_GUIDE_LINE` = `0.105`) in `camera-feature.xml` below the S10/S10+ front camera cutout.
+- Connectivity & Performance Fixes:
+  - Patched `semwifi-service.jar` (`SemSoftApConfiguration` & `SemFrameworkFacade`) in `unica/patches/product_feature/customize.sh` to force single-band SoftAP and disable 6GHz/DualAP, fixing `hostapd` `band=3` Hotspot startup failures on `beyond1lte` and `beyond2lte`.
+  - Added `persist.bluetooth.samsung.a2dp_offload.cap=none` in `init.s10-bluetooth-audio.rc` alongside `patch_bluetooth_apex.py` for software A2DP.
+  - Locked `SurfaceFlinger` to 60Hz with triple buffering (`ro.surface_flinger.enable_frame_rate_override=false`, `ro.surface_flinger.max_frame_buffer_acquired_buffers=3`) to smooth app open/close gestures and Quick Settings.
 - Settings & UI Fixes:
   - Removed stale `ZZKN` smali files from `SecSettings` overrides, resolving crashes in Settings homepage, Display Settings (`SecDisplayUtils`), NFC Settings (`ro.vendor.nfc.info.antpos` check), and Developer Options (`AbstractLogpersistPreferenceController.updateLogpersistValues`).
   - Fixed "Looking for something else?" relative links and search index string IDs in About phone (`SecMyDeviceInfoFragment`).
-  - Ensured Software information (`SoftwareInfoSettings`) scrolls to the top on open, dynamically reads `ro.onerom.build_date` for Build date, displays `OneROM Zeta 9.5.0.2` in Build number, and adds a Developer credits/links/PayPal popup plus a 10-tap OneROM Easter Egg on Build date.
+  - Ensured Software information (`SoftwareInfoSettings`) scrolls to the top on open, dynamically reads `ro.onerom.build_date` for Build date, displays `OneROM Zeta 9.5.0.2` in Build number, and adds a Developer credits/links/PayPal popup (`paypal.me/DaManMikey`) plus a 10-tap **Zeta Nova** Easter Egg on Build date.
+  - Added OneROM Settings -> UI toggles for **Status bar Headline pill** (with SystemUI restart confirmation prompt), **Vulkan rendering** (with reboot prompt and `s10-user-defaults.rc` / `vulkan.rc` persistence), **Back light: Torch**, **Red / Green / Blue** heartbeat sensor LEDs, and **Back light: Disco mode**.
+- Repository Structure:
+  - Reworked `seventeenqpr2` to target One UI 9.5 (`s26u_95_native`) exclusively, flattening `mods_95/` and `s26u_95_native/` overlays into the main tree and removing the `--9.5` flag requirement.
 
 # 9.5.0.1 (Zeta)
 - First Public Release of OneROM Zeta 9.5 based on Android 17 QPR2 / One UI 9.5 Beta (Galaxy S26 Ultra SM-S948B / S948BXXU6ZZKN).

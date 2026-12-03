@@ -47,7 +47,7 @@ _GET_SRC_DIR()
 
 _PRINT_USAGE()
 {
-    echo "Usage: source buildenv.sh [--debug] [--9.5] <target>" >&2
+    echo "Usage: source buildenv.sh [--debug] <target>" >&2
     echo "Available devices:" >&2
     printf '%s\n' "${TARGETS[@]}" >&2
 }
@@ -146,7 +146,7 @@ while IFS= read -r t; do
     TARGETS+=("$t")
 done < <(find "$SRC_DIR/target" -mindepth 1 -maxdepth 1 -type d -printf "%f\n" | sort)
 
-export BUILD_ONEUI_95="${BUILD_ONEUI_95:-false}"
+export BUILD_ONEUI_95="${BUILD_ONEUI_95:-true}"
 POSITIONAL_ARGS=()
 while [ "$#" -gt 0 ]; do
     case "$1" in

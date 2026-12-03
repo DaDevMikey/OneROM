@@ -72,7 +72,7 @@ def patch_setupwizard(target_dir, mod_dir):
         if m_da:
             intro_smali = r'''
 
-    const-string v0, "Welcome to OneROM 9!\n\nOneROM includes customized Exynos 9820 optimizations, OneKernel with KernelSU Next, flagship Galaxy S26 Ultra app spoofing, and advanced ROM Settings.\n\nConfigure your initial device preferences below. You can change these anytime in ROM Settings."
+    const-string v0, "Welcome to OneROM Zeta 9.5!\n\nOneROM includes customized Exynos 9820 optimizations, OneKernel with KernelSU Next, flagship Galaxy S26 Ultra app spoofing, and advanced ROM Settings.\n\nConfigure your initial device preferences below. You can change these anytime in ROM Settings."
 
     invoke-virtual {p1, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 

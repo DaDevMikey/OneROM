@@ -1,457 +1,123 @@
-# [
-SED_REPLACE()
-{
-    local FILE="$1"
-    local PATTERN="$2"
-    local REPLACEMENT="$3"
-
-    if [ -f "$APKTOOL_DIR/$FILE" ]; then
-        sed -i "s|$PATTERN|$REPLACEMENT|g" "$APKTOOL_DIR/$FILE"
-        return 0
-    fi
-
-    local _pkg_path="${FILE%%/smali*}"
-    local _target_file
-    _target_file="$(find "$APKTOOL_DIR/$_pkg_path" -name "$(basename "$FILE")" 2>/dev/null | head -n 1)"
-    if [ -n "$_target_file" ] && [ -f "$_target_file" ]; then
-        sed -i "s|$PATTERN|$REPLACEMENT|g" "$_target_file"
-        return 0
-    fi
-
-    LOGW "File not found for sed replacement: $FILE"
-    return 0
-}
-
-GET_FP_SENSOR_TYPE()
-{
-    if [[ "$1" == *"ultrasonic"* ]]; then
-        echo "ultrasonic"
-    elif [[ "$1" == *"optical"* ]]; then
-        echo "optical"
-    elif [[ "$1" == *"side"* ]]; then
-        echo "side"
-    else
-        LOGE "Unsupported type: \"$1\""
-    fi
-}
-# ]
-
 MODEL=$(echo -n "$TARGET_FIRMWARE" | cut -d "/" -f 1)
 REGION=$(echo -n "$TARGET_FIRMWARE" | cut -d "/" -f 2)
 
-if [[ "$SOURCE_PRODUCT_FIRST_API_LEVEL" != "$TARGET_PRODUCT_FIRST_API_LEVEL" ]]; then
-    LOG_STEP_IN "- Applying MAINLINE_API_LEVEL patches"
+LOG_STEP_IN "- Configuring product features for One UI 9.5"
 
-    DECODE_APK "system" "system/framework/services.jar"
+# Ultrasonic fingerprint features
+SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_BIOAUTH_CONFIG_FINGERPRINT_FEATURES" "ultrasonic_display_phone"
+SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_LCD_CONFIG_LOCAL_HBM" "0"
 
-    FTP="
-    system/framework/services.jar/smali/com/android/server/SystemServer.smali
-    system/framework/services.jar/smali/com/android/server/enterprise/hdm/HdmVendorController.smali
-    system/framework/services.jar/smali/com/android/server/enterprise/hdm/HdmSakManager.smali
-    system/framework/services.jar/smali/com/android/server/knox/dar/ddar/ta/TAProxy.smali
-    "
-    for f in $FTP; do
-        sed -i \
-            "s/\"MAINLINE_API_LEVEL: $SOURCE_PRODUCT_FIRST_API_LEVEL\"/\"MAINLINE_API_LEVEL: $TARGET_PRODUCT_FIRST_API_LEVEL\"/g" \
-            "$APKTOOL_DIR/$f"
-        sed -i "s/\"$SOURCE_PRODUCT_FIRST_API_LEVEL\"/\"$TARGET_PRODUCT_FIRST_API_LEVEL\"/g" "$APKTOOL_DIR/$f"
-    done
-    LOG_STEP_OUT
-fi
+# Resolution
+SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_COMMON_CONFIG_DYN_RESOLUTION_CONTROL" "WQHD,FHD,HD"
 
-if [[ "$SOURCE_AUTO_BRIGHTNESS_TYPE" != "$TARGET_AUTO_BRIGHTNESS_TYPE" && "$TARGET_AUTO_BRIGHTNESS_TYPE" != "4" ]]; then
-    LOG_STEP_IN "- Applying auto brightness type patches"
+# Privacy Display (S26 Ultra hardware feature unsupported on S10)
+SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_LCD_CONFIG_PRIVACY_DISPLAY" --delete
 
-    DECODE_APK "system" "system/framework/services.jar"
-    DECODE_APK "system" "system/framework/ssrm.jar"
-    DECODE_APK "system" "system/priv-app/SecSettings/SecSettings.apk"
+# Refresh rate & HFR (lock strictly to 60Hz for S10 display - removes Motion Smoothness toggle)
+SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_LCD_CONFIG_HFR_MODE" "0"
+SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_LCD_CONFIG_HFR_REFRESH_RATE" "60"
+SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_LCD_CONFIG_HFR_DEFAULT_REFRESH_RATE" "60"
+SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_LCD_CONFIG_HFR_SUPPORTED_REFRESH_RATE" "0"
+SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_LCD_CONFIG_HFR_SUPPORTED_REFRESH_RATE_NS" "60"
+SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_LCD_CONFIG_SUB_HFR_MODE" "0"
+SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_LCD_CONFIG_AOD_REFRESH_RATE" "0"
 
-    FTP="
-    system/framework/services.jar/smali_classes2/com/android/server/power/PowerManagerUtil.smali
-    system/framework/ssrm.jar/smali/com/android/server/ssrm/PreMonitor.smali
-    system/priv-app/SecSettings/SecSettings.apk/smali_classes4/com/samsung/android/settings/Rune.smali
-    "
-    for f in $FTP; do
-        SED_REPLACE "$f" "\"$SOURCE_AUTO_BRIGHTNESS_TYPE\"" "\"$TARGET_AUTO_BRIGHTNESS_TYPE\""
-    done
+# Auto brightness type (S10 uses type 3)
+SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_LCD_CONFIG_AUTO_BRIGHTNESS_TYPE" "3"
 
-    # WORKAROUND: Skip failure on CALIBRATEDLUX
-    # mov this,0x1 -> mov this,0x0
-    if [[ "$TARGET_AUTO_BRIGHTNESS_TYPE" == "3" ]]; then
-        HEX_PATCH "$WORK_DIR/system/system/lib64/libsensorservice.so" "074B009420008052" "074B009400008052" || LOGW "CALIBRATEDLUX pattern not found in libsensorservice.so, skipping"
-    fi
-    LOG_STEP_OUT
-fi
+# Wi-Fi Hotspot (S10 single-band 2.4/5GHz, no 6GHz or DualAP)
+SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_WIFI_CONFIG_SUPPORT_HOTSPOT_6G" "FALSE"
+SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_WIFI_CONFIG_SUPPORT_HOTSPOT_DUALAP" "FALSE"
+SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_WIFI_CONFIG_SUPPORT_HOTSPOT_WIFI6" "FALSE"
 
-if [[ "$SOURCE_FP_SENSOR_CONFIG" != "$TARGET_FP_SENSOR_CONFIG" ]]; then
-    LOG_STEP_IN "- Applying fingerprint sensor patches"
-
-    DECODE_APK "system" "system/framework/framework.jar"
-    DECODE_APK "system" "system/framework/services.jar"
-    DECODE_APK "system" "system/priv-app/SecSettings/SecSettings.apk"
-    DECODE_APK "system_ext" "priv-app/SystemUI/SystemUI.apk"
-
-    FTP="
-    system/framework/framework.jar/smali_classes2/android/hardware/fingerprint/FingerprintManager.smali
-    system/framework/framework.jar/smali_classes2/android/hardware/fingerprint/HidlFingerprintSensorConfig.smali
-    system/framework/framework.jar/smali_classes6/com/samsung/android/bio/fingerprint/SemFingerprintManager.smali
-    system/framework/framework.jar/smali_classes6/com/samsung/android/bio/fingerprint/SemFingerprintManager\$Characteristics.smali
-    system/framework/framework.jar/smali_classes6/com/samsung/android/rune/InputRune.smali
-    system/priv-app/SecSettings/SecSettings.apk/smali_classes4/com/samsung/android/settings/biometrics/fingerprint/FingerprintEntry.smali
-    system/priv-app/SecSettings/SecSettings.apk/smali_classes4/com/samsung/android/settings/biometrics/fingerprint/FingerprintLockSettings.smali
-    system/priv-app/SecSettings/SecSettings.apk/smali_classes4/com/samsung/android/settings/biometrics/fingerprint/FingerprintSettingsUtils.smali
-    "
-    for f in $FTP; do
-        SED_REPLACE "$f" "$SOURCE_FP_SENSOR_CONFIG" "$TARGET_FP_SENSOR_CONFIG"
-    done
-
-    if [[ "$(GET_FP_SENSOR_TYPE "$TARGET_FP_SENSOR_CONFIG")" == "ultrasonic" ]]; then
-        #ADD_TO_WORK_DIR "e1sxxx" "system" "system/bin/surfaceflinger"
-        #ADD_TO_WORK_DIR "e1sxxx" "system" "system/lib64/libgui.so"
-        #ADD_TO_WORK_DIR "e1sxxx" "system" "system/lib64/libui.so"
-        DECODE_APK "system" "system/priv-app/BiometricSetting/BiometricSetting.apk"
-        SED_REPLACE "system/priv-app/BiometricSetting/BiometricSetting.apk/smali/com/samsung/android/biometrics/app/setting/DisplayStateManager.smali" "$SOURCE_FP_SENSOR_CONFIG" "$TARGET_FP_SENSOR_CONFIG"
-        APPLY_PATCH "system" "system/framework/framework.jar" "$SRC_DIR/unica/patches/product_feature/fingerprint/framework.jar/0001-Set-mSensorType-to-SENSOR_TYPE_ULTRASONIC.patch"
-        APPLY_PATCH "system" "system/framework/services.jar" "$SRC_DIR/unica/patches/product_feature/fingerprint/services.jar/0001-Set-FP_FEATURE_SENSOR_IS_OPTICAL-to-false.patch"
-        APPLY_PATCH "system" "system/priv-app/BiometricSetting/BiometricSetting.apk" "$SRC_DIR/unica/patches/product_feature/fingerprint/BiometricSetting.apk/0001-Set-FP_FEATURE_SENSOR_IS_OPTICAL-to-false.patch"
-        APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" "$SRC_DIR/unica/patches/product_feature/fingerprint/SystemUI.apk/0001-Enable-SECURITY_FINGERPRINT_IN_DISPLAY-for-S10.patch"
-        SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_BIOAUTH_CONFIG_FINGERPRINT_FEATURES" "ultrasonic_display_phone"
-        SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_LCD_CONFIG_LOCAL_HBM" "0"
-    fi
-    LOG_STEP_OUT
-fi
-
-if [[ "$(GET_FP_SENSOR_TYPE "$TARGET_FP_SENSOR_CONFIG")" == "ultrasonic" ]]; then
-    LOG "- Adding Ultrasonic FOD Animation"
-
-    DECODE_APK "system" "system/priv-app/BiometricSetting/BiometricSetting.apk"
-
-    find "$APKTOOL_DIR/system/priv-app/BiometricSetting/BiometricSetting.apk" -name "VisualEffectContainer.smali" -type f | while IFS= read -r f; do
-        sed -i "s/green_circle/ripple/g" "$f"
-        sed -i "s/white_circle/ripple/g" "$f"
-    done
-fi
-
-if ! $SOURCE_HAS_QHD_DISPLAY; then
-    if $TARGET_HAS_QHD_DISPLAY; then
-        LOG_STEP_IN "- Applying multi resolution patches"
-
-        DECODE_APK "system" "system/framework/framework.jar"
-        DECODE_APK "system" "system/framework/gamemanager.jar"
-        DECODE_APK "system" "system/priv-app/SecSettings/SecSettings.apk"
-
-        ADD_TO_WORK_DIR "e2sxxx" "system" "media"
-        if [[ ("$TARGET_CODENAME" == "beyond1lte" || "$TARGET_CODENAME" == "beyond2lte" || "$TARGET_PLATFORM" == "exynos9820") && "$SOURCE_API_LEVEL" -ge 37 ]]; then
-            LOG "- Using Android 17 S10 resolution compatibility patches"
-        else
-            ADD_TO_WORK_DIR "$MODPATH/resolution/system" "system" "."
-            APPLY_PATCH "system" "system/framework/framework.jar" "$SRC_DIR/unica/patches/product_feature/resolution/framework.jar/0001-Enable-dynamic-resolution-control.patch"
-            APPLY_PATCH "system" "system/framework/gamemanager.jar" "$SRC_DIR/unica/patches/product_feature/resolution/gamemanager.jar/0001-Enable-dynamic-resolution-control.patch"
-            APPLY_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" "$SRC_DIR/unica/patches/product_feature/resolution/SecSettings.apk/0001-Enable-dynamic-resolution-control.patch"
-        fi
-        SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_COMMON_CONFIG_DYN_RESOLUTION_CONTROL" "WQHD,FHD,HD"
-        LOG_STEP_OUT
-    fi
-fi
-
-if ! $SOURCE_HAS_HW_MDNIE; then
-    if $TARGET_HAS_HW_MDNIE; then
-        LOG_STEP_IN "- Applying HW mDNIe patches"
-
-        DECODE_APK "system" "system/framework/framework.jar"
-        DECODE_APK "system" "system/framework/services.jar"
-        DECODE_APK "system_ext" "priv-app/SystemUI/SystemUI.apk"
-
-        SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_LCD_SUPPORT_MDNIE_HW" "TRUE"
-        SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_COMMON_SUPPORT_COLOR_LENS" "TRUE"
-        APPLY_PATCH "system" "system/framework/framework.jar" "$SRC_DIR/unica/patches/product_feature/mdnie/hw/framework.jar/0001-Enable-HW-mDNIe.patch"
-        APPLY_PATCH "system" "system/framework/services.jar" "$SRC_DIR/unica/patches/product_feature/mdnie/hw/services.jar/0001-Enable-HW-mDNIe.patch"
-        APPLY_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" "$SRC_DIR/unica/patches/product_feature/mdnie/hw/SecSettings.apk/0001-Enable-EAD-Settings.patch"
-        APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" "$SRC_DIR/unica/patches/product_feature/mdnie/hw/SystemUI.apk/0001-Add-EAD-APK-Support.patch"
-        ADD_TO_WORK_DIR "e2sxxx" "system" "system/etc/permissions/privapp-permissions-com.samsung.android.sead.xml" 0 0 644 "u:object_r:system_file:s0"
-        ADD_TO_WORK_DIR "e2sxxx" "system" "system/priv-app/EnvironmentAdaptiveDisplay"
-        LOG_STEP_OUT
-    fi
-fi
-
-if ! $SOURCE_MDNIE_SUPPORT_HDR_EFFECT; then
-    if $TARGET_MDNIE_SUPPORT_HDR_EFFECT; then
-        LOG_STEP_IN "- Applying mDNIe HDR effect patches"
-
-        DECODE_APK "system" "system/priv-app/SettingsProvider/SettingsProvider.apk"
-
-        SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_COMMON_SUPPORT_HDR_EFFECT" "TRUE"
-        SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_MMFW_SUPPORT_HW_HDR" "TRUE"
-        APPLY_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" "$SRC_DIR/unica/patches/product_feature/mdnie/hdr/SecSettings.apk/0001-Enable-HDR-Settings.patch"
-        APPLY_PATCH "system" "system/priv-app/SettingsProvider/SettingsProvider.apk" "$SRC_DIR/unica/patches/product_feature/mdnie/hdr/SettingsProvider.apk/0001-Enable-HDR-And-EAD-Settings.patch"
-        LOG_STEP_OUT
-    fi
-fi
-
-if [[ "$SOURCE_MDNIE_SUPPORTED_MODES" != "$TARGET_MDNIE_SUPPORTED_MODES" ]]; then
-    LOG_STEP_IN "- Applying mDNIe features patches"
-
-    DECODE_APK "system" "system/framework/services.jar"
-
-    SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_COMMON_CONFIG_MDNIE_MODE" "$TARGET_MDNIE_SUPPORTED_MODES"
-
-    FTP="
-    system/framework/services.jar/smali_classes2/com/samsung/android/hardware/display/SemMdnieManagerService.smali
-    "
-    for f in $FTP; do
-        sed -i "s/\"$SOURCE_MDNIE_SUPPORTED_MODES\"/\"$TARGET_MDNIE_SUPPORTED_MODES\"/g" "$APKTOOL_DIR/$f"
-    done
-    LOG_STEP_OUT
-fi
-
-DECODE_APK "system" "system/framework/framework.jar"
-
-if [[ "$TARGET_HFR_SEAMLESS_BRT" == "none" && "$TARGET_HFR_SEAMLESS_LUX" == "none" ]]; then
-     APPLY_PATCH "system" "system/framework/framework.jar" "$SRC_DIR/unica/patches/product_feature/hfr/framework.jar/0001-Remove-brightness-threshold-values.patch"
-else
-
-FTP="
-system/framework/framework.jar/smali_classes6/com/samsung/android/hardware/display/RefreshRateConfig.smali
-"
-for f in $FTP; do
-    sed -i "s/\"$SOURCE_HFR_SEAMLESS_BRT\"/\"$TARGET_HFR_SEAMLESS_BRT\"/g" "$APKTOOL_DIR/$f"
-    sed -i "s/\"$SOURCE_HFR_SEAMLESS_LUX\"/\"$TARGET_HFR_SEAMLESS_LUX\"/g" "$APKTOOL_DIR/$f"
-done
-fi
-
-if [[ "$SOURCE_HFR_MODE" != "$TARGET_HFR_MODE" ]]; then
-    LOG_STEP_IN "- Applying HFR_MODE patches"
-
-    DECODE_APK "system" "system/framework/framework.jar"
-    DECODE_APK "system" "system/framework/gamemanager.jar"
-    DECODE_APK "system" "system/framework/secinputdev-service.jar"
-    DECODE_APK "system" "system/priv-app/SecSettings/SecSettings.apk"
-    DECODE_APK "system" "system/priv-app/SettingsProvider/SettingsProvider.apk"
-    DECODE_APK "system_ext" "priv-app/SystemUI/SystemUI.apk"
-
-    FTP="
-    system/framework/framework.jar/smali_classes6/com/samsung/android/hardware/display/RefreshRateConfig.smali
-    system/framework/framework.jar/smali_classes6/com/samsung/android/rune/CoreRune.smali
-    system/framework/gamemanager.jar/smali/com/samsung/android/game/GameManagerService.smali
-    system/framework/secinputdev-service.jar/smali/com/samsung/android/hardware/secinputdev/SemInputDeviceManagerService.smali
-    system/framework/secinputdev-service.jar/smali/com/samsung/android/hardware/secinputdev/utils/SemInputFeatures.smali
-    system/framework/secinputdev-service.jar/smali/com/samsung/android/hardware/secinputdev/utils/SemInputFeaturesExtra.smali
-    system/priv-app/SecSettings/SecSettings.apk/smali_classes4/com/samsung/android/settings/display/SecDisplayUtils.smali
-    system/priv-app/SettingsProvider/SettingsProvider.apk/smali/com/android/providers/settings/DatabaseHelper.smali
-    system_ext/priv-app/SystemUI/SystemUI.apk/smali/com/android/systemui/LsRune.smali
-    "
-    for f in $FTP; do
-        SED_REPLACE "$f" "\"$SOURCE_HFR_MODE\"" "\"$TARGET_HFR_MODE\""
-    done
-
-    LOG_STEP_OUT
-fi
-
-if [[ "$SOURCE_HFR_SUPPORTED_REFRESH_RATE" != "$TARGET_HFR_SUPPORTED_REFRESH_RATE" ]]; then
-    LOG_STEP_IN "- Applying HFR_SUPPORTED_REFRESH_RATE patches"
-
-    DECODE_APK "system" "system/framework/framework.jar"
-    DECODE_APK "system" "system/priv-app/SecSettings/SecSettings.apk"
-
-    FTP="
-    system/framework/framework.jar/smali_classes6/com/samsung/android/hardware/display/RefreshRateConfig.smali
-    system/priv-app/SecSettings/SecSettings.apk/smali_classes4/com/samsung/android/settings/display/SecDisplayUtils.smali
-    "
-    for f in $FTP; do
-        if [[ "$TARGET_HFR_SUPPORTED_REFRESH_RATE" != "none" ]]; then
-            SED_REPLACE "$f" "\"$SOURCE_HFR_SUPPORTED_REFRESH_RATE\"" "\"$TARGET_HFR_SUPPORTED_REFRESH_RATE\""
-        else
-            SED_REPLACE "$f" "\"$SOURCE_HFR_SUPPORTED_REFRESH_RATE\"" "\"\""
+# Patch semwifi-service.jar so DualAP (2.4+5GHz -> band 3 fallback) and 6GHz are disabled
+if [[ -f "$WORK_DIR/system/system/framework/semwifi-service.jar" ]]; then
+    LOG_STEP_IN "- Patching semwifi-service.jar for single-band Hotspot"
+    SW_TMP="$(mktemp -d)"
+    unzip -q -o "$WORK_DIR/system/system/framework/semwifi-service.jar" "classes*.dex" -d "$SW_TMP"
+    for DEX_FILE in "$SW_TMP"/classes*.dex; do
+        [[ -f "$DEX_FILE" ]] || continue
+        DEX_NAME="$(basename "$DEX_FILE")"
+        SMALI_DIR="$SW_TMP/smali_${DEX_NAME}"
+        baksmali d "$DEX_FILE" -o "$SMALI_DIR" || continue
+        MODIFIED=$(python3 - "$SMALI_DIR" <<'SW_EOF'
+import glob, os, re, sys
+root = sys.argv[1]
+changed = 0
+for path in glob.glob(os.path.join(root, "**", "SemSoftApConfiguration.smali"), recursive=True):
+    with open(path, "r", encoding="utf-8") as f:
+        s = f.read()
+    orig = s
+    s = re.sub(
+        r"(\.method public isWifiApEnabledWithDualBand\(\)Z).*?(\.end method)",
+        r"\1\n    .locals 1\n\n    const/4 v0, 0x0\n\n    return v0\n\2",
+        s,
+        flags=re.DOTALL,
+    )
+    target = "invoke-virtual {v11, v0}, Landroid/net/wifi/SoftApConfiguration$Builder;->setChannels(Landroid/util/SparseIntArray;)Landroid/net/wifi/SoftApConfiguration$Builder;"
+    repl = (
+        "invoke-virtual {v0}, Landroid/util/SparseIntArray;->size()I\n"
+        "    move-result v9\n"
+        "    const/4 v10, 0x1\n"
+        "    if-le v9, v10, :cond_sc_keep\n"
+        "    const/4 v9, 0x0\n"
+        "    invoke-virtual {v0, v9}, Landroid/util/SparseIntArray;->keyAt(I)I\n"
+        "    move-result v10\n"
+        "    invoke-virtual {v0, v9}, Landroid/util/SparseIntArray;->valueAt(I)I\n"
+        "    move-result v9\n"
+        "    new-instance v0, Landroid/util/SparseIntArray;\n"
+        "    invoke-direct {v0}, Landroid/util/SparseIntArray;-><init>()V\n"
+        "    invoke-virtual {v0, v10, v9}, Landroid/util/SparseIntArray;->put(II)V\n"
+        "    :cond_sc_keep\n"
+        "    invoke-virtual {v11, v0}, Landroid/net/wifi/SoftApConfiguration$Builder;->setChannels(Landroid/util/SparseIntArray;)Landroid/net/wifi/SoftApConfiguration$Builder;"
+    )
+    if target in s:
+        s = s.replace(target, repl, 1)
+    if s != orig:
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(s)
+        changed += 1
+for path in glob.glob(os.path.join(root, "**", "SemFrameworkFacade.smali"), recursive=True):
+    with open(path, "r", encoding="utf-8") as f:
+        s = f.read()
+    orig = s
+    s = re.sub(r"(\.method public isSupportMobileAp6G\(\)Z\s+\.(?:locals|registers) \d+\s+)const/4 [pv]\d+, 0x1", r"\1const/4 v0, 0x0", s)
+    s = re.sub(r"(\.method public isSupported6Ghz\(\)Z\s+\.(?:locals|registers) \d+\s+)const/4 [pv]\d+, 0x1", r"\1const/4 v0, 0x0", s)
+    if s != orig:
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(s)
+        changed += 1
+print(changed)
+SW_EOF
+)
+        if [[ "${MODIFIED:-0}" -gt 0 ]]; then
+            smali a "$SMALI_DIR" -o "$DEX_FILE" || ABORT "Failed to assemble $DEX_NAME in semwifi-service.jar"
+            (cd "$SW_TMP" && zip -q -0 "$WORK_DIR/system/system/framework/semwifi-service.jar" "$DEX_NAME") || ABORT "Failed to update $DEX_NAME in semwifi-service.jar"
         fi
     done
-    LOG_STEP_OUT
-fi
-if [[ "$SOURCE_HFR_DEFAULT_REFRESH_RATE" != "$TARGET_HFR_DEFAULT_REFRESH_RATE" ]]; then
-    LOG_STEP_IN "- Applying HFR_DEFAULT_REFRESH_RATE patches"
-
-    DECODE_APK "system" "system/framework/framework.jar"
-    DECODE_APK "system" "system/priv-app/SecSettings/SecSettings.apk"
-    DECODE_APK "system" "system/priv-app/SettingsProvider/SettingsProvider.apk"
-
-    FTP="
-    system/framework/framework.jar/smali_classes6/com/samsung/android/hardware/display/RefreshRateConfig.smali
-    system/priv-app/SecSettings/SecSettings.apk/smali_classes4/com/samsung/android/settings/display/SecDisplayUtils.smali
-    system/priv-app/SettingsProvider/SettingsProvider.apk/smali/com/android/providers/settings/DatabaseHelper.smali
-    "
-    for f in $FTP; do
-        SED_REPLACE "$f" "\"$SOURCE_HFR_DEFAULT_REFRESH_RATE\"" "\"$TARGET_HFR_DEFAULT_REFRESH_RATE\""
-    done
+    rm -rf "$SW_TMP"
     LOG_STEP_OUT
 fi
 
-if [[ "$TARGET_DISPLAY_CUTOUT_TYPE" == "right" ]]; then
-    LOG_STEP_IN "- Applying right cutout patch"
-    if [[ ("$TARGET_CODENAME" == "beyond1lte" || "$TARGET_CODENAME" == "beyond2lte" || "$TARGET_PLATFORM" == "exynos9820") && "$SOURCE_API_LEVEL" -ge 37 ]]; then
-        LOG "- Keeping donor-signed SystemUI; using the right-cutout framework overlay"
-    else
-        APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" "$SRC_DIR/unica/patches/product_feature/cutout/SystemUI.apk/0001-Add-right-cutout-support.patch"
-    fi
-    LOG_STEP_OUT
+# Audio features
+SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_AUDIO_SUPPORT_ACH_RINGTONE" "TRUE"
+SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_AUDIO_SUPPORT_VIRTUAL_VIBRATION" "FALSE"
+
+# Display and Keys
+SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_LCD_SUPPORT_WIDE_COLOR_GAMUT" "1"
+SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_LCD_SUPPORT_OUTDOOR_MODE" "1"
+SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_SETTINGS_SUPPORT_FUNCTION_KEY_MENU" "TRUE"
+
+# Camera & Security
+SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_CAMERA_SUPPORT_SHUTTER_SOUND_MENU" "TRUE"
+
+# Cutout configuration
+if [[ "$TARGET_CODENAME" == "beyond1lte" ]]; then
+    SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_LOCKSCREEN_CONFIG_PUNCHHOLE_VI" \
+        "face,pos:0.8991:0.0304,size:0.113:0.0597,type:b1"
+elif [[ "$TARGET_CODENAME" == "beyond2lte" ]]; then
+    SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_LOCKSCREEN_CONFIG_PUNCHHOLE_VI" \
+        "face,pos:0.862:0.0286,size:0.2084:0.0571,type:b2"
 fi
 
-if [[ "$SOURCE_DVFS_CONFIG_NAME" != "$TARGET_DVFS_CONFIG_NAME" ]]; then
-    LOG_STEP_IN "- Applying DVFS patches"
-
-    DECODE_APK "system" "system/framework/ssrm.jar"
-
-    FTP="
-    system/framework/ssrm.jar/smali/com/android/server/ssrm/Feature.smali
-    "
-    for f in $FTP; do
-        SED_REPLACE "$f" "\"$SOURCE_DVFS_CONFIG_NAME\"" "\"$TARGET_DVFS_CONFIG_NAME\""
-    done
-    LOG_STEP_OUT
-fi
-
-if $SOURCE_IS_ESIM_SUPPORTED; then
-    if ! $TARGET_IS_ESIM_SUPPORTED; then
-        SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_COMMON_CONFIG_EMBEDDED_SIM_SLOTSWITCH" --delete
-        SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_COMMON_SUPPORT_EMBEDDED_SIM" --delete
-    fi
-fi
-
-if [ -f "$FW_DIR/${MODEL}_${REGION}/system/system/etc/permissions/com.sec.feature.cover.xml" ]; then
-    LOG_STEP_IN "- Adding LED Case Cover support"
-    ADD_TO_WORK_DIR "p3sxxx" "system" "system/priv-app/LedCoverService/LedCoverService.apk"
-    ADD_TO_WORK_DIR "p3sxxx" "system" "system/etc/permissions/privapp-permissions-com.sec.android.cover.ledcover.xml"
-    LOG_STEP_OUT
-fi
-
-if [ ! -f "$FW_DIR/${MODEL}_${REGION}/vendor/etc/permissions/android.hardware.strongbox_keystore.xml" ]; then
-    LOG_STEP_IN "- Applying strongbox patches"
-    APPLY_PATCH "system" "system/framework/framework.jar" "$SRC_DIR/unica/patches/product_feature/strongbox/framework.jar/0001-Disable-StrongBox-in-DevRootKeyATCmd.patch"
-    LOG_STEP_OUT
-fi
-
-DECODE_APK "system" "system/priv-app/SecSettings/SecSettings.apk"
-DECODE_APK "system" "system/framework/semwifi-service.jar"
-
-if $SOURCE_SUPPORT_HOTSPOT_DUALAP; then
-    if ! $TARGET_SUPPORT_HOTSPOT_DUALAP; then
-        LOG_STEP_IN "- Applying Hotspot DualAP patches"
-        if ! APPLY_PATCH "system" "system/framework/semwifi-service.jar" "$SRC_DIR/unica/patches/product_feature/wifi/semwifi-service.jar/0001-Disable-DualAP-support.patch" 2>/dev/null; then
-            LOG "- Using fallback patch for semwifi-service.jar DualAP"
-            python3 -c '
-import re, glob
-for path in glob.glob("'"$APKTOOL_DIR"'/system/framework/semwifi-service.jar/**/SemSoftApConfiguration.smali", recursive=True):
-    with open(path, "r", encoding="utf-8") as f: s = f.read()
-    s = re.sub(r"(\.method public isWifiApEnabledWithDualBand\(\)Z).*?(\.end method)", r"\1\n    .locals 1\n\n    const/4 v0, 0x0\n\n    return v0\n\2", s, flags=re.DOTALL)
-    # If SparseIntArray channels has > 1 band, truncate to band 1
-    s = s.replace("invoke-virtual {v11, v0}, Landroid/net/wifi/SoftApConfiguration$Builder;->setChannels(Landroid/util/SparseIntArray;)Landroid/net/wifi/SoftApConfiguration$Builder;",
-                  "invoke-virtual {v0}, Landroid/util/SparseIntArray;->size()I\n    move-result v9\n    const/4 v10, 0x1\n    if-le v9, v10, :cond_sc_keep\n    const/4 v9, 0x0\n    invoke-virtual {v0, v9}, Landroid/util/SparseIntArray;->keyAt(I)I\n    move-result v10\n    invoke-virtual {v0, v9}, Landroid/util/SparseIntArray;->valueAt(I)I\n    move-result v9\n    new-instance v0, Landroid/util/SparseIntArray;\n    invoke-direct {v0}, Landroid/util/SparseIntArray;-><init>()V\n    invoke-virtual {v0, v10, v9}, Landroid/util/SparseIntArray;->put(II)V\n    :cond_sc_keep\n    invoke-virtual {v11, v0}, Landroid/net/wifi/SoftApConfiguration$Builder;->setChannels(Landroid/util/SparseIntArray;)Landroid/net/wifi/SoftApConfiguration$Builder;")
-    with open(path, "w", encoding="utf-8") as f: f.write(s)
-for path in glob.glob("'"$APKTOOL_DIR"'/system/framework/semwifi-service.jar/**/SemWifiApConfigStore.smali", recursive=True):
-    with open(path, "r", encoding="utf-8") as f: s = f.read()
-    s = s.replace("if-eqz v0, :cond_1", "goto :cond_1")
-    with open(path, "w", encoding="utf-8") as f: f.write(s)
-for path in glob.glob("'"$APKTOOL_DIR"'/system/framework/semwifi-service.jar/**/SemWifiApConfigStore$SemWifiApConfiguration.smali", recursive=True):
-    with open(path, "r", encoding="utf-8") as f: s = f.read()
-    s = s.replace("if-eqz v5, :cond_6", "goto :cond_6")
-    with open(path, "w", encoding="utf-8") as f: f.write(s)
-'
-        fi
-        if ! APPLY_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" "$SRC_DIR/unica/patches/product_feature/wifi/SecSettings.apk/0001-Disable-DualAP-support.patch" 2>/dev/null; then
-            LOG "- Using fallback patch for SecSettings.apk DualAP"
-            python3 -c '
-import re, glob
-for path in glob.glob("'"$APKTOOL_DIR"'/system/priv-app/SecSettings/SecSettings.apk/**/Utils.smali", recursive=True):
-    with open(path, "r", encoding="utf-8") as f: s = f.read()
-    if "SPF_SupportMobileApDualAp" in s:
-        s = re.sub(r"sput-boolean (v\d+), Lcom/android/settings/Utils;->SPF_SupportMobileApDualAp:Z", r"const/4 \1, 0x0\n\n    sput-boolean \1, Lcom/android/settings/Utils;->SPF_SupportMobileApDualAp:Z", s)
-        with open(path, "w", encoding="utf-8") as f: f.write(s)
-for path in glob.glob("'"$APKTOOL_DIR"'/system/priv-app/SecSettings/SecSettings.apk/**/WifiApFrameworkUtils.smali", recursive=True):
-    with open(path, "r", encoding="utf-8") as f: s = f.read()
-    if "isBandSeekBarUxSupported" in s:
-        s = s.replace("const/4 v1, 0x2", "const/4 v1, 0x1").replace("const/4 v2, 0x2", "const/4 v2, 0x1")
-        with open(path, "w", encoding="utf-8") as f: f.write(s)
-for path in glob.glob("'"$APKTOOL_DIR"'/system/priv-app/SecSettings/SecSettings.apk/**/WifiApBandConfig.smali", recursive=True):
-    with open(path, "r", encoding="utf-8") as f: s = f.read()
-    s = re.sub(r"(\.method public final isThisDualBand2GhzAnd5Ghz\(\)Z).*?(\.end method)", r"\1\n    .locals 1\n\n    const/4 v0, 0x0\n\n    return v0\n\2", s, flags=re.DOTALL)
-    with open(path, "w", encoding="utf-8") as f: f.write(s)
-for path in glob.glob("'"$APKTOOL_DIR"'/system/priv-app/SecSettings/SecSettings.apk/**/WifiApSoftApUtils.smali", recursive=True):
-    with open(path, "r", encoding="utf-8") as f: s = f.read()
-    target_band = "if-eqz v1, :cond_0\n\n    new-instance v1, Lcom/samsung/android/settings/wifi/mobileap/datamodels/WifiApBandConfig;\n\n    sget-object v3, Lcom/samsung/android/settings/wifi/mobileap/utils/WifiApSoftApUtils;->BAND_2GHZ_AND_5GHZ_ARRAY:[I"
-    repl_band = "goto :cond_0\n\n    new-instance v1, Lcom/samsung/android/settings/wifi/mobileap/datamodels/WifiApBandConfig;\n\n    sget-object v3, Lcom/samsung/android/settings/wifi/mobileap/utils/WifiApSoftApUtils;->BAND_2GHZ_AND_5GHZ_ARRAY:[I"
-    if target_band in s:
-        s = s.replace(target_band, repl_band, 1)
-    with open(path, "w", encoding="utf-8") as f: f.write(s)
-'
-        fi
-        LOG_STEP_OUT
-    fi
-fi
-
-if $SOURCE_SUPPORT_HOTSPOT_WPA3; then
-    if ! $TARGET_SUPPORT_HOTSPOT_WPA3; then
-        LOG_STEP_IN "- Applying Hotspot WPA3 patches"
-        APPLY_PATCH "system" "system/framework/semwifi-service.jar" "$SRC_DIR/unica/patches/product_feature/wifi/semwifi-service.jar/0002-Disable-Hotspot-WPA3-support.patch"
-        LOG_STEP_OUT
-    fi
-fi
-
-if $SOURCE_SUPPORT_HOTSPOT_6GHZ; then
-    if ! $TARGET_SUPPORT_HOTSPOT_6GHZ; then
-        LOG_STEP_IN "- Applying Hotspot 6GHz patches"
-        if ! APPLY_PATCH "system" "system/framework/semwifi-service.jar" "$SRC_DIR/unica/patches/product_feature/wifi/semwifi-service.jar/0003-Disable-Hotspot-6GHz-support.patch" 2>/dev/null; then
-            LOG "- Using fallback patch for semwifi-service.jar 6GHz"
-            python3 -c '
-import re, glob
-for path in glob.glob("'"$APKTOOL_DIR"'/system/framework/semwifi-service.jar/**/SemFrameworkFacade.smali", recursive=True):
-    with open(path, "r", encoding="utf-8") as f: s = f.read()
-    s = re.sub(r"(\.method public isSupportMobileAp6G\(\)Z\s+\.locals \d+\s+)const/4 p0, 0x1", r"\1const/4 p0, 0x0", s)
-    s = re.sub(r"(\.method public isSupported6Ghz\(\)Z\s+\.locals \d+\s+)const/4 p0, 0x1", r"\1const/4 p0, 0x0", s)
-    with open(path, "w", encoding="utf-8") as f: f.write(s)
-'
-        fi
-        LOG_STEP_OUT
-    fi
-fi
-
-# if $SOURCE_SUPPORT_HOTSPOT_WIFI_6; then
-#     if ! $TARGET_SUPPORT_HOTSPOT_WIFI_6; then
-#         LOG_STEP_IN "- Applying Hotspot Wi-Fi 6 patches"
-#         APPLY_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" "$SRC_DIR/unica/patches/product_feature/wifi/SecSettings.apk/0002-Disable-Hotspot-Wi-Fi-6.patch"
-#         LOG_STEP_OUT
-#     fi
-# fi
-
-if $SOURCE_SUPPORT_HOTSPOT_ENHANCED_OPEN; then
-    if ! $TARGET_SUPPORT_HOTSPOT_ENHANCED_OPEN; then
-        LOG_STEP_IN "- Applying Hotspot Enhanced Open patches"
-        APPLY_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" "$SRC_DIR/unica/patches/product_feature/wifi/SecSettings.apk/0003-Disable-Hotspot-Enhanced-Open.patch"
-        LOG_STEP_OUT
-    fi
-fi
-
-if ! $SOURCE_AUDIO_SUPPORT_ACH_RINGTONE; then
-    if $TARGET_AUDIO_SUPPORT_ACH_RINGTONE; then
-        LOG_STEP_IN "- Applying ACH ringtone patches"
-        APPLY_PATCH "system" "system/framework/framework.jar" "$SRC_DIR/unica/patches/product_feature/audio/framework.jar/0001-Enable-ACH-ringtone-support.patch"
-
-        LOG "- Extracting ACH ringtone assets"
-        DELETE_FROM_WORK_DIR "system" "system/media/audio/ringtones"
-        DELETE_FROM_WORK_DIR "system" "system/media/audio/notifications"
-        ADD_TO_WORK_DIR "q7qzcx" "system" "system/media/audio/ringtones"
-        ADD_TO_WORK_DIR "q7qzcx" "system" "system/media/audio/notifications"
-        SET_PROP "vendor" "ro.config.ringtone" "ACH_Galaxy_Bells.ogg"
-        SET_PROP "vendor" "ro.config.notification_sound" "ACH_Brightline.ogg"
-        SET_PROP "vendor" "ro.config.alarm_alert" "ACH_Morning_Xylophone.ogg"
-        SET_PROP "vendor" "ro.config.ringtone_2" "ACH_Atomic_Bell.ogg"
-        SET_PROP "vendor" "ro.config.notification_sound_2" "ACH_Three_Star.ogg"
-        LOG_STEP_OUT
-    fi
-fi
-
-if $SOURCE_AUDIO_SUPPORT_VIRTUAL_VIBRATION; then
-    if ! $TARGET_AUDIO_SUPPORT_VIRTUAL_VIBRATION; then
-        LOG_STEP_IN "Applying virtual vibration patches"
-        APPLY_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" "$SRC_DIR/unica/patches/product_feature/audio/SecSettings.apk/0001-Disable-Virtual-Vibration-support.patch"
-        APPLY_PATCH "system" "system/priv-app/SecSoundPicker/SecSoundPicker.apk" "$SRC_DIR/unica/patches/product_feature/audio/SecSoundPicker.apk/0001-Disable-Virtual-Vibration-support.patch"
-        LOG_STEP_OUT
-    fi
-fi
+LOG_STEP_OUT

@@ -1,4 +1,4 @@
 id=user_defaults
-name=Galaxy S10 user defaults
-author=ArtisanROM
-description=Selects software A2DP at boot and initializes animation scales without enabling developer options.
+name=User defaults (One UI 9.5)
+author=OneROM Contributors
+description=Default persistent property initialization for S10 on One UI 9.5.

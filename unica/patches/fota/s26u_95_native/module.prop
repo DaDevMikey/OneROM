@@ -1,6 +1,0 @@
-id=fota
-name=FOTA patch
-version=1.0
-versionCode=1
-author=OneROM Team
-description=Configures FOTA agent for OneROM Zeta 9.5

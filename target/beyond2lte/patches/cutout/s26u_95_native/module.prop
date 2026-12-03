@@ -1,6 +1,0 @@
-id=cutout
-name=Display cutout
-version=1.0
-versionCode=1
-author=OneROM Team
-description=Configures punch hole without decoding SystemUI DEX container

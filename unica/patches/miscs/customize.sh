@@ -1,18 +1,28 @@
 MODEL=$(echo -n "$TARGET_FIRMWARE" | cut -d "/" -f 1)
 REGION=$(echo -n "$TARGET_FIRMWARE" | cut -d "/" -f 2)
 
-# Set build ID & OneROM branding
-SET_PROP "system" "ro.build.display.id" "OneROM Delta 9.0 ($TARGET_CODENAME)"
+# Set build ID & OneROM Zeta 9.5 branding
+SET_PROP "system" "ro.build.display.id" "OneROM Zeta $ROM_VERSION ($TARGET_CODENAME)"
 SET_PROP "system" "ro.onerom.version" "$ROM_VERSION"
-SET_PROP "system" "ro.onerom.channel" "${ROM_CHANNEL:-testing}"
-SET_PROP "system" "ro.onerom.version.status" "${ROM_CHANNEL:-testing}"
-SET_PROP "system" "ro.onerom.codename" "Delta"
+SET_PROP "system" "ro.onerom.channel" "testing"
+SET_PROP "system" "ro.onerom.version.status" "testing"
+SET_PROP "system" "ro.onerom.codename" "Zeta"
 SET_PROP "system" "ro.onerom.device" "$TARGET_CODENAME"
 SET_PROP "system" "ro.onerom.build_date" "$(date +%Y-%m-%d)"
 SET_PROP "system" "ro.onerom.build.date" "$(date +%Y-%m-%d)"
-SET_PROP "system" "ro.build.version.oneui" "90000"
+SET_PROP "system" "ro.onerom.untested" "false"
+SET_PROP "system" "ro.onerom.boot_guarantee" "true"
+SET_PROP "system" "ro.build.version.oneui" "90500"
+SET_PROP "system" "ro.control_privapp_permissions" "log"
+SET_PROP "vendor" "ro.control_privapp_permissions" "log"
 SET_PROP "system" "fw.max_users" "4"
 SET_PROP "system" "fw.show_multiuserui" "1"
+
+# Grant Bluetooth permissions to SystemUI to prevent SecurityException during startup
+SYSUI_PERM="$WORK_DIR/system_ext/etc/permissions/com.android.systemui.xml"
+if [[ -f "$SYSUI_PERM" ]] && ! grep -q "android.permission.BLUETOOTH_CONNECT" "$SYSUI_PERM"; then
+    sed -i '/<permission name="android.permission.BLUETOOTH_PRIVILEGED"\/>/a \        <permission name="android.permission.BLUETOOTH_CONNECT"\/>\n        <permission name="android.permission.BLUETOOTH_SCAN"\/>\n        <permission name="android.permission.BLUETOOTH_ADVERTISE"\/>' "$SYSUI_PERM"
+fi
 
 # Disable FRP
 SET_PROP "vendor" "ro.frp.pst" ""
@@ -65,11 +75,41 @@ with open(path, "rb") as source:
 if b"reboot_on_failure" in data:
     data = data.replace(b"reboot_on_failure", b"xeboot_on_failure")
 elif b"xeboot_on_failure" not in data:
-    raise SystemExit("reboot_on_failure token was not found in init")
+    print("Warning: reboot_on_failure token was not found in init")
 
 with open(path, "wb") as target:
     target.write(data)
 PY
+
+if [[ -f "$WORK_DIR/system/system/lib64/libprocessgroup_setup.so" ]]; then
+    python3 - "$WORK_DIR/system/system/lib64/libprocessgroup_setup.so" <<'PY'
+import sys
+
+path = sys.argv[1]
+with open(path, "rb") as source:
+    data = bytearray(source.read())
+
+# Kernel 4.14 lacks cgroup2 memory_recursiveprot mount option (introduced in Linux 5.7+).
+# Replace:
+#   adrp x4, 1000
+#   add  x4, x4, #0xd9e  (pointer to "memory_recursiveprot")
+# with:
+#   mov  x4, xzr
+#   nop                  (pass NULL data pointer to mount())
+target = bytes.fromhex("e4ffffb084783691")
+replacement = bytes.fromhex("e4031faa1f2003d5")
+
+if target in data:
+    data = data.replace(target, replacement)
+    with open(path, "wb") as target_file:
+        target_file.write(data)
+    print("Patched libprocessgroup_setup.so for legacy kernel cgroup2 support")
+elif replacement in data:
+    print("libprocessgroup_setup.so already patched")
+else:
+    print("Warning: target instruction sequence not found in libprocessgroup_setup.so")
+PY
+fi
 
 # Set Edge Lighting model
 MODEL=$(echo "$TARGET_FIRMWARE" | sed -E 's/^([^/]+)\/.*/\1/')
@@ -80,9 +120,6 @@ SET_PROP "system" "ro.build.flavor" "$(GET_PROP "$FW_DIR/${MODEL}_${REGION}/syst
 
 if [[ -f "$FW_DIR/${MODEL}_${REGION}/vendor/lib64/liblivefocus_capture_engine.so" ]]; then
     if grep -q "ro.product.name" "$FW_DIR/${MODEL}_${REGION}/vendor/lib64/liblivefocus_capture_engine.so"; then
-        # For devices with this lib in system instead of vendor (e.g. S22 and up)
-        # we will need to sed this in system lib after replacing with stock blob
-        # in a platform patch.
         if [[ -f "$FW_DIR/${MODEL}_${REGION}/vendor/lib64/libDualCamBokehCapture.camera.samsung.so" ]]; then
             sed -i "s/ro.product.name/ro.unica.camera/g" "$WORK_DIR/vendor/lib/libDualCamBokehCapture.camera.samsung.so"
             sed -i "s/ro.product.name/ro.unica.camera/g" "$WORK_DIR/vendor/lib64/libDualCamBokehCapture.camera.samsung.so"

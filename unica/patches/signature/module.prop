@@ -1,4 +1,6 @@
 id=signature
-name=Platform signature spoof
-author=salvogiangri,ata-kaner
-description=Custom signature key spoofing for platform apks.
+name=Custom platform signature
+version=1.0
+versionCode=1
+author=Salvo Giangreco, Rodrigo Brown
+description=Custom platform signature support for OneROM Zeta 9.5

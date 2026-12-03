@@ -60,127 +60,21 @@ LOG_STEP_OUT
 
 LOG_STEP_IN "- Disabling HFR"
 SET_PROP "vendor" "debug.sf.show_refresh_rate_overlay_render_rate" "true"
-SET_PROP "vendor" "ro.surface_flinger.game_default_frame_rate_override" "60"
-SET_PROP "vendor" "ro.surface_flinger.enable_frame_rate_override" "false"
 SET_PROP "vendor" "ro.surface_flinger.use_content_detection_for_refresh_rate" "false"
+SET_PROP "vendor" "ro.surface_flinger.enable_frame_rate_override" "false"
+SET_PROP "vendor" "ro.surface_flinger.max_frame_buffer_acquired_buffers" "3"
+SET_PROP "vendor" "ro.surface_flinger.set_idle_timer_ms" "0"
+SET_PROP "vendor" "ro.surface_flinger.set_touch_timer_ms" "0"
+SET_PROP "vendor" "ro.surface_flinger.set_display_power_timer_ms" "0"
 LOG_STEP_OUT
 
-LOG_STEP_IN "- Enabling Vulkan"
-SET_PROP "vendor" "ro.hwui.use_vulkan" "true"
-SET_PROP "vendor" "debug.hwui.use_hint_manager" "true"
+# Remove sead to avoid crash loop due to missing panel RGB calibration on Exynos 9820
+LOG_STEP_IN "- Removing sead (EnvironmentAdaptiveDisplay) to prevent crash loop"
+DELETE_FROM_WORK_DIR "system" "system/priv-app/EnvironmentAdaptiveDisplay"
+DELETE_FROM_WORK_DIR "system" "system/etc/permissions/privapp-permissions-com.samsung.android.sead.xml"
 LOG_STEP_OUT
 
-# For some reason we are missing 2 permissions here: android.hardware.security.model.compatible and android.software.controls
-# First one is related to encryption and second one to SmartThings Device Control
-LOG "- Patching vendor permissions"
-sed -i '$d' "$WORK_DIR/vendor/etc/permissions/handheld_core_hardware.xml"
-{
-    echo ""
-    echo "    <!-- Indicate support for the Android security model per the CDD. -->"
-    echo "    <feature name=\"android.hardware.security.model.compatible\"/>"
-    echo ""
-    echo "    <!--  Feature to specify if the device supports controls.  -->"
-    echo "    <feature name=\"android.software.controls\"/>"
-    echo "</permissions>"
-} >> "$WORK_DIR/vendor/etc/permissions/handheld_core_hardware.xml"
-
-LOG_STEP_IN "- Setting stock Bluetooth profiles" # from M625F 13
-SET_PROP "product" "bluetooth.profile.asha.central.enabled" "true"
-SET_PROP "product" "bluetooth.profile.a2dp.source.enabled" "true"
-SET_PROP "product" "bluetooth.profile.avrcp.target.enabled" "true"
-SET_PROP "product" "bluetooth.profile.bap.broadcast.assist.enabled" "false"
-SET_PROP "product" "bluetooth.profile.bap.broadcast.source.enabled" "false"
-SET_PROP "product" "bluetooth.profile.bap.unicast.client.enabled" "false"
-SET_PROP "product" "bluetooth.profile.bas.client.enabled" "false"
-SET_PROP "product" "bluetooth.profile.csip.set_coordinator.enabled" "false"
-SET_PROP "product" "bluetooth.profile.gatt.enabled" "true"
-SET_PROP "product" "bluetooth.profile.hap.client.enabled" "false"
-SET_PROP "product" "bluetooth.profile.hfp.ag.enabled" "true"
-SET_PROP "product" "bluetooth.profile.hid.device.enabled" "true"
-SET_PROP "product" "bluetooth.profile.hid.host.enabled" "true"
-SET_PROP "product" "bluetooth.profile.map.server.enabled" "true"
-SET_PROP "product" "bluetooth.profile.mcp.server.enabled" "false"
-SET_PROP "product" "bluetooth.profile.opp.enabled" "false"
-SET_PROP "product" "bluetooth.profile.pan.nap.enabled" "true"
-SET_PROP "product" "bluetooth.profile.pan.panu.enabled" "true"
-SET_PROP "product" "bluetooth.profile.pbap.server.enabled" "true"
-SET_PROP "product" "bluetooth.profile.sap.server.enabled" "true"
-SET_PROP "product" "bluetooth.profile.ccp.server.enabled" "false"
-SET_PROP "product" "bluetooth.profile.vcp.controller.enabled" "false"
-
-if [[ "$SOURCE_API_LEVEL" -lt 37 ]]; then
-    ADD_TO_WORK_DIR "b0sxxx" "system" "system/apex/com.android.bt.apex" 0 0 644 "u:object_r:system_file:s0"
-fi
-LOG_STEP_OUT
-
-# BT-lib-patch
-if [[ "$SOURCE_API_LEVEL" -lt 37 ]]; then
-    if [ ! -f "$WORK_DIR/system/system/lib64/libbluetooth_jni.so" ]; then
-        LOG_STEP_IN "- Extracting libbluetooth_jni.so from com.android.bt.apex"
-
-        [ -d "$TMP_DIR" ] && EVAL "rm -rf \"$TMP_DIR\""
-        mkdir -p "$TMP_DIR"
-
-        EVAL "unzip -j \"$WORK_DIR/system/system/apex/com.android.bt.apex\" \"apex_payload.img\" -d \"$TMP_DIR\""
-
-        if 7z e "$TMP_DIR/apex_payload.img" lib64/libbluetooth_jni.so -o"$WORK_DIR/system/system/lib64" -y &> /dev/null; then
-            LOG "- Extracted libbluetooth_jni.so using 7z"
-        elif debugfs -R "dump lib64/libbluetooth_jni.so $WORK_DIR/system/system/lib64/libbluetooth_jni.so" "$TMP_DIR/apex_payload.img" &> /dev/null; then
-            LOG "- Extracted libbluetooth_jni.so using debugfs"
-        else
-            ABORT "Failed to extract libbluetooth_jni.so from apex_payload.img"
-        fi
-
-        rm -rf "$TMP_DIR"
-
-        SET_METADATA "system" "system/lib64/libbluetooth_jni.so" 0 0 644 "u:object_r:system_lib_file:s0"
-
-        LOG_STEP_OUT
-    fi
-
-    # https://github.com/duhansysl/Bluetooth-Library-Patcher/blob/67e598ad142ed296b487a7a4585927c993d4f35d/hexpatcher.sh#L43
-    HEX_PATCH "$WORK_DIR/system/system/lib64/libbluetooth_jni.so" \
-        "289765394805003736008052" "289765392a00001436008052"
-fi
-
-# Disable sead (Environment Adaptive Display) to avoid crash loop (~10/s) due to missing panel RGB calibration on Exynos 9820
-LOG_STEP_IN "- Disabling sead (EAD crash loop)"
-CREW_SM=""
-if [ -d "$APKTOOL_DIR" ]; then
-    CREW_SM="$(grep -rl 'package="com.samsung.android.sead"' "$APKTOOL_DIR" --include=AndroidManifest.xml 2> /dev/null | head -n 1 || true)"
-fi
-if [ -z "$CREW_SM" ] && type DECODE_APK > /dev/null 2>&1; then
-    CREW_SA="$(find "$WORK_DIR/system/system/priv-app" "$WORK_DIR/system/system/app" -name '*.apk' 2> /dev/null | while read -r a; do
-        if unzip -p "$a" AndroidManifest.xml 2> /dev/null | grep -a -q 'com.samsung.android.sead'; then
-            echo "$a"
-            break
-        fi
-    done || true)"
-    if [ -n "$CREW_SA" ]; then
-        DECODE_APK "system" "${CREW_SA#"$WORK_DIR"/system/}" || true
-        CREW_SM="$(grep -rl 'package="com.samsung.android.sead"' "$APKTOOL_DIR" --include=AndroidManifest.xml 2> /dev/null | head -n 1 || true)"
-    fi
-fi
-if [ -n "$CREW_SM" ]; then
-    python3 -I - "$CREW_SM" <<'PYEOF' || LOGW "sead manifest edit failed"
-import re, sys
-f = sys.argv[1]; s = open(f).read()
-m = re.search(r'<application\b[^>]*>', s)
-if not m: sys.exit("no <application>")
-tag = m.group(0); new = tag
-new = re.sub(r'android:persistent="true"', 'android:persistent="false"', new)
-if 'android:enabled=' in new: new = re.sub(r'android:enabled="[^"]*"', 'android:enabled="false"', new)
-else: new = new.replace('<application', '<application android:enabled="false"', 1)
-s = s.replace(tag, new, 1); open(f, 'w').write(s)
-print("  sead: application enabled=false, persistent=false")
-PYEOF
-else
-    LOG "sead package not present in ROM - skipping"
-fi
-unset CREW_SM CREW_SA
-LOG_STEP_OUT
-
-# Fix GPIS cpuset pin for SurfaceFlinger (keep on 0-7 instead of 4-7 during blur to avoid stutter)
+# Fix GPIS cpuset pin for SurfaceFlinger
 if [ -f "$WORK_DIR/system/system/etc/task_profiles.json" ]; then
 python3 - "$WORK_DIR/system/system/etc/task_profiles.json" <<'GPIS_EOF'
 import json, sys
@@ -201,7 +95,6 @@ except Exception as e:
 GPIS_EOF
 fi
 
-# HWC virtual display for smoother screen recording + /dev/jsqz permissions for camera JPEG squeezer
 LOG_STEP_IN "- Enabling HWC virtual display and /dev/jsqz access"
 SET_PROP "vendor" "debug.sf.enable_hwc_vds" "1"
 if [ -f "$WORK_DIR/vendor/ueventd.rc" ]; then
@@ -210,7 +103,6 @@ if [ -f "$WORK_DIR/vendor/ueventd.rc" ]; then
 fi
 LOG_STEP_OUT
 
-# Anti-thrash LMKD tuning for 8 GB RAM and dex2oat cpu-set pinning
 LOG_STEP_IN "- Applying LMKD anti-thrash and background dex2oat pinning"
 SET_PROP "product" "ro.lmk.use_psi" "true"
 SET_PROP "product" "ro.lmk.thrashing_limit" "30"
@@ -227,7 +119,6 @@ SET_PROP "product" "pm.dexopt.boot-after-ota" "verify"
 SET_PROP "product" "pm.dexopt.boot-after-mainline-update" "verify"
 LOG_STEP_OUT
 
-# Performance optimizations for Exynos 9820 (compiler, storage I/O, zygote usap, freezer)
 LOG_STEP_IN "- Exynos 9820 CPU compiler tuning & smoothness optimizations"
 SET_PROP "system" "dalvik.vm.dex2oat64.enabled" "true"
 SET_PROP "system" "dalvik.vm.systemuicompilerfilter" "speed"
@@ -252,7 +143,6 @@ done
 unset PF_P
 LOG_STEP_OUT
 
-# Safeguard Galaxy AI feature version and enable screenshot key combination
 LOG_STEP_IN "- Verifying Galaxy AI feature version 20263 & screenshot chord"
 FF_PATH="$WORK_DIR/system/system/etc/floating_feature.xml"
 if [ -f "$FF_PATH" ]; then
@@ -271,45 +161,5 @@ if [ -f "$FF_PATH" ]; then
     else
         sed -i 's|</SecFloatingFeatureSet>|    <SEC_FLOATING_FEATURE_BIXBY_SUPPORT_LONG_KEY_SERVICE>FALSE</SEC_FLOATING_FEATURE_BIXBY_SUPPORT_LONG_KEY_SERVICE>\n</SecFloatingFeatureSet>|' "$FF_PATH"
     fi
-    if grep -q "SEC_FLOATING_FEATURE_CAMERA_SUPPORT_GALLERY_LR" "$FF_PATH"; then
-        sed -i 's|<SEC_FLOATING_FEATURE_CAMERA_SUPPORT_GALLERY_LR>.*</SEC_FLOATING_FEATURE_CAMERA_SUPPORT_GALLERY_LR>|<SEC_FLOATING_FEATURE_CAMERA_SUPPORT_GALLERY_LR>FALSE</SEC_FLOATING_FEATURE_CAMERA_SUPPORT_GALLERY_LR>|g' "$FF_PATH"
-    else
-        sed -i 's|</SecFloatingFeatureSet>|    <SEC_FLOATING_FEATURE_CAMERA_SUPPORT_GALLERY_LR>FALSE</SEC_FLOATING_FEATURE_CAMERA_SUPPORT_GALLERY_LR>\n</SecFloatingFeatureSet>|' "$FF_PATH"
-    fi
-    if grep -q "SEC_FLOATING_FEATURE_MMFW_SUPPORT_PHOTOHDR" "$FF_PATH"; then
-        sed -i 's|<SEC_FLOATING_FEATURE_MMFW_SUPPORT_PHOTOHDR>.*</SEC_FLOATING_FEATURE_MMFW_SUPPORT_PHOTOHDR>|<SEC_FLOATING_FEATURE_MMFW_SUPPORT_PHOTOHDR>FALSE</SEC_FLOATING_FEATURE_MMFW_SUPPORT_PHOTOHDR>|g' "$FF_PATH"
-    else
-        sed -i 's|</SecFloatingFeatureSet>|    <SEC_FLOATING_FEATURE_MMFW_SUPPORT_PHOTOHDR>FALSE</SEC_FLOATING_FEATURE_MMFW_SUPPORT_PHOTOHDR>\n</SecFloatingFeatureSet>|' "$FF_PATH"
-    fi
 fi
 LOG_STEP_OUT
-
-LOG_STEP_IN "- Patching dnsmasq to eliminate pidfile permission abort"
-if [ -f "$WORK_DIR/system/system/bin/dnsmasq" ]; then
-    HEX_PATCH "$WORK_DIR/system/system/bin/dnsmasq" "13e900f9095500f909a08052" "13e900f91f5500f909a08052" || LOGW "dnsmasq pidfile pattern not found, skipping"
-elif [ -f "$WORK_DIR/system/bin/dnsmasq" ]; then
-    HEX_PATCH "$WORK_DIR/system/bin/dnsmasq" "13e900f9095500f909a08052" "13e900f91f5500f909a08052" || LOGW "dnsmasq pidfile pattern not found, skipping"
-fi
-LOG_STEP_OUT
-
-# Install KernelSU init script for userspace daemon execution
-LOG_STEP_IN "- Installing KernelSU userspace daemon init configuration"
-cat << 'EOF' > "$WORK_DIR/system/system/etc/init/init.ksu.rc"
-on post-fs-data
-    start logd
-    exec u:r:ksu:s0 root -- /data/adb/ksud post-fs-data
-
-on nonencrypted
-    exec u:r:ksu:s0 root -- /data/adb/ksud services
-
-on property:vold.decrypt=trigger_restart_framework
-    exec u:r:ksu:s0 root -- /data/adb/ksud services
-
-on property:sys.boot_completed=1
-    exec u:r:ksu:s0 root -- /data/adb/ksud boot-completed
-    exec u:r:su:s0 root root -- /system/bin/pm enable com.samsung.android.mdx.kit
-EOF
-SET_METADATA "system" "system/etc/init/init.ksu.rc" 0 0 644 "u:object_r:system_file:s0"
-LOG_STEP_OUT
-
-

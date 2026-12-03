@@ -62,30 +62,18 @@ else
     source "$SRC_DIR/target/$1/config.sh" || exit 1
 fi
 
-if [[ "${BUILD_ONEUI_95:-false}" == "true" ]]; then
-    SINGLE_SYSTEM_IMAGE="s26u_95_native"
-    TARGET_SINGLE_SYSTEM_IMAGE="s26u_95_native"
-    if [ ! -f "$SRC_DIR/unica/configs/$SINGLE_SYSTEM_IMAGE.sh" ]; then
-        LOGE "\"$SINGLE_SYSTEM_IMAGE\" is not a valid system image"
-        exit 1
-    else
-        source "$SRC_DIR/unica/configs/$SINGLE_SYSTEM_IMAGE.sh" || exit 1
-    fi
-    ROM_VERSION="9.5.0.2"
-    ROM_CODENAME="Zeta"
-    ROM_NAME="OneROM Zeta 9.5"
-    ROM_CHANNEL="testing"
+SINGLE_SYSTEM_IMAGE="s26u_95_native"
+TARGET_SINGLE_SYSTEM_IMAGE="s26u_95_native"
+if [ ! -f "$SRC_DIR/unica/configs/$SINGLE_SYSTEM_IMAGE.sh" ]; then
+    LOGE "\"$SINGLE_SYSTEM_IMAGE\" is not a valid system image"
+    exit 1
 else
-    SINGLE_SYSTEM_IMAGE="$TARGET_SINGLE_SYSTEM_IMAGE"
-    [[ "$TARGET_SINGLE_SYSTEM_IMAGE" == "essi" ]] && SINGLE_SYSTEM_IMAGE="essi_64"
-
-    if [ ! -f "$SRC_DIR/unica/configs/$SINGLE_SYSTEM_IMAGE.sh" ]; then
-        LOGE "\"$SINGLE_SYSTEM_IMAGE\" is not a valid system image"
-        exit 1
-    else
-        source "$SRC_DIR/unica/configs/$SINGLE_SYSTEM_IMAGE.sh" || exit 1
-    fi
+    source "$SRC_DIR/unica/configs/$SINGLE_SYSTEM_IMAGE.sh" || exit 1
 fi
+ROM_VERSION="9.5.0.2"
+ROM_CODENAME="Zeta"
+ROM_NAME="OneROM Zeta 9.5"
+ROM_CHANNEL="testing"
 
 if [ -f "$OUT_DIR/config.sh" ]; then
     LOGW "config.sh already exists. Regenerating"

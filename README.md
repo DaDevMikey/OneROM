@@ -155,21 +155,28 @@ Odin files above are recommended for reproducing this build.
 
 ### Build commands
 
-Set the donor directory to your own path, then build each target separately:
+`seventeenqpr2` targets **One UI 9.5 (`s26u_95_native`)** exclusively (One UI 9.0 lives on the `seventeen` branch). Set the donor directory to your own path, then build each target separately:
 
 ```bash
 export ONEUI95_DONOR_DIR="/absolute/path/to/S948BXXU6ZZKU"
-./build.sh beyond1lte --9.5 --release
-./build.sh beyond2lte --9.5 --release
+./build.sh beyond1lte --release
+./build.sh beyond2lte --release
 ```
 
 An already extracted, matching donor in `out/fw/SM-S948B_OXM/` can be reused.
 For manual use, set up the environment and call the build script:
 
 ```bash
-source buildenv.sh beyond1lte --9.5
-bash scripts/make_rom.sh --9.5 --release
+source buildenv.sh beyond1lte
+bash scripts/make_rom.sh --release
 ```
+
+### Repository Layout (`seventeenqpr2`)
+- `unica/configs/s26u_95_native.sh` & `unica/configs/version.sh`: Donor (`SM-S948BXXU6ZZKU`) and ROM version (`9.5.0.2`) definitions.
+- `unica/mods/`: System-wide One UI 9.5 mods (`settings`, `setupwizard`, `deknox`, `csc`, `bootanimation`, `bootsound`, `bootlogo`, `preload`, `tweaks`, etc.).
+- `unica/patches/`: Framework/vendor-neutral One UI 9.5 patches (`product_feature` including `semwifi-service.jar` Hotspot fix, `fota`, `rro`, `signature`, `miscs`).
+- `platform/exynos9820/patches/`: Exynos 9820 platform patches (`camera`, `face_unlock`, `appspoof`, `extradim`, `hrm`, `miscs` including SurfaceFlinger 60Hz lock and `patch_bluetooth_apex.py`, `stock_blobs`, `wallpaper_tilt`).
+- `target/<device>/`: Device-specific configs, overlays, `kernel/` (`OneKERNEL+ 9.5`), and patches (`product_abilist`, `user_defaults`, `search_indexing`, `cutout`).
 
 #### Build Flags
 - `--debug` : Enables early ADB and USB debugging (`ro.debuggable=1`, `persist.sys.usb.config=mtp,adb`) before `sys.boot_completed` for rapid development and kernel bringup testing.

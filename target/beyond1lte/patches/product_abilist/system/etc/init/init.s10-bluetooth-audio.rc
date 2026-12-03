@@ -9,7 +9,9 @@ service vendor.s10-bluetooth-audio /vendor/bin/hw/s10-bluetooth-audio64
 on early-init
     setprop persist.bluetooth.a2dp_offload.disabled true
     setprop ro.bluetooth.a2dp_offload.supported false
+    setprop persist.bluetooth.samsung.a2dp_offload.cap none
 
 on post-fs-data
     setprop persist.bluetooth.a2dp_offload.disabled true
     setprop ro.bluetooth.a2dp_offload.supported false
+    setprop persist.bluetooth.samsung.a2dp_offload.cap none

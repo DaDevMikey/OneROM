@@ -61,7 +61,6 @@ PREPARE_SCRIPT()
                 echo " --no-rom-zip : Do not build ROM zip"
                 echo " --debug : Enable early ADB & USB debugging for testing"
                 echo " --release : Production release (USB debugging off by default)"
-                echo " --9.5 : Build One UI 9.5 beta"
                 exit 1
                 ;;
         esac
@@ -94,7 +93,6 @@ PRINT_USAGE()
     echo " --no-rom-zip : Do not build ROM zip" >&2
     echo " --debug : Enable early ADB & USB debugging for testing" >&2
     echo " --release : Production release (USB debugging off by default)" >&2
-    echo " --9.5 : Build One UI 9.5 beta" >&2
 }
 
 PREPARE_ONEUI_95_DONOR()
@@ -227,9 +225,6 @@ if $BUILD_ROM; then
     fi
 
     MODS_DIR="$SRC_DIR/unica/mods"
-    if $BUILD_ONEUI_95 && [ -d "$SRC_DIR/unica/mods_95" ]; then
-        MODS_DIR="$SRC_DIR/unica/mods_95"
-    fi
 
     if [ -d "$MODS_DIR" ]; then
         LOG_STEP_IN true "Applying ROM mods"
