@@ -72,3 +72,9 @@ LOG "- Disabling crashing iva service"
 if [ -f "$WORK_DIR/vendor/etc/init/vendor.samsung_slsi.hardware.iva@1.0-service.rc" ]; then
     echo "    disabled" >> "$WORK_DIR/vendor/etc/init/vendor.samsung_slsi.hardware.iva@1.0-service.rc"
 fi
+
+LOG "- Switching audio_policy_configuration.xml to Bluetooth Audio HAL"
+if [ -f "$WORK_DIR/vendor/etc/audio_policy_configuration.xml" ]; then
+    sed -i 's/a2dp_audio_policy_configuration\.xml/bluetooth_audio_policy_configuration.xml/g' \
+        "$WORK_DIR/vendor/etc/audio_policy_configuration.xml"
+fi
