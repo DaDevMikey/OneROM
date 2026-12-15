@@ -2483,7 +2483,7 @@
     move-result-object p0
 
     .line 655
-    const-string v0, "OneROM Zeta 9.5.0.2 (Android 17 QPR2)\nBuild: S948BXXU6ZZKU \u2022 Exynos 9820\nKernel: OneKernel-9.5 (Linux 4.14.356)\n\nChanges in Zeta 9.5.0.2:\n\u2022 Rebased onto S26 Ultra Beta 2 (S948BXXU6ZZKU)\n\u2022 Fixed KnoxGuard lockscreen block & SystemUI VerifyError\n\u2022 Fixed Settings, Display, NFC & Developer Options crashes\n\u2022 Fixed Camera top quick-settings cutout alignment\n\u2022 Fixed About phone relative links & Software info layout\n\u2022 Full S10 Face Unlock, Fingerprint, Quick Share & Hotspot"
+    const-string v0, "OneROM Zeta 9.5.0.2 (Android 17 QPR2)\nBuild: S948BXXU7ZZLC \u2022 Exynos 9820\nKernel: OneKernel-9.5 (Linux 4.14.356)\n\nChanges in Zeta 9.5.0.2:\n\u2022 Rebased onto S26 Ultra Beta 3 (S948BXXU7ZZLC)\n\u2022 Fixed KnoxGuard lockscreen block & SystemUI VerifyError\n\u2022 Fixed Settings, Display, NFC & Developer Options crashes\n\u2022 Fixed Camera top quick-settings cutout alignment\n\u2022 Fixed About phone relative links & Software info layout\n\u2022 Full S10 Face Unlock, Fingerprint, Quick Share & Hotspot"
 
     invoke-virtual {p0, v0}, Landroid/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 

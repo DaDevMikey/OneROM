@@ -2,11 +2,11 @@
 
 # 9.5.0.2 (Zeta)
 - Base Update:
-  - Rebased onto Galaxy S26 Ultra One UI 9.5 Beta 2 donor firmware (`SM-S948B / S948BXXU6ZZKU`, Android 17 QPR2).
+  - Rebased onto Galaxy S26 Ultra One UI 9.5 Beta 3 donor firmware (`SM-S948B / S948BXXU7ZZLC`, Android 17 QPR2).
   - Updated global ROM version to `9.5.0.2` and branding to `OneKernel-9.5`.
 - System & Security Fixes:
   - Disabled `KnoxGuardService` and stubbed `LockSettingsService.setKnoxGuard` to prevent false "device locked by provider" lockouts.
-  - Updated `patch_bluetooth_apex.py`, `patch_video_bufferqueue.py`, `patch_sdhms.py`, and `Preserve-forced-display-size.patch` for `S948BXXU6ZZKU`.
+  - Updated `patch_bluetooth_apex.py`, `patch_video_bufferqueue.py`, `patch_sdhms.py`, and `Preserve-forced-display-size.patch` for `S948BXXU7ZZLC`.
   - Increased `BROTLI_QUALITY` to `7` in `build_flashable_zip.sh` so `system.new.dat.br` stays under 4 GiB for clean TWRP flashing.
 - Biometrics & SystemUI Fixes:
   - Fixed `SystemUI` `VerifyError` in `Load-punch-hole-animation-from-override-files.patch`.

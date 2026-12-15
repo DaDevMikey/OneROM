@@ -19,7 +19,7 @@ SET_PROP "system" "ro.build.product" "$TARGET_CODENAME"
 ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/bin/prepare_param.sh"
 
 SOURCE_BUILD_ID="$(GET_PROP "$WORK_DIR/system/system/build.prop" "ro.build.version.incremental")"
-[[ -z "$SOURCE_BUILD_ID" ]] && SOURCE_BUILD_ID="S948BXXU6ZZKU"
+[[ -z "$SOURCE_BUILD_ID" ]] && SOURCE_BUILD_ID="S948BXXU7ZZLC"
 BUILD_DISPLAY_ID="OneROM Zeta $ROM_VERSION ($TARGET_CODENAME) ($SOURCE_BUILD_ID) $(date +%Y%m%d)"
 SET_PROP "system" "ro.onerom.official" "true"
 SET_PROP "system" "ro.onerom.version" "$ROM_VERSION"
