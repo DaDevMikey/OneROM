@@ -1526,24 +1526,28 @@
     move-result v2
 
     .line 386
-    new-instance v3, Landroidx/preference/SecSwitchPreference;
+    new-instance v3, Landroidx/preference/SecSwitchPreferenceScreen;
 
-    invoke-direct {v3, v1}, Landroidx/preference/SecSwitchPreference;-><init>(Landroid/content/Context;)V
+    invoke-direct {v3, v1}, Landroidx/preference/SecSwitchPreferenceScreen;-><init>(Landroid/content/Context;)V
 
     .line 387
     const-string v5, "onerom_developer_options"
 
-    invoke-virtual {v3, v5}, Landroidx/preference/SecSwitchPreference;->setKey(Ljava/lang/String;)V
+    invoke-virtual {v3, v5}, Landroidx/preference/SecSwitchPreferenceScreen;->setKey(Ljava/lang/String;)V
 
     .line 388
     const-string v5, "Developer options"
 
-    invoke-virtual {v3, v5}, Landroidx/preference/SecSwitchPreference;->setTitle(Ljava/lang/CharSequence;)V
+    invoke-virtual {v3, v5}, Landroidx/preference/SecSwitchPreferenceScreen;->setTitle(Ljava/lang/CharSequence;)V
 
     .line 389
     const-string v5, "Show developer options menu in Settings"
 
-    invoke-virtual {v3, v5}, Landroidx/preference/SecSwitchPreference;->setSummary(Ljava/lang/CharSequence;)V
+    invoke-virtual {v3, v5}, Landroidx/preference/SecSwitchPreferenceScreen;->setSummary(Ljava/lang/CharSequence;)V
+
+    const-string v5, "com.android.settings.development.DevelopmentSettingsDashboardFragment"
+
+    invoke-virtual {v3, v5}, Landroidx/preference/SecSwitchPreferenceScreen;->setFragment(Ljava/lang/String;)V
 
     .line 390
     if-eqz v2, :cond_a1
@@ -1554,7 +1558,7 @@
     const/4 v6, 0x0
 
     :goto_a2
-    invoke-virtual {v3, v6}, Landroidx/preference/SecSwitchPreference;->setChecked(Z)V
+    invoke-virtual {v3, v6}, Landroidx/preference/SecSwitchPreferenceScreen;->setChecked(Z)V
 
     .line 391
     new-instance v2, Lcom/android/settings/OneROMHelper$14;
@@ -2483,7 +2487,7 @@
     move-result-object p0
 
     .line 655
-    const-string v0, "OneROM Zeta 9.5.0.2 (Android 17 QPR2)\nBuild: S948BXXU7ZZLC \u2022 Exynos 9820\nKernel: OneKernel-9.5 (Linux 4.14.356)\n\nChanges in Zeta 9.5.0.2:\n\u2022 Rebased onto S26 Ultra Beta 3 (S948BXXU7ZZLC)\n\u2022 Fixed KnoxGuard lockscreen block & SystemUI VerifyError\n\u2022 Fixed Settings, Display, NFC & Developer Options crashes\n\u2022 Fixed Camera top quick-settings cutout alignment\n\u2022 Fixed About phone relative links & Software info layout\n\u2022 Full S10 Face Unlock, Fingerprint, Quick Share & Hotspot"
+    const-string v0, "OneROM Zeta 9.5.0.3 (Android 17 QPR2)\nBuild: S948BXXU7ZZLC \u2022 Exynos 9820\nKernel: OneKernel-9.5 (Linux 4.14.356)\nKernelSU: 3.4.2 (uapi 5)\n\nChanges in Zeta 9.5.0.3:\n\u2022 Rebased onto S26 Ultra Beta 3 (S948BXXU7ZZLC)\n\u2022 Restored Battery Health in Settings\n\u2022 Fixed About phone relative links\n\u2022 Split Developer options toggle & shortcut\n\u2022 Improved SurfaceFlinger animation pacing"
 
     invoke-virtual {p0, v0}, Landroid/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 

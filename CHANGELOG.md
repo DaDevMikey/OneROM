@@ -1,5 +1,17 @@
 # OneROM Changelog
 
+# 9.5.0.3 (Zeta)
+- Base & Firmware:
+  - Rebased onto Galaxy S26 Ultra One UI 9.5 Beta 3 donor firmware (`SM-S948B / S948BXXU7ZZLC`, Android 17 QPR2).
+  - Updated `patch_bluetooth_apex.py` and `0001-Preserve-forced-display-size.patch` for `S948BXXU7ZZLC`, and added `services.jar` dex overflow handling.
+- Settings & UI:
+  - Restored Battery Health availability in Settings (`BatteryRegulatoryPreferenceController`).
+  - Fixed About phone "Looking for something else?" relative links (`Software update` and `Reset`).
+  - Split Developer options in OneROM Settings -> System into a dual-target `SecSwitchPreferenceScreen` (toggle + shortcut).
+  - Added KernelSU version (`3.4.2 (uapi 5)`) to the ROM information / changelog dialog and bumped version to `9.5.0.3`.
+- Performance:
+  - Added `debug.sf.latch_unsignaled=1` alongside 60Hz SurfaceFlinger lock and triple buffering to prevent frame skips/stalls during animations.
+
 # 9.5.0.2 (Zeta)
 - Base Update:
   - Rebased onto Galaxy S26 Ultra One UI 9.5 Beta 3 donor firmware (`SM-S948B / S948BXXU7ZZLC`, Android 17 QPR2).

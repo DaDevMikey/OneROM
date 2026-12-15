@@ -179,7 +179,35 @@ def prepare(module, decoded):
         for path in decoded.glob(f"smali*/com/samsung/android/settings/deviceinfo/batteryinfo/{name}.smali"):
             source = path.read_text(encoding="utf-8")
             source = source.replace('"SM-A236B"', '"SM-S948B"')
+            if name == "BatteryRegulatoryPreferenceController":
+                pat = r"(\.method public getAvailabilityStatus\(\)I\n)(.*?)(\.end method)"
+                rep = r"\1    .locals 1\n    const/4 v0, 0x0\n    return v0\n\3"
+                source = re.sub(pat, rep, source, flags=re.S)
             path.write_text(source, encoding="utf-8")
+
+    # 10b. About phone "Looking for something else?" relative links: fix Software update & Reset IDs
+    strings_xml_path = decoded / "res/values/strings.xml"
+    public_xml_path = decoded / "res/values/public.xml"
+    if strings_xml_path.exists() and public_xml_path.exists():
+        pub_text = public_xml_path.read_text(encoding="utf-8")
+        str_text = strings_xml_path.read_text(encoding="utf-8")
+        sw_match = re.search(r'<string name="([^"]+)">Software update</string>', str_text)
+        sw_id = None
+        if sw_match:
+            m = re.search(rf'<public type="string" name="{re.escape(sw_match.group(1))}" id="(0x[0-9a-fA-F]+)"', pub_text)
+            if m:
+                sw_id = m.group(1)
+        rst_id = None
+        m = re.search(r'<public type="string" name="common_reset" id="(0x[0-9a-fA-F]+)"', pub_text)
+        if m:
+            rst_id = m.group(1)
+        for path in decoded.glob("smali*/com/samsung/android/settings/deviceinfo/aboutphone/SecMyDeviceInfoFragment.smali"):
+            src = path.read_text(encoding="utf-8")
+            if sw_id:
+                src = src.replace("0x7f15349d", sw_id)
+            if rst_id:
+                src = src.replace("0x7f1529ec", rst_id)
+            path.write_text(src, encoding="utf-8")
 
     # 11. Build Number Branding: Ensure it always displays custom OneROM Zeta 9.5 branding
     for path in decoded.glob("smali*/com/android/settings/deviceinfo/BuildNumberPreferenceController.smali"):
@@ -188,7 +216,7 @@ def prepare(module, decoded):
         rep = (
             r"\1    .locals 2\n"
             r'    const-string v0, "ro.build.display.id"\n'
-            r'    const-string v1, "OneROM Zeta 9.5.0.2 (S948BXXU7ZZLC)"\n'
+            r'    const-string v1, "OneROM Zeta 9.5.0.3 (S948BXXU7ZZLC)"\n'
             r"    invoke-static {v0, v1}, Landroid/os/SemSystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;\n"
             r"    move-result-object v0\n"
             r"    return-object v0\n\3"
