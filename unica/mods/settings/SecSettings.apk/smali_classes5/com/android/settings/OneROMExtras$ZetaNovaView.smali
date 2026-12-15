@@ -3053,7 +3053,7 @@
 
     .line 620
     :cond_500
-    const-string v2, "OneROM Zeta 9.5.0.2  |  Drag to steer"
+    const-string v2, "OneROM Zeta 9.5.0.3  |  Drag to steer"
 
     .line 621
     :goto_502

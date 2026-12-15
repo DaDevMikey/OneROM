@@ -785,7 +785,7 @@
     invoke-direct {v0, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
 
     .line 119
-    const-string v1, "OneROM Zeta 9.5.0.2 - Credits"
+    const-string v1, "OneROM Zeta 9.5.0.3 - Credits"
 
     invoke-virtual {v0, v1}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 

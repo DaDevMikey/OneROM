@@ -1477,7 +1477,7 @@
 
     const-string v3, "ROM version"
 
-    const-string v4, "Zeta 9.5.0.2"
+    const-string v4, "Zeta 9.5.0.3"
 
     invoke-static/range {v0 .. v5}, Lcom/android/settings/OneROMHelper;->addPreference(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroidx/preference/Preference$OnPreferenceClickListener;)Landroidx/preference/Preference;
 
@@ -1575,7 +1575,7 @@
     invoke-virtual {v3, v2}, Landroidx/preference/SecSwitchPreference;->setOnPreferenceClickListener(Landroidx/preference/Preference$OnPreferenceClickListener;)V
 
     .line 406
-    invoke-virtual {v0, v3}, Landroidx/preference/PreferenceCategory;->addPreference(Landroidx/preference/Preference;)Z
+    # Removed onerom_developer_options from main screen per user request
 
     .line 408
     new-instance v5, Lcom/android/settings/OneROMHelper$16;

@@ -7,7 +7,6 @@
         <Preference android:enabled="false" android:title="@string/onerom_device_codename_title" android:key="onerom_device_codename" android:summary="@string/summary_placeholder" android:shouldDisableView="false" settings:controller="io.mesalabs.unica.settings.SoftwareInfoPreferenceController" />
     </PreferenceCategory>
     <PreferenceCategory android:title="System">
-        <SecSwitchPreferenceScreen android:title="@string/development_settings_title" android:key="onerom_developer_options" android:fragment="com.android.settings.development.DevelopmentSettingsDashboardFragment" settings:controller="io.mesalabs.unica.settings.DeveloperOptionsPreferenceController" />
         <Preference android:title="Multi-User" android:key="onerom_multi_user">
             <intent android:action="android.settings.USER_SETTINGS" />
         </Preference>
