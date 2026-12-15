@@ -429,3 +429,10 @@ with open(path, "w", encoding="utf-8") as f:
     f.write(content)
 SPEN_EOF
 fi
+
+# Prevent classes.dex 65535 method/ref overflow in services.jar on S948BXXU7ZZLC
+if [[ -d "$APKTOOL_DIR/system/framework/services.jar/smali/android/net/shared" ]]; then
+    mkdir -p "$APKTOOL_DIR/system/framework/services.jar/smali_classes5/android/net"
+    mv "$APKTOOL_DIR/system/framework/services.jar/smali/android/net/shared" \
+        "$APKTOOL_DIR/system/framework/services.jar/smali_classes5/android/net/shared"
+fi
