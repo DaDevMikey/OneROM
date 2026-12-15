@@ -19,13 +19,13 @@ LIBRARY_OFFSET = 0xC72000
 PATCH_SITES = (
     (
         "btif_a2dp_audio_interface_start_session",
-        LIBRARY_OFFSET + 0x7AC2F4,
+        LIBRARY_OFFSET + 0x7B1950,
         bytes.fromhex("3f2303d55e8600f8fd7bbba9fc0b00f9"),
         bytes.fromhex("3f2303d5bf2303d5c0035fd61f2003d5"),
     ),
     (
         "btif_a2dp_source_start_session_delayed",
-        LIBRARY_OFFSET + 0x7BBA90,
+        LIBRARY_OFFSET + 0x7C10EC,
         bytes.fromhex("81000054"),
         bytes.fromhex("04000014"),
     ),
