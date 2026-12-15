@@ -437,6 +437,13 @@ if [[ -d "$APKTOOL_DIR/system/framework/services.jar/smali/android/net/shared" ]
         "$APKTOOL_DIR/system/framework/services.jar/smali_classes5/android/net/shared"
 fi
 
+
 # Install hall.idc for S10/S10+ cover auto-wake/sleep
-ADD_TO_WORK_DIR "$MODPATH" "system" "usr/idc/hall.idc" 0 0 644 "u:object_r:system_file:s0"
-ADD_TO_WORK_DIR "$MODPATH" "vendor" "usr/idc/hall.idc" 0 0 644 "u:object_r:vendor_file:s0"
+mkdir -p "$WORK_DIR/system/system/usr/idc" "$WORK_DIR/vendor/usr/idc"
+cp -f "$MODPATH/system/usr/idc/hall.idc" "$WORK_DIR/system/system/usr/idc/hall.idc"
+cp -f "$MODPATH/vendor/usr/idc/hall.idc" "$WORK_DIR/vendor/usr/idc/hall.idc"
+SET_METADATA "system" "usr/idc" 0 0 755 "u:object_r:system_file:s0"
+SET_METADATA "system" "usr/idc/hall.idc" 0 0 644 "u:object_r:system_file:s0"
+SET_METADATA "vendor" "usr" 0 0 755 "u:object_r:vendor_file:s0"
+SET_METADATA "vendor" "usr/idc" 0 0 755 "u:object_r:vendor_file:s0"
+SET_METADATA "vendor" "usr/idc/hall.idc" 0 0 644 "u:object_r:vendor_file:s0"
