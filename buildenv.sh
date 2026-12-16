@@ -47,7 +47,7 @@ _GET_SRC_DIR()
 
 _PRINT_USAGE()
 {
-    echo "Usage: source buildenv.sh [--debug] <target>" >&2
+    echo "Usage: source buildenv.sh [--debug] [--status <text>] <target>" >&2
     echo "Available devices:" >&2
     printf '%s\n' "${TARGETS[@]}" >&2
 }
@@ -107,20 +107,6 @@ alias extremerom=run_cmd
 alias erom=run_cmd
 alias m="./scripts/make_rom.sh"
 
-# https://android.googlesource.com/platform/build/+/refs/tags/android-15.0.0_r1/envsetup.sh#806
-croot()
-{
-    if [ -d "$SRC_DIR" ]; then
-        if [ "$1" ]; then
-            cd "$SRC_DIR/$1"
-        else
-            cd "$SRC_DIR"
-        fi
-    else
-        echo "Couldn't locate the top of the tree. Try setting SRC_DIR."
-        return 1
-    fi
-}
 # ]
 
 SRC_DIR="$(_GET_SRC_DIR)"
@@ -132,6 +118,7 @@ fi
 unset -f _GET_SRC_DIR
 
 export DEBUG=false
+export ROM_VERSION_STATUS="${ROM_VERSION_STATUS:-Public Beta}"
 export SRC_DIR
 export OUT_DIR="$SRC_DIR/out"
 export TMP_DIR="$OUT_DIR/tmp"
@@ -152,6 +139,14 @@ while [ "$#" -gt 0 ]; do
     case "$1" in
         "--debug")
             export DEBUG=true
+            ;;
+        "--status")
+            shift
+            if [ -z "${1:-}" ] || [[ "$1" == -* ]] || [[ "$1" == *\"* || "$1" == *\\* || "$1" == *$'\n'* ]]; then
+                echo "--status requires plain text without quotes, backslashes, or newlines." >&2
+                return 1
+            fi
+            export ROM_VERSION_STATUS="$1"
             ;;
         "--help" | "-h")
             _PRINT_USAGE

@@ -101,7 +101,7 @@
     return-object v0
 
     :date_unknown
-    const-string v0, "2026-11-04"
+    const-string v0, "Unknown"
     return-object v0
 
     :ksu_version
@@ -109,7 +109,10 @@
     invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
     move-result v1
     if-eqz v1, :device_codename
-    const-string v0, "Public Beta"
+    const-string v0, "ro.onerom.version.status"
+    const-string v1, "Public Beta"
+    invoke-static {v0, v1}, Landroid/os/SemSystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v0
     return-object v0
 
     :device_codename

@@ -32,8 +32,14 @@ TARGET_FIRMWARE_PATH="$(cut -d "/" -f 1 -s <<< "$TARGET_FIRMWARE")_$(cut -d "/" 
 
 GET_WORK_DIR_HASH()
 {
-    find "$SRC_DIR/unica" "$SRC_DIR/target/$TARGET_CODENAME" "$SRC_DIR/platform" -type f -print0 | \
-        sort -z | xargs -0 sha1sum | sha1sum | cut -d " " -f 1
+    {
+        # Debug and release builds write different system properties and init
+        # files, so they must never share a cached work directory.
+        printf 'debug=%s\n' "$DEBUG"
+        printf 'version_status=%s\n' "$ROM_VERSION_STATUS"
+        find "$SRC_DIR/unica" "$SRC_DIR/target/$TARGET_CODENAME" "$SRC_DIR/platform" -type f -print0 | \
+            sort -z | xargs -0 sha1sum
+    } | sha1sum | cut -d " " -f 1
 }
 
 PREPARE_SCRIPT()
@@ -52,6 +58,14 @@ PREPARE_SCRIPT()
             "--release")
                 export DEBUG=false
                 ;;
+            "--status")
+                shift
+                if [ -z "${1:-}" ]; then
+                    echo "--status requires text, for example: --status \"Public Beta\"" >&2
+                    exit 1
+                fi
+                export ROM_VERSION_STATUS="$1"
+                ;;
             "--9.5" | "--oneui9.5")
                 export BUILD_ONEUI_95=true
                 ;;
@@ -61,6 +75,7 @@ PREPARE_SCRIPT()
                 echo " --no-rom-zip : Do not build ROM zip"
                 echo " --debug : Enable early ADB & USB debugging for testing"
                 echo " --release : Production release (USB debugging off by default)"
+                echo " --status <text> : Set the ROM status shown in Settings"
                 exit 1
                 ;;
         esac
@@ -93,6 +108,7 @@ PRINT_USAGE()
     echo " --no-rom-zip : Do not build ROM zip" >&2
     echo " --debug : Enable early ADB & USB debugging for testing" >&2
     echo " --release : Production release (USB debugging off by default)" >&2
+    echo " --status <text> : Set the ROM status shown in Settings" >&2
 }
 
 PREPARE_ONEUI_95_DONOR()
@@ -159,8 +175,14 @@ if $FORCE; then
 else
     if [ -f "$WORK_DIR/.completed" ]; then
         if [[ "$(cat "$WORK_DIR/.completed")" == "$(GET_WORK_DIR_HASH)" ]]; then
-            LOGW "No changes have been detected in the build environment"
-            BUILD_ROM=false
+            EXISTING_BUILD_DATE="$(GET_PROP "$WORK_DIR/system/system/build.prop" "ro.onerom.build_date")"
+            if [[ "$EXISTING_BUILD_DATE" == "$ROM_BUILD_DATE" ]]; then
+                LOGW "No changes have been detected in the build environment"
+                BUILD_ROM=false
+            else
+                LOGW "Refreshing build date from ${EXISTING_BUILD_DATE:-unknown} to $ROM_BUILD_DATE"
+                BUILD_ROM=true
+            fi
         else
             LOGW "Changes detected in the build environment"
             BUILD_ROM=true

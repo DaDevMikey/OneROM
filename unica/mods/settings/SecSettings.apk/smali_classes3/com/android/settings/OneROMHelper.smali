@@ -769,7 +769,13 @@
 
     move-object v1, v10
 
-    const-string v5, "Public Beta"
+    const-string v5, "ro.onerom.version.status"
+
+    const-string v8, "Public Beta"
+
+    invoke-static {v5, v8}, Landroid/os/SemSystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v5
 
     const/4 v6, 0x0
 

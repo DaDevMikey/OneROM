@@ -164,7 +164,7 @@
 
     .line 46
     :cond_10
-    const-string v0, "2026-12-02"
+    const-string v0, "Unknown"
 
     .line 48
     :cond_12

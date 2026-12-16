@@ -8,46 +8,71 @@ set -e
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && pwd)"
 cd "$DIR"
 
+print_usage()
+{
+    cat <<'EOF'
+Usage: ./build.sh [beyond1lte|beyond2lte] [options]
+
+Build OneROM Zeta 9.5. The default target is beyond1lte.
+
+Options:
+  --debug       Enable early ADB and USB debugging.
+  --release     Build with USB debugging disabled (default).
+  --status TEXT Set the ROM status shown in Settings (default: Public Beta).
+  -f, --force   Rebuild and repackage all work.
+  --no-rom-zip  Patch partitions without creating a flashable ZIP.
+  -h, --help    Show this help text.
+
+The legacy --9.5/--oneui9.5 options are accepted but no longer needed.
+EOF
+}
+
+case "${1:-}" in
+    -h|--help)
+        print_usage
+        exit 0
+        ;;
+esac
+
 TARGET="beyond1lte"
 MAKE_ARGS=()
-IS_95=true
+STATUS_ARGS=()
 
-for arg in "$@"; do
-    case "$arg" in
+while [ "$#" -gt 0 ]; do
+    case "$1" in
         "beyond1lte" | "beyond2lte")
-            TARGET="$arg"
+            TARGET="$1"
+            ;;
+        "--status")
+            if [ "$#" -lt 2 ]; then
+                echo "Error: --status requires text, for example: --status \"Public Beta\"" >&2
+                exit 1
+            fi
+            STATUS_ARGS+=("--status" "$2")
+            shift
             ;;
         "--9.5" | "--oneui9.5")
-            IS_95=true
-            MAKE_ARGS+=("$arg")
+            # Kept as a no-op for compatibility with older build commands.
             ;;
         *)
-            MAKE_ARGS+=("$arg")
+            MAKE_ARGS+=("$1")
             ;;
     esac
+    shift
 done
 
-if $IS_95; then
-    echo "=========================================================="
-    echo " Starting OneROM Zeta 9.5 Build for $TARGET"
-    echo " Source Donor: Galaxy S26 Ultra Beta (SM-S948B / S948BXXU6ZZKN / Android 17 QPR2 / One UI 9.5)"
-    echo " Target Base: ArtisanROM Exynos 9820 HALs / Kernel"
-    echo " Build Engine: OneROM Native"
-    echo " Channel: Public Testing Beta"
-    echo "=========================================================="
-    ENV_ARGS=("$TARGET" "--9.5")
-    for a in "${MAKE_ARGS[@]}"; do
-        [[ "$a" == "--debug" ]] && ENV_ARGS+=("--debug")
-    done
-    source buildenv.sh "${ENV_ARGS[@]}"
-else
-    echo "=========================================================="
-    echo " Starting OneROM Delta 9.0 Build for $TARGET"
-    echo " Source Donor: Galaxy S24 FE (SM-S721B / r12s)"
-    echo " Target Base: ArtisanROM Exynos 9820 HALs / Kernel"
-    echo " Build Engine: OneROM Native"
-    echo "=========================================================="
-    source buildenv.sh "$TARGET"
-fi
+echo "=========================================================="
+echo " Starting OneROM Zeta 9.5 Build for $TARGET"
+echo " Source Donor: Galaxy S26 Ultra Beta 3 (SM-S948B / S948BXXU7ZZLC)"
+echo " Target Base: Exynos 9820 HALs / OneKernel"
+echo " Build Engine: OneROM Native"
+echo " Status: ${STATUS_ARGS[1]:-Public Beta}"
+echo "=========================================================="
+
+ENV_ARGS=("$TARGET" "${STATUS_ARGS[@]}")
+for arg in "${MAKE_ARGS[@]}"; do
+    [[ "$arg" == "--debug" ]] && ENV_ARGS+=("--debug")
+done
+source buildenv.sh "${ENV_ARGS[@]}"
 
 bash scripts/make_rom.sh "${MAKE_ARGS[@]}"

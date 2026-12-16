@@ -70,10 +70,8 @@ if [ ! -f "$SRC_DIR/unica/configs/$SINGLE_SYSTEM_IMAGE.sh" ]; then
 else
     source "$SRC_DIR/unica/configs/$SINGLE_SYSTEM_IMAGE.sh" || exit 1
 fi
-ROM_VERSION="9.5.0.2"
-ROM_CODENAME="Zeta"
-ROM_NAME="OneROM Zeta 9.5"
-ROM_CHANNEL="testing"
+# ROM identity is defined once in unica/configs/version.sh. Do not override it
+# here: this generated config is consumed by both targets.
 
 if [ -f "$OUT_DIR/config.sh" ]; then
     LOGW "config.sh already exists. Regenerating"
@@ -86,7 +84,11 @@ fi
     GET_BUILD_VAR "ROM_NAME"
     GET_BUILD_VAR "ROM_VERSION"
     GET_BUILD_VAR "ROM_CODENAME"
+    GET_BUILD_VAR "ROM_VERSION_STATUS" "Public Beta"
     GET_BUILD_VAR "ROM_BUILD_TIMESTAMP" "$(date +%s)"
+    # Keep every user-visible build date tied to this build invocation.
+    GET_BUILD_VAR "ROM_BUILD_DATE" "$(date +%Y-%m-%d)"
+    GET_BUILD_VAR "ROM_BUILD_DATE_COMPACT" "$(date +%Y%m%d)"
     GET_BUILD_VAR "SOURCE_FIRMWARE"
     if [ "${#SOURCE_EXTRA_FIRMWARES[@]}" -ge 1 ]; then
         echo "SOURCE_EXTRA_FIRMWARES=\"$(IFS=":"; printf '%s' "${SOURCE_EXTRA_FIRMWARES[*]}")\""

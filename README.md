@@ -5,9 +5,16 @@
 > This branch (`seventeenqpr2`) contains One UI 9.5 ported from the Galaxy S26 Ultra Beta (`SM-S948B / S948BXXU7ZZLC / Android 17 QPR2 / One UI 9.5`).
 > The Galaxy S10 (`beyond1lte`) has been tested on hardware. Galaxy S10+ (`beyond2lte`) builds require further hardware testing.
 
-**One UI 9.5 Port for the Samsung Galaxy S10 / S10+ Exynos (`beyond1lte` / `beyond2lte`)**
+OneROM Zeta is a native Samsung One UI 9.5 port for the Exynos Galaxy S10 and
+S10+. It combines Galaxy S26 Ultra donor firmware with device-specific Exynos
+9820 adaptations.
 
-An authentic native Samsung One UI 9.5 port for the Samsung Galaxy S10 / S10+ Exynos, built from Galaxy S26 Ultra (`SM-S948B`) donor firmware with customized Exynos 9820 hardware adaptations.
+## Start Here
+
+- **Install the ROM:** follow [Flashing Instructions](#flashing-instructions-from-stock). A clean installation and an F2FS `/data` partition are required.
+- **Build the ROM:** follow [Building from Source](#building-from-source). The short path is `./build.sh beyond1lte --release`.
+- **Report or check issues:** see [bugs.md](bugs.md). Include your device, package name, clean-flash status, and logs.
+- **Make a device or platform change:** use the [repository layout](#repository-layout-seventeenqpr2) to find the correct layer before editing.
 
 ---
 
@@ -125,11 +132,9 @@ An authentic native Samsung One UI 9.5 port for the Samsung Galaxy S10 / S10+ Ex
 - Obtain Samsung Odin firmware independently and in accordance with its
   license. The required donor is **SM-S948B OXM S948BXXU7ZZLC** (full donor
   Odin package: `AP_S948BXXU7ZZLC...`, `BL_S948BXXU7ZZLC...`,
-  `CSC_OXM_S948BOXM7ZZLC...`), available at
-  [gofile.io/d/Mk9Xa87q](https://gofile.io/d/Mk9Xa87q).
-  firmware archive available at [gofile.io/d/5w0XpLFB](https://gofile.io/d/5w0XpLFB)).
-  Its `AP`, `BL`, and `CSC_OXM` `.tar.md5` files (or pre-extracted donor tree)
-  must be in one directory. The donor firmware is not included in this repository.
+  `CSC_OXM_S948BOXM7ZZLC...`). Keep the three `.tar.md5` files together in
+  one directory. The donor firmware is not included in this repository; obtain
+  it independently and only where its license permits.
 - Obtain the target's **AUT XXUHHXJ1** Odin firmware: `G973FXXUHHXJ1` for S10
   or `G975FXXUHHXJ1` for S10+. Place its `AP`, `BL`, and `CSC_OXM` files in
   `out/odin/SM-G973F_AUT/` or `out/odin/SM-G975F_AUT/`, respectively.
@@ -158,7 +163,8 @@ Odin files above are recommended for reproducing this build.
 
 ### Build commands
 
-`seventeenqpr2` targets **One UI 9.5 (`s26u_95_native`)** exclusively (One UI 9.0 lives on the `seventeen` branch). Set the donor directory to your own path, then build each target separately:
+`seventeenqpr2` targets **One UI 9.5 (`s26u_95_native`)** exclusively. Set the
+donor directory to your own path, then build each target separately:
 
 ```bash
 export ONEUI95_DONOR_DIR="/absolute/path/to/S948BXXU7ZZLC"
@@ -175,7 +181,7 @@ bash scripts/make_rom.sh --release
 ```
 
 ### Repository Layout (`seventeenqpr2`)
-- `unica/configs/s26u_95_native.sh` & `unica/configs/version.sh`: Donor (`SM-S948BXXU7ZZLC`) and ROM version (`9.5.0.2`) definitions.
+- `unica/configs/s26u_95_native.sh` & `unica/configs/version.sh`: The authoritative donor (`SM-S948BXXU7ZZLC`) and ROM-identity definitions.
 - `unica/mods/`: System-wide One UI 9.5 mods (`settings`, `setupwizard`, `deknox`, `csc`, `bootanimation`, `bootsound`, `bootlogo`, `preload`, `tweaks`, etc.).
 - `unica/patches/`: Framework/vendor-neutral One UI 9.5 patches (`product_feature` including `semwifi-service.jar` Hotspot fix, `fota`, `rro`, `signature`, `miscs`).
 - `platform/exynos9820/patches/`: Exynos 9820 platform patches (`camera`, `face_unlock`, `appspoof`, `extradim`, `hrm`, `miscs` including SurfaceFlinger 60Hz lock and `patch_bluetooth_apex.py`, `stock_blobs`, `wallpaper_tilt`).
@@ -183,7 +189,8 @@ bash scripts/make_rom.sh --release
 
 #### Build Flags
 - `--debug` : Enables early ADB and USB debugging (`ro.debuggable=1`, `persist.sys.usb.config=mtp,adb`) before `sys.boot_completed` for rapid development and kernel bringup testing.
-- `--release` : Default production mode with USB debugging disabled (`ro.debuggable=0`, `persist.sys.usb.config=mtp`).
+- `--release` : Production mode with USB debugging disabled (`ro.debuggable=0`, `persist.sys.usb.config=mtp`). This is the default.
+- `--status <text>` : Sets the status displayed in Settings -> Software information. Defaults to `Public Beta`; for example, `--status "Release Candidate"`.
 - `-f, --force` : Force complete re-execution and re-packaging of the ROM.
 - `--no-rom-zip` : Extracts and patches partitions without assembling the flashable zip.
 
@@ -194,6 +201,14 @@ The matching kernel source and its KernelSU submodule are in the linked
 OneKernel branch. Proprietary firmware and prebuilt tools are separate inputs;
 see the kernel README for details. Clones without the release signing key use
 the public AOSP test key and will not produce byte-identical release ZIPs.
+
+### Configuration ownership
+
+Keep shared release metadata in `unica/configs/version.sh`, donor metadata in
+`unica/configs/s26u_95_native.sh`, and device-specific values in
+`target/<device>/config.sh`. `scripts/internal/gen_config_file.sh` reads those
+files to create the build-local `out/config.sh`; do not edit that generated
+file.
 
 ---
 
