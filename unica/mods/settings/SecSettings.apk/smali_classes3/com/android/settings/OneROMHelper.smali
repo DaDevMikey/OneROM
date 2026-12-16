@@ -771,9 +771,9 @@
 
     const-string v5, "ro.onerom.version.status"
 
-    const-string v8, "Public Beta"
+    const-string v6, "Public Beta"
 
-    invoke-static {v5, v8}, Landroid/os/SemSystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v5, v6}, Landroid/os/SemSystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v5
 
