@@ -61,6 +61,141 @@
     return-void
 .end method
 
+.method public static addBuildWarnings(Landroidx/preference/PreferenceScreen;Landroid/content/Context;)V
+    .registers 9
+
+    const-string v0, "ro.onerom.official"
+
+    const-string v1, "true"
+
+    invoke-static {v0, v1}, Landroid/os/SemSystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    const-string v1, "ro.build.tags"
+
+    const-string v2, "release-keys"
+
+    invoke-static {v1, v2}, Landroid/os/SemSystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    const-string v2, "test-keys"
+
+    invoke-virtual {v2, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v0, :cond_unofficial
+
+    if-eqz v1, :cond_check_debug
+
+    :cond_unofficial
+    const-string v2, "onerom_warn_unofficial"
+
+    const-string v3, "Unofficial build"
+
+    const-string v4, "This ROM was not built with official OneROM keys. Given support is limited."
+
+    const/4 v5, 0x0
+
+    move-object v0, p0
+
+    move-object v1, p1
+
+    invoke-static/range {v0 .. v5}, Lcom/android/settings/OneROMHelper;->addPreference(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroidx/preference/Preference$OnPreferenceClickListener;)Landroidx/preference/Preference;
+
+    :cond_check_debug
+    const-string v0, "ro.debuggable"
+
+    const-string v1, "0"
+
+    invoke-static {v0, v1}, Landroid/os/SemSystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    const-string v1, "1"
+
+    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    const-string v1, "ro.onerom.build.type"
+
+    const-string v2, "release"
+
+    invoke-static {v1, v2}, Landroid/os/SemSystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    const-string v2, "debug"
+
+    invoke-virtual {v2, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-nez v0, :cond_debug
+
+    if-eqz v1, :cond_check_beta
+
+    :cond_debug
+    const-string v2, "onerom_warn_debug"
+
+    const-string v3, "Debug build"
+
+    const-string v4, "This is a debug build for development purposes only and may contain bugs."
+
+    const/4 v5, 0x0
+
+    move-object v0, p0
+
+    move-object v1, p1
+
+    invoke-static/range {v0 .. v5}, Lcom/android/settings/OneROMHelper;->addPreference(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroidx/preference/Preference$OnPreferenceClickListener;)Landroidx/preference/Preference;
+
+    :cond_check_beta
+    const-string v0, "ro.onerom.version.status"
+
+    const-string v1, ""
+
+    invoke-static {v0, v1}, Landroid/os/SemSystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/String;->toLowerCase()Ljava/lang/String;
+
+    move-result-object v0
+
+    const-string v1, "beta"
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_done
+
+    const-string v2, "onerom_warn_beta"
+
+    const-string v3, "Beta build"
+
+    const-string v4, "This is a beta build and may contain bugs."
+
+    const/4 v5, 0x0
+
+    move-object v0, p0
+
+    move-object v1, p1
+
+    invoke-static/range {v0 .. v5}, Lcom/android/settings/OneROMHelper;->addPreference(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroidx/preference/Preference$OnPreferenceClickListener;)Landroidx/preference/Preference;
+
+    :cond_done
+    return-void
+.end method
+
 .method public static addCategory(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;)Landroidx/preference/PreferenceCategory;
     .registers 4
 
@@ -1360,6 +1495,8 @@
     .line 349
     :goto_1e
     invoke-virtual {p0}, Landroidx/preference/PreferenceScreen;->removeAll()V
+
+    invoke-static {p0, v1}, Lcom/android/settings/OneROMHelper;->addBuildWarnings(Landroidx/preference/PreferenceScreen;Landroid/content/Context;)V
 
     .line 352
     new-instance v6, Lcom/android/settings/OneROMHelper$11;

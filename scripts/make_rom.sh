@@ -66,12 +66,16 @@ PREPARE_SCRIPT()
                 fi
                 export ROM_VERSION_STATUS="$1"
                 ;;
+            "--smart-build" | "--keep-smart-build-files")
+                export SMART_BUILD=true
+                ;;
             "--9.5" | "--oneui9.5")
                 export BUILD_ONEUI_95=true
                 ;;
             *)
                 echo "Usage: make_rom [options]"
                 echo " -f, --force : Force build"
+                echo " --smart-build | --keep-smart-build-files : Cache and reuse unchanged partition images"
                 echo " --no-rom-zip : Do not build ROM zip"
                 echo " --debug : Enable early ADB & USB debugging for testing"
                 echo " --release : Production release (USB debugging off by default)"

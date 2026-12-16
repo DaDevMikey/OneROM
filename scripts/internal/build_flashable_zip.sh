@@ -651,11 +651,41 @@ mkdir -p "$TMP_DIR/scripts"
 cp -a "$SRC_DIR/prebuilts/extras/cleanup.sh" "$TMP_DIR/scripts/cleanup.sh"
 
 LOG_STEP_IN "- Building OS partitions"
+BROTLI_QUALITY=7
+SMART_CACHE_ROOT="$OUT_DIR/smart_cache/$TARGET_CODENAME"
+
+GET_PARTITION_SMART_HASH()
+{
+    local part="$1"
+    {
+        printf 'brotli=%s\n' "$BROTLI_QUALITY"
+        sha1sum "$WORK_DIR/configs/file_context-$part" "$WORK_DIR/configs/fs_config-$part" 2>/dev/null
+        find "$WORK_DIR/$part" -printf '%P %s %T@\n' 2>/dev/null | LC_ALL=C sort
+    } | sha1sum | cut -d " " -f 1
+}
+
 PARTITION_JOBS=()
 PARTITION_NAMES=()
+SKIPPED_PARTITIONS=()
 while IFS= read -r f; do
     PARTITION=$(basename "$f")
     IS_VALID_PARTITION_NAME "$PARTITION" || continue
+
+    if [[ "${SMART_BUILD:-false}" == "true" ]]; then
+        PART_CACHE_DIR="$SMART_CACHE_ROOT/$PARTITION"
+        PART_HASH="$(GET_PARTITION_SMART_HASH "$PARTITION")"
+        if [ -f "$PART_CACHE_DIR/.hash" ] && [[ "$(cat "$PART_CACHE_DIR/.hash")" == "$PART_HASH" ]] && \
+           [ -f "$PART_CACHE_DIR/$PARTITION.new.dat.br" ] && \
+           [ -f "$PART_CACHE_DIR/$PARTITION.patch.dat" ] && \
+           [ -f "$PART_CACHE_DIR/$PARTITION.transfer.list" ]; then
+            LOG "- Smart Build: Reusing cached $PARTITION.new.dat.br"
+            cp -f "$PART_CACHE_DIR/$PARTITION.new.dat.br" \
+                  "$PART_CACHE_DIR/$PARTITION.patch.dat" \
+                  "$PART_CACHE_DIR/$PARTITION.transfer.list" "$TMP_DIR/" || exit 1
+            SKIPPED_PARTITIONS+=("$PARTITION")
+            continue
+        fi
+    fi
 
     (
         LOG_STEP_IN "- Building $PARTITION.img"
@@ -684,8 +714,6 @@ if [ "$TARGET_SUPER_PARTITION_SIZE" -ne 0 ]; then
     GENERATE_OP_LIST
 fi
 
-BROTLI_QUALITY=7
-
 PARTITION_JOBS=()
 PARTITION_NAMES=()
 while IFS= read -r f; do
@@ -701,6 +729,15 @@ while IFS= read -r f; do
         # https://android.googlesource.com/platform/build/+/refs/tags/android-15.0.0_r1/tools/releasetools/common.py#3585
         EVAL "brotli --quality=\"$BROTLI_QUALITY\" --output=\"$TMP_DIR/$PARTITION.new.dat.br\" \"$TMP_DIR/$PARTITION.new.dat\"" || exit 1
         rm -f "$TMP_DIR/$PARTITION.new.dat"
+
+        if [[ "${SMART_BUILD:-false}" == "true" ]]; then
+            PART_CACHE_DIR="$SMART_CACHE_ROOT/$PARTITION"
+            mkdir -p "$PART_CACHE_DIR"
+            cp -f "$TMP_DIR/$PARTITION.new.dat.br" \
+                  "$TMP_DIR/$PARTITION.patch.dat" \
+                  "$TMP_DIR/$PARTITION.transfer.list" "$PART_CACHE_DIR/" || exit 1
+            GET_PARTITION_SMART_HASH "$PARTITION" > "$PART_CACHE_DIR/.hash"
+        fi
     ) &
     PARTITION_JOBS+=("$!")
     PARTITION_NAMES+=("$PARTITION")

@@ -20,6 +20,8 @@ Options:
   --release     Build with USB debugging disabled (default).
   --status TEXT Set the ROM status shown in Settings (default: Public Beta).
   -f, --force   Rebuild and repackage all work.
+  --smart-build Reuse cached partition images/dat.br when unchanged.
+  --keep-smart-build-files  Alias for --smart-build.
   --no-rom-zip  Patch partitions without creating a flashable ZIP.
   -h, --help    Show this help text.
 

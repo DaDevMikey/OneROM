@@ -3,7 +3,7 @@
 > [!NOTE]
 > **Android 17 QPR2 / One UI 9.5 Beta - Galaxy S26 Ultra donor**
 > This branch (`seventeenqpr2`) contains One UI 9.5 ported from the Galaxy S26 Ultra Beta (`SM-S948B / S948BXXU7ZZLC / Android 17 QPR2 / One UI 9.5`).
-> The Galaxy S10 (`beyond1lte`) has been tested on hardware. Galaxy S10+ (`beyond2lte`) builds require further hardware testing.
+> Both Galaxy S10 (`beyond1lte`) and Galaxy S10+ (`beyond2lte`) are officially supported and tested on real hardware (camera and core features work, with only a minor false-positive warning remaining on S10+).
 
 OneROM Zeta is a native Samsung One UI 9.5 port for the Exynos Galaxy S10 and
 S10+. It combines Galaxy S26 Ultra donor firmware with device-specific Exynos
@@ -22,8 +22,8 @@ S10+. It combines Galaxy S26 Ultra donor firmware with device-specific Exynos
 
 | Device | Platform | Codename | Model Number | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **Galaxy S10 LTE** | Exynos 9820 | `beyond1lte` | SM-G973F / SM-G973N | S10 hardware tested |
-| **Galaxy S10+ LTE** | Exynos 9820 | `beyond2lte` | SM-G975F / SM-G975N | Hardware testing required |
+| **Galaxy S10 LTE** | Exynos 9820 | `beyond1lte` | SM-G973F / SM-G973N | Officially supported (hardware tested) |
+| **Galaxy S10+ LTE** | Exynos 9820 | `beyond2lte` | SM-G975F / SM-G975N | Officially supported (hardware tested; minor false-positive warning remaining) |
 | **Galaxy S10 5G** | Exynos 9820 | `beyondx` | SM-G977F / SM-G977N | **NOT SUPPORTED** |
 | **Galaxy S10e LTE** | Exynos 9820 | `beyond0lte` | SM-G970F / SM-G970N | **NOT SUPPORTED** |
 
@@ -148,7 +148,8 @@ If TWRP fails with `Updater process ended with ERROR: 1`:
 - Obtain Samsung Odin firmware independently and in accordance with its
   license. The required donor is **SM-S948B OXM S948BXXU7ZZLC** (full donor
   Odin package: `AP_S948BXXU7ZZLC...`, `BL_S948BXXU7ZZLC...`,
-  `CSC_OXM_S948BOXM7ZZLC...`). Keep the three `.tar.md5` files together in
+  `CSC_OXM_S948BOXM7ZZLC...`), available at
+  [gofile.io/d/Mk9Xa87q](https://gofile.io/d/Mk9Xa87q). Keep the three `.tar.md5` files together in
   one directory. The donor firmware is not included in this repository; obtain
   it independently and only where its license permits.
 - Obtain the target's **AUT XXUHHXJ1** Odin firmware: `G973FXXUHHXJ1` for S10
