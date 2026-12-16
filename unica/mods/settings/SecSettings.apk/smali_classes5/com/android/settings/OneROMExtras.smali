@@ -154,6 +154,40 @@
     move-result-object v0
 
     .line 45
+    if-eqz v0, :cond_try_dot
+
+    invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_12
+
+    :cond_try_dot
+    const-string v0, "ro.onerom.build.date"
+
+    const-string v1, ""
+
+    invoke-static {v0, v1}, Lcom/android/settings/OneROMExtras;->getProp(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_try_sys
+
+    invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_12
+
+    :cond_try_sys
+    const-string v0, "ro.build.date"
+
+    const-string v1, ""
+
+    invoke-static {v0, v1}, Lcom/android/settings/OneROMExtras;->getProp(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
     if-eqz v0, :cond_10
 
     invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z

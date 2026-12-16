@@ -359,65 +359,6 @@
 
     invoke-static {v0, v1, v3, v4, v2}, Lcom/android/settings/OneROMHelper;->setupBixbyPref(Landroidx/preference/PreferenceCategory;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)V
 
-    .line 602
-    const-string v0, "Advanced reboot"
-
-    invoke-static {p0, v1, v0}, Lcom/android/settings/OneROMHelper;->addCategory(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;)Landroidx/preference/PreferenceCategory;
-
-    move-result-object v0
-
-    .line 603
-    new-instance v5, Lcom/android/settings/OneROMHelper$25;
-
-    invoke-direct {v5, v1}, Lcom/android/settings/OneROMHelper$25;-><init>(Landroid/content/Context;)V
-
-    const-string v2, "reboot_normal"
-
-    const-string v3, "Normal reboot"
-
-    const-string v4, "Restart device"
-
-    invoke-static/range {v0 .. v5}, Lcom/android/settings/OneROMHelper;->addPreference(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroidx/preference/Preference$OnPreferenceClickListener;)Landroidx/preference/Preference;
-
-    .line 610
-    new-instance v5, Lcom/android/settings/OneROMHelper$26;
-
-    invoke-direct {v5, v1}, Lcom/android/settings/OneROMHelper$26;-><init>(Landroid/content/Context;)V
-
-    const-string v2, "reboot_soft"
-
-    const-string v3, "Soft reboot"
-
-    const-string v4, "Restart Android userspace framework"
-
-    invoke-static/range {v0 .. v5}, Lcom/android/settings/OneROMHelper;->addPreference(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroidx/preference/Preference$OnPreferenceClickListener;)Landroidx/preference/Preference;
-
-    .line 617
-    new-instance v5, Lcom/android/settings/OneROMHelper$27;
-
-    invoke-direct {v5, v1}, Lcom/android/settings/OneROMHelper$27;-><init>(Landroid/content/Context;)V
-
-    const-string v2, "reboot_recovery"
-
-    const-string v3, "Reboot to Recovery"
-
-    const-string v4, "Reboot device into TWRP recovery"
-
-    invoke-static/range {v0 .. v5}, Lcom/android/settings/OneROMHelper;->addPreference(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroidx/preference/Preference$OnPreferenceClickListener;)Landroidx/preference/Preference;
-
-    .line 624
-    new-instance v5, Lcom/android/settings/OneROMHelper$28;
-
-    invoke-direct {v5, v1}, Lcom/android/settings/OneROMHelper$28;-><init>(Landroid/content/Context;)V
-
-    const-string v2, "reboot_download"
-
-    const-string v3, "Reboot to Download Mode"
-
-    const-string v4, "Reboot device into Odin download mode"
-
-    invoke-static/range {v0 .. v5}, Lcom/android/settings/OneROMHelper;->addPreference(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroidx/preference/Preference$OnPreferenceClickListener;)Landroidx/preference/Preference;
-
     .line 631
     return-void
 .end method
@@ -2493,7 +2434,7 @@
     move-result-object p0
 
     .line 655
-    const-string v0, "OneROM Zeta 9.5.0.3 (Android 17 QPR2)\nBuild: S948BXXU7ZZLC \u2022 Exynos 9820\nKernel: OneKernel-9.5 (Linux 4.14.356)\nKernelSU: 3.4.2 (uapi 5)\n\nChanges in Zeta 9.5.0.3:\n\u2022 Rebased onto S26 Ultra Beta 3 (S948BXXU7ZZLC)\n\u2022 Restored Battery Health in Settings\n\u2022 Fixed About phone relative links\n\u2022 Split Developer options toggle & shortcut\n\u2022 Improved SurfaceFlinger animation pacing"
+    const-string v0, "OneROM Zeta 9.5.0.3 (Android 17 QPR2)\nBuild: S948BXXU7ZZLC \u2022 Exynos 9820\nKernel: OneKernel-9.5 (Linux 4.14.356)\nKernelSU: 3.4.2 (uapi 5)\n\nChanges in Zeta 9.5.0.3:\n\u2022 Rebased onto S26 Ultra Beta 3 (S948BXXU7ZZLC)\n\u2022 Fixed MTP & USB gadget initialization\n\u2022 Fixed CoverAuto wake/sleep (hall.idc)\n\u2022 Restored Battery Health in Settings\n\u2022 Fixed About phone relative links & crash\n\u2022 Improved SurfaceFlinger animation pacing"
 
     invoke-virtual {p0, v0}, Landroid/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 

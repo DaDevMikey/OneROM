@@ -107,12 +107,28 @@ S10+. It combines Galaxy S26 Ultra donor firmware with device-specific Exynos
 #### Step 4: Flash OneROM Zeta 9.5
 1. Put TWRP into sideload mode:
    - Tap **Advanced** -> **ADB Sideload** -> Swipe to Start Sideload (or run `adb shell twrp sideload`).
-2. Flash the ROM package:
+2. Flash the ROM package matching your exact device (`beyond1lte` for S10, `beyond2lte` for S10+):
    ```bash
    adb sideload <matching-ROM-zip>
    ```
 3. Once flashing completes successfully, tap **Reboot System**.
    *(First boot takes approximately 2-4 minutes while Android 17 initializes).*
+
+### Release Structure
+
+Each release provides:
+- `OneROM_Zeta_<version>_<date>_beyond1lte-sign.zip` — Galaxy S10 (`SM-G973F` / `SM-G973N`)
+- `OneROM_Zeta_<version>_<date>_beyond2lte-sign.zip` — Galaxy S10+ (`SM-G975F` / `SM-G975N`)
+- `Exynos9820_Repartition.zip` — Partition layout updater (required on first install)
+- `Exynos9820_Cleaner.zip` — Pre-flash partition cleaner
+- TWRP Odin pack (`G973` / `G975`)
+
+### Troubleshooting TWRP `ERROR: 1`
+
+If TWRP fails with `Updater process ended with ERROR: 1`:
+1. **Did not reboot recovery after repartitioning:** You must tap **Reboot -> Recovery** after flashing `Exynos9820_Repartition.zip` so TWRP reloads the new partition table before flashing the ROM.
+2. **Wrong device zip or outdated TWRP:** Verify you are flashing `beyond1lte` (S10) or `beyond2lte` (S10+) with the matching `G973`/`G975` TWRP from the release.
+3. **Incompatible `/data` or dirty partitions:** Flash `Exynos9820_Repartition.zip` -> **Reboot -> Recovery** -> flash `Exynos9820_Cleaner.zip` -> **Wipe -> Format Data** (`yes`) -> change `/data` filesystem to **F2FS** -> flash the ROM zip.
 
 ---
 

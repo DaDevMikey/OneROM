@@ -4,6 +4,8 @@
 - Base & Firmware:
   - Rebased onto Galaxy S26 Ultra One UI 9.5 Beta 3 donor firmware (`SM-S948B / S948BXXU7ZZLC`, Android 17 QPR2).
   - Updated `patch_bluetooth_apex.py` and `0001-Preserve-forced-display-size.patch` for `S948BXXU7ZZLC`, and added `services.jar` dex overflow handling.
+  - Fixed MTP & USB gadget initialization (`init.s10-debug.rc`).
+  - Fixed CoverAuto wake/sleep (`hall.idc` in `/system/usr/idc` and `/vendor/usr/idc`).
 - Settings & UI:
   - Restored Battery Health availability in Settings (`BatteryRegulatoryPreferenceController`).
   - Fixed About phone "Looking for something else?" relative links (`Software update` and `Reset`).

@@ -22,10 +22,4 @@
       <Preference android:title="@string/onerom_backup_settings_title" android:key="onerom_backup_settings" android:summary="@string/onerom_backup_settings_summary" settings:controller="io.mesalabs.unica.settings.BackupRestorePreferenceController" />
       <Preference android:title="@string/onerom_restore_settings_title" android:key="onerom_restore_settings" android:summary="@string/onerom_restore_settings_summary" settings:controller="io.mesalabs.unica.settings.BackupRestorePreferenceController" />
     </PreferenceCategory>
-    <PreferenceCategory android:title="Advanced reboot">
-        <Preference android:title="Normal reboot" android:key="onerom_reboot_normal" settings:controller="io.mesalabs.unica.settings.RebootPreferenceController" />
-        <Preference android:title="Soft reboot" android:key="onerom_reboot_soft" settings:controller="io.mesalabs.unica.settings.RebootPreferenceController" />
-        <Preference android:title="Recovery" android:key="onerom_reboot_recovery" settings:controller="io.mesalabs.unica.settings.RebootPreferenceController" />
-        <Preference android:title="Download mode" android:key="onerom_reboot_download" settings:controller="io.mesalabs.unica.settings.RebootPreferenceController" />
-    </PreferenceCategory>
 </PreferenceScreen>
