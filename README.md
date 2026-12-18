@@ -2,7 +2,7 @@
 
 > [!NOTE]
 > **Android 17 QPR2 / One UI 9.5 Beta - Galaxy S26 Ultra donor**
-> This branch (`seventeenqpr2`) contains One UI 9.5 ported from the Galaxy S26 Ultra Beta (`SM-S948B / S948BXXU7ZZLC / Android 17 QPR2 / One UI 9.5`).
+> This branch (`seventeenqpr2`) contains One UI 9.5 ported from the Galaxy S26 Ultra Beta (`SM-S948B / S948BXXU7ZZLF / Android 17 QPR2 / One UI 9.5`).
 > Both Galaxy S10 (`beyond1lte`) and Galaxy S10+ (`beyond2lte`) are officially supported and tested on real hardware (camera and core features work, with only a minor false-positive warning remaining on S10+).
 
 OneROM Zeta is a native Samsung One UI 9.5 port for the Exynos Galaxy S10 and
@@ -146,9 +146,9 @@ If TWRP fails with `Updater process ended with ERROR: 1`:
   The external tools also need their native build dependencies. Tool and Gradle
   dependency downloads occur during the first build.
 - Obtain Samsung Odin firmware independently and in accordance with its
-  license. The required donor is **SM-S948B OXM S948BXXU7ZZLC** (full donor
-  Odin package: `AP_S948BXXU7ZZLC...`, `BL_S948BXXU7ZZLC...`,
-  `CSC_OXM_S948BOXM7ZZLC...`), available at
+  license. The required donor is **SM-S948B OXM S948BXXU7ZZLF** (full donor
+  Odin package: `AP_S948BXXU7ZZLF...`, `BL_S948BXXU7ZZLF...`,
+  `CSC_OXM_S948BOXM7ZZLF...`), available at
   [gofile.io/d/Mk9Xa87q](https://gofile.io/d/Mk9Xa87q). Keep the three `.tar.md5` files together in
   one directory. The donor firmware is not included in this repository; obtain
   it independently and only where its license permits.
@@ -184,7 +184,7 @@ Odin files above are recommended for reproducing this build.
 donor directory to your own path, then build each target separately:
 
 ```bash
-export ONEUI95_DONOR_DIR="/absolute/path/to/S948BXXU7ZZLC"
+export ONEUI95_DONOR_DIR="/absolute/path/to/S948BXXU7ZZLF"
 ./build.sh beyond1lte --release
 ./build.sh beyond2lte --release
 ```
@@ -198,7 +198,7 @@ bash scripts/make_rom.sh --release
 ```
 
 ### Repository Layout (`seventeenqpr2`)
-- `unica/configs/s26u_95_native.sh` & `unica/configs/version.sh`: The authoritative donor (`SM-S948BXXU7ZZLC`) and ROM-identity definitions.
+- `unica/configs/s26u_95_native.sh` & `unica/configs/version.sh`: The authoritative donor (`SM-S948BXXU7ZZLF`) and ROM-identity definitions.
 - `unica/mods/`: System-wide One UI 9.5 mods (`settings`, `setupwizard`, `deknox`, `csc`, `bootanimation`, `bootsound`, `bootlogo`, `preload`, `tweaks`, etc.).
 - `unica/patches/`: Framework/vendor-neutral One UI 9.5 patches (`product_feature` including `semwifi-service.jar` Hotspot fix, `fota`, `rro`, `signature`, `miscs`).
 - `platform/exynos9820/patches/`: Exynos 9820 platform patches (`camera`, `face_unlock`, `appspoof`, `extradim`, `hrm`, `miscs` including SurfaceFlinger 60Hz lock and `patch_bluetooth_apex.py`, `stock_blobs`, `wallpaper_tilt`).

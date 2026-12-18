@@ -19,7 +19,7 @@ SET_PROP "system" "ro.build.product" "$TARGET_CODENAME"
 ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/bin/prepare_param.sh"
 
 SOURCE_BUILD_ID="$(GET_PROP "$WORK_DIR/system/system/build.prop" "ro.build.version.incremental")"
-[[ -z "$SOURCE_BUILD_ID" ]] && SOURCE_BUILD_ID="S948BXXU7ZZLC"
+[[ -z "$SOURCE_BUILD_ID" ]] && SOURCE_BUILD_ID="S948BXXU7ZZLF"
 BUILD_DISPLAY_ID="OneROM Zeta $ROM_VERSION ($TARGET_CODENAME) ($SOURCE_BUILD_ID) $ROM_BUILD_DATE_COMPACT"
 SET_PROP "system" "ro.onerom.official" "true"
 SET_PROP "system" "ro.onerom.version" "$ROM_VERSION"
@@ -442,7 +442,7 @@ with open(path, "w", encoding="utf-8") as f:
 SPEN_EOF
 fi
 
-# Prevent classes.dex 65535 method/ref overflow in services.jar on S948BXXU7ZZLC
+# Prevent classes.dex 65535 method/ref overflow in services.jar on S948BXXU7ZZLF
 if [[ -d "$APKTOOL_DIR/system/framework/services.jar/smali/android/net/shared" ]]; then
     mkdir -p "$APKTOOL_DIR/system/framework/services.jar/smali_classes5/android/net"
     mv "$APKTOOL_DIR/system/framework/services.jar/smali/android/net/shared" \
