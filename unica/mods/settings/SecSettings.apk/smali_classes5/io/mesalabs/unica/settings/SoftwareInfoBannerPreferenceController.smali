@@ -103,28 +103,11 @@
 
     if-eqz v1, :cond_check_custom_text
 
-    const-string v0, "/system/media/rom_logo.png"
-
-    invoke-static {v0}, Landroid/graphics/BitmapFactory;->decodeFile(Ljava/lang/String;)Landroid/graphics/Bitmap;
-
-    move-result-object v0
-
-    if-nez v0, :cond_banner_logo_loaded
-
-    const-string v0, "/system/media/unica_logo.webp"
-
-    invoke-static {v0}, Landroid/graphics/BitmapFactory;->decodeFile(Ljava/lang/String;)Landroid/graphics/Bitmap;
-
-    move-result-object v0
-
-    :cond_banner_logo_loaded
-    if-eqz v0, :cond_check_custom_text
-
     move-object v2, v1
 
     check-cast v2, Landroid/widget/ImageView;
 
-    invoke-virtual {v2, v0}, Landroid/widget/ImageView;->setImageBitmap(Landroid/graphics/Bitmap;)V
+    invoke-static {v2}, Lcom/android/settings/OneROMHelper;->loadBannerLogo(Landroid/widget/ImageView;)V
 
     :cond_check_custom_text
     const/4 v0, 0x0

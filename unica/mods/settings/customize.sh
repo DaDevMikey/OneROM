@@ -22,6 +22,10 @@ if [ -f "$MODPATH/SecSettings.apk/res/drawable/logo.png" ]; then
     cp -fa "$MODPATH/SecSettings.apk/res/drawable/logo.png" "$WORK_DIR/system/system/media/rom_logo.png"
     SET_METADATA "system" "system/media/rom_logo.png" 0 0 644 "u:object_r:system_file:s0"
 fi
+if [ -f "$MODPATH/system/media/rom_logo_anim.webp" ]; then
+    cp -fa "$MODPATH/system/media/rom_logo_anim.webp" "$WORK_DIR/system/system/media/rom_logo_anim.webp"
+    SET_METADATA "system" "system/media/rom_logo_anim.webp" 0 0 644 "u:object_r:system_file:s0"
+fi
 if [ -f "$MODPATH/SecSettings.apk/res/drawable-nodpi/onerom_s10_wallpaper.png" ]; then
     cp -fa "$MODPATH/SecSettings.apk/res/drawable-nodpi/onerom_s10_wallpaper.png" "$WORK_DIR/system/system/media/onerom_wallpaper.png"
     SET_METADATA "system" "system/media/onerom_wallpaper.png" 0 0 644 "u:object_r:system_file:s0"

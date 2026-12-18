@@ -1867,6 +1867,79 @@
     return-void
 .end method
 
+.method public static loadBannerLogo(Landroid/widget/ImageView;)V
+    .registers 4
+
+    if-eqz p0, :cond_ret
+
+    :try_start_anim
+    new-instance v0, Ljava/io/File;
+
+    const-string v1, "/system/media/rom_logo_anim.webp"
+
+    invoke-direct {v0, v1}, Ljava/io/File;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v0}, Ljava/io/File;->exists()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_fallback
+
+    invoke-static {v0}, Landroid/graphics/ImageDecoder;->createSource(Ljava/io/File;)Landroid/graphics/ImageDecoder$Source;
+
+    move-result-object v0
+
+    invoke-static {v0}, Landroid/graphics/ImageDecoder;->decodeDrawable(Landroid/graphics/ImageDecoder$Source;)Landroid/graphics/drawable/Drawable;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_fallback
+
+    invoke-virtual {p0, v0}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
+
+    instance-of v1, v0, Landroid/graphics/drawable/AnimatedImageDrawable;
+
+    if-eqz v1, :cond_ret
+
+    check-cast v0, Landroid/graphics/drawable/AnimatedImageDrawable;
+
+    const/4 v1, -0x1
+
+    invoke-virtual {v0, v1}, Landroid/graphics/drawable/AnimatedImageDrawable;->setRepeatCount(I)V
+
+    invoke-virtual {v0}, Landroid/graphics/drawable/AnimatedImageDrawable;->start()V
+    :try_end_anim
+    .catch Ljava/lang/Throwable; {:try_start_anim .. :try_end_anim} :catch_anim
+
+    return-void
+
+    :catch_anim
+    move-exception v0
+
+    :cond_fallback
+    const-string v0, "/system/media/rom_logo.png"
+
+    invoke-static {v0}, Landroid/graphics/BitmapFactory;->decodeFile(Ljava/lang/String;)Landroid/graphics/Bitmap;
+
+    move-result-object v0
+
+    if-nez v0, :cond_set_bmp
+
+    const-string v0, "/system/media/unica_logo.webp"
+
+    invoke-static {v0}, Landroid/graphics/BitmapFactory;->decodeFile(Ljava/lang/String;)Landroid/graphics/Bitmap;
+
+    move-result-object v0
+
+    :cond_set_bmp
+    if-eqz v0, :cond_ret
+
+    invoke-virtual {p0, v0}, Landroid/widget/ImageView;->setImageBitmap(Landroid/graphics/Bitmap;)V
+
+    :cond_ret
+    return-void
+.end method
+
 .method public static createBannerView(Landroid/content/Context;ILjava/lang/String;Ljava/lang/String;ZLjava/lang/Runnable;)Landroid/view/View;
     .registers 22
 
@@ -2069,27 +2142,6 @@
 
     if-eqz p4, :cond_e0
 
-    .line 90
-    const-string v10, "/system/media/rom_logo.png"
-
-    invoke-static {v10}, Landroid/graphics/BitmapFactory;->decodeFile(Ljava/lang/String;)Landroid/graphics/Bitmap;
-
-    move-result-object v10
-
-    .line 91
-    if-nez v10, :cond_bb
-
-    .line 92
-    const-string v10, "/system/media/unica_logo.webp"
-
-    invoke-static {v10}, Landroid/graphics/BitmapFactory;->decodeFile(Ljava/lang/String;)Landroid/graphics/Bitmap;
-
-    move-result-object v10
-
-    .line 94
-    :cond_bb
-    if-eqz v10, :cond_e0
-
     .line 95
     new-instance v12, Landroid/widget/ImageView;
 
@@ -2136,7 +2188,7 @@
     invoke-virtual {v12, v14}, Landroid/widget/ImageView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 100
-    invoke-virtual {v12, v10}, Landroid/widget/ImageView;->setImageBitmap(Landroid/graphics/Bitmap;)V
+    invoke-static {v12}, Lcom/android/settings/OneROMHelper;->loadBannerLogo(Landroid/widget/ImageView;)V
 
     .line 101
     invoke-virtual {v5, v12}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
