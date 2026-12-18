@@ -2623,7 +2623,7 @@
     move-result-object p0
 
     .line 655
-    const-string v0, "OneROM Zeta 9.5.0.4 (Android 17 QPR2)\nBuild: S948BXXU7ZZLF \u2022 Exynos 9820\nKernel: OneKernel-9.5 (Linux 4.14.356)\nKernelSU: 3.4.2 (uapi 5)\n\nChanges in Zeta 9.5.0.4:\n\u2022 Rebased onto S26 Ultra Beta 4 (S948BXXU7ZZLF)\n\u2022 Fixed MTP & USB gadget initialization\n\u2022 Fixed CoverAuto wake/sleep (hall.idc)\n\u2022 Restored Battery Health in Settings\n\u2022 Fixed About phone relative links & crash\n\u2022 Improved SurfaceFlinger animation pacing"
+    const-string v0, "OneROM Zeta 9.5.0.4 (Android 17 QPR2)\nBuild: S948BXXU7ZZLF \u2022 Exynos 9820\nKernel: OneKernel-9.5 (Linux 4.14.356)\nKernelSU: 3.4.2 (uapi 5)\n\nChanges in Zeta 9.5.0.4 (Beta 4):\n\u2022 Rebased onto S26 Ultra Beta 4 (S948BXXU7ZZLF)\n\u2022 Fixed CSC version reporting (S948BOXM7ZZLF)\n\u2022 Disabled uffd GC to fix random HeapTaskDaemon crashes\n\u2022 Disabled HWC VDS (fixes scrcpy & screenshot crashes)\n\u2022 Applied skiaglthreaded, FUSE passthrough & traced=0\n\u2022 Switched pm.dexopt to speed-profile / shared=speed\n\u2022 Fixed Eye Comfort Shield (Night display available)\n\u2022 Adjusted status bar cutout padding\n\u2022 Animated Galaxy AI sparkle in bootanim & banners\n\u2022 Updated FotaAgent with Powered by DaManMikey popup\n\u2022 Added Smart Build & build warning banners\n\u2022 Previously: fixed MTP, CoverAuto & Battery Health"
 
     invoke-virtual {p0, v0}, Landroid/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
