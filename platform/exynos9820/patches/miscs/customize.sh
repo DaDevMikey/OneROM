@@ -53,6 +53,10 @@ SET_PROP "vendor" "debug.hwui.skia_tracing_enabled" "false"
 SET_PROP "vendor" "debug.hwui.skia_use_perfetto_track_events" "false"
 SET_PROP "vendor" "debug.sf.high_fps_late_app_phase_offset_ns" "0"
 SET_PROP "vendor" "debug.sf.high_fps_late_sf_phase_offset_ns" "0"
+SET_PROP "product" "debug.renderengine.backend" "skiaglthreaded"
+SET_PROP "product" "persist.sys.fuse.passthrough.enable" "true"
+SET_PROP "product" "persist.traced.enable" "0"
+SET_PROP "product" "persist.traced_perf.enable" "0"
 SET_PROP "system" "persist.sys.scrollingcache" "3"
 SET_PROP "system" "windowsmgr.max_events_per_sec" "240"
 SET_PROP "system" "dalvik.vm.dex2oat-threads" "8"
@@ -67,9 +71,6 @@ SET_PROP "vendor" "ro.surface_flinger.enable_frame_rate_override" "false"
 SET_PROP "vendor" "ro.surface_flinger.max_frame_buffer_acquired_buffers" "3"
 SET_PROP "vendor" "ro.surface_flinger.set_idle_timer_ms" "0"
 SET_PROP "vendor" "ro.surface_flinger.set_touch_timer_ms" "0"
-SET_PROP "vendor" "debug.sf.latch_unsignaled" "1"
-SET_PROP "product" "ro.dalvik.vm.enable_uffd_gc" "false"
-SET_PROP "system" "ro.dalvik.vm.enable_uffd_gc" "false"
 SET_PROP "vendor" "ro.surface_flinger.set_display_power_timer_ms" "0"
 LOG_STEP_OUT
 
@@ -100,8 +101,8 @@ except Exception as e:
 GPIS_EOF
 fi
 
-LOG_STEP_IN "- Enabling HWC virtual display and /dev/jsqz access"
-SET_PROP "vendor" "debug.sf.enable_hwc_vds" "1"
+LOG_STEP_IN "- Disabling HWC virtual display (fixes scrcpy/screenshots) and /dev/jsqz access"
+SET_PROP "vendor" "debug.sf.enable_hwc_vds" "0"
 if [ -f "$WORK_DIR/vendor/ueventd.rc" ]; then
     grep -q '^/dev/jsqz' "$WORK_DIR/vendor/ueventd.rc" || \
         echo "/dev/jsqz                 0660   mediacodec     camera" >> "$WORK_DIR/vendor/ueventd.rc"
@@ -119,9 +120,10 @@ SET_PROP "system" "persist.sys.fflag.override.settings_enable_monitor_phantom_pr
 SET_PROP "system" "dalvik.vm.background-dex2oat-threads" "2"
 SET_PROP "system" "dalvik.vm.background-dex2oat-cpu-set" "0,1,2,3"
 SET_PROP "system" "dalvik.vm.dex2oat-cpu-set" "0,1,2,3,4,5,6,7"
-SET_PROP "product" "pm.dexopt.first-boot" "verify"
-SET_PROP "product" "pm.dexopt.boot-after-ota" "verify"
-SET_PROP "product" "pm.dexopt.boot-after-mainline-update" "verify"
+SET_PROP "product" "pm.dexopt.first-boot" "speed-profile"
+SET_PROP "product" "pm.dexopt.boot-after-ota" "speed-profile"
+SET_PROP "product" "pm.dexopt.boot-after-mainline-update" "speed-profile"
+SET_PROP "product" "pm.dexopt.shared" "speed"
 LOG_STEP_OUT
 
 LOG_STEP_IN "- Exynos 9820 CPU compiler tuning & smoothness optimizations"

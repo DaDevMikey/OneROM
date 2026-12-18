@@ -1,12 +1,29 @@
 # OneROM Changelog
 
-# 9.5.0.4 (Zeta)
+# 9.5.0.4 (Zeta - Beta 4)
 - Base & Firmware:
   - Rebased onto Galaxy S26 Ultra One UI 9.5 Beta 4 donor firmware (`SM-S948B / S948BXXU7ZZLF`, Android 17 QPR2).
   - Fixed CSC version reporting (`S948BOXM7ZZLF` / `SAOMC_SM-S948B`).
-- Boot & UI:
-  - Updated animated bootanimation with `OneROM` and `Powered by: DaManMikey`.
+- Stability & Crash Fixes:
+  - Disabled ART userfaultfd GC (`ro.dalvik.vm.enable_uffd_gc=false`) to prevent `HeapTaskDaemon` `SIGABRT` (`fastSubstring`) random crashes on Linux `4.14.356`.
+  - Disabled HWC virtual display (`debug.sf.enable_hwc_vds=0`) so `scrcpy` mirroring works and screenshots no longer crash apps or the device.
+- Performance & Optimizations (from Afterlight comparison):
+  - Enabled threaded Skia GL RenderEngine (`debug.renderengine.backend=skiaglthreaded`).
+  - Enabled FUSE passthrough (`persist.sys.fuse.passthrough.enable=true`).
+  - Disabled background Perfetto tracing (`persist.traced.enable=0`, `persist.traced_perf.enable=0`).
+  - Switched `pm.dexopt` defaults to `speed-profile` (`shared=speed`).
+- Display & UI:
+  - Fixed Eye Comfort Shield availability (`config_nightDisplayAvailable=true` and cleared donor Qualcomm `SEC_FLOATING_FEATURE_LCD_CONFIG_HW_MDNIE=QC` flag).
+  - Lowered `status_bar_camera_top_margin` on `beyond1lte` (`2.65mm`) and `beyond2lte` (`44px`) to align the battery pill better with the camera cutout.
+  - Updated animated bootanimation with the untouched neon `OneROM` logo, animated Galaxy AI sparkles, bottom wave animation, and `Powered by: DaManMikey` (optimized to `720x1520` @ `30ms`).
+  - Added animated Galaxy AI sparkle inside the `OneROM` banner in Software information and OneROM Settings (`rom_logo_anim.webp`).
   - Updated `FotaAgent` button to `Powered by DaManMikey` with a brief ROM info popup.
+  - Removed Advanced reboot options from OneROM Settings -> Extra and Developer options from the OneROM Settings main screen.
+- Build System:
+  - Added Smart Build (`--smart-build` / `--keep-smart-build-files`) and automatic Debug/Beta/Unofficial build warnings in OneROM Settings.
+- Known Issues / In Progress:
+  - Built-in Screen Recording crashes after ~4s and saves a corrupted file (recordings under 4s report no data).
+  - Mobile Hotspot and Bluetooth A2DP media audio remain under investigation.
 
 # 9.5.0.3 (Zeta)
 - Base & Firmware:

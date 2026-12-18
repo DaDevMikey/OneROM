@@ -10,4 +10,5 @@
     <bool name="config_wifiBridgedSoftApSupported">false</bool>
     <bool name="config_wifi6ghzSupport">false</bool>
     <bool name="config_wifiSoftap6ghzSupported">false</bool>
+    <bool name="config_nightDisplayAvailable">true</bool>
 </resources>

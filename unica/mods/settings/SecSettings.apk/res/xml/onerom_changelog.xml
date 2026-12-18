@@ -1,7 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PreferenceScreen android:title="@string/onerom_changelog_title" settings:hierarchicalParentFragment="io.mesalabs.unica.settings.UnicaSettingsFragment" settings:topLevelPreferenceKey="top_level_about_phone"
   xmlns:android="http://schemas.android.com/apk/res/android" xmlns:settings="http://schemas.android.com/apk/res-auto">
-    <PreferenceCategory android:title="OneROM Delta 9.0" android:key="onerom_changelog_v90">
-        <Preference android:selectable="false" android:key="onerom_changelog_v90_0" android:title="Initial Release" android:summary="Initial One UI 9 Android 17 port for Galaxy S10 (beyond1lte)." android:singleLineTitle="false" />
+    <PreferenceCategory android:title="OneROM Zeta 9.5.0.4 (Beta 4)" android:key="onerom_changelog_v9504">
+        <Preference android:selectable="false" android:key="onerom_changelog_v9504_0" android:title="One UI 9.5 Beta 4 Base" android:summary="Rebased onto Galaxy S26 Ultra SM-S948B (S948BXXU7ZZLF, Android 17 QPR2) and fixed CSC version reporting." android:singleLineTitle="false" />
+        <Preference android:selectable="false" android:key="onerom_changelog_v9504_1" android:title="Stability and Graphics" android:summary="Disabled uffd GC to fix random HeapTaskDaemon crashes, disabled HWC VDS (fixes scrcpy and screenshot crashes), and applied skiaglthreaded, FUSE passthrough, traced=0, and speed-profile dexopt optimizations." android:singleLineTitle="false" />
+        <Preference android:selectable="false" android:key="onerom_changelog_v9504_2" android:title="Display and UI" android:summary="Fixed Eye Comfort Shield config, adjusted status bar cutout padding, added animated Galaxy AI sparkles to the bootanimation and OneROM banners, and updated FotaAgent." android:singleLineTitle="false" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="OneROM Zeta 9.5.0.3" android:key="onerom_changelog_v9503">
+        <Preference android:selectable="false" android:key="onerom_changelog_v9503_0" android:title="Bug Fixes and Features" android:summary="Fixed MTP, CoverAuto, Battery Health, About phone links, added Smart Build and build warnings." android:singleLineTitle="false" />
     </PreferenceCategory>
 </PreferenceScreen>

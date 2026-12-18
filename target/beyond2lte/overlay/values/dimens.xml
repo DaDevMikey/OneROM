@@ -16,7 +16,7 @@
     <dimen name="rounded_corner_radius_for_letterbox">2.0mm</dimen>
     <dimen name="rounded_corner_radius_top">32.0dip</dimen>
     <dimen name="status_bar_camera_side_padding">34.0px</dimen>
-    <dimen name="status_bar_camera_top_margin">32.0px</dimen>
+    <dimen name="status_bar_camera_top_margin">44.0px</dimen>
     <dimen name="status_bar_height_portrait">6.911194mm</dimen>
     <dimen name="status_bar_indicator_corner_padding">75.0px</dimen>
 </resources>
