@@ -176,8 +176,37 @@
 
     move-result v0
 
+    if-nez v0, :cond_show_beta
+
+    const-string v0, "ro.onerom.channel"
+
+    const-string v1, ""
+
+    invoke-static {v0, v1}, Landroid/os/SemSystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/String;->toLowerCase()Ljava/lang/String;
+
+    move-result-object v0
+
+    const-string v1, "beta"
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_show_beta
+
+    const-string v1, "testing"
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v0
+
     if-eqz v0, :cond_done
 
+    :cond_show_beta
     const-string v2, "onerom_warn_beta"
 
     const-string v3, "Beta build"

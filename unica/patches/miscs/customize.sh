@@ -5,7 +5,7 @@ REGION=$(echo -n "$TARGET_FIRMWARE" | cut -d "/" -f 2)
 SET_PROP "system" "ro.build.display.id" "OneROM Zeta $ROM_VERSION ($TARGET_CODENAME)"
 SET_PROP "system" "ro.onerom.version" "$ROM_VERSION"
 SET_PROP "system" "ro.onerom.channel" "testing"
-SET_PROP "system" "ro.onerom.version.status" "$ROM_VERSION_STATUS"
+SET_PROP "system" "ro.onerom.version.status" "${ROM_VERSION_STATUS:-Public Beta}"
 SET_PROP "system" "ro.onerom.official" "${ROM_IS_OFFICIAL:-false}"
 SET_PROP "system" "ro.onerom.build.type" "$([[ "${DEBUG:-false}" == "true" ]] && echo "debug" || echo "release")"
 SET_PROP "system" "ro.onerom.codename" "Zeta"
