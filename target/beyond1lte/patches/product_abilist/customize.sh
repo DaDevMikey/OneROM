@@ -459,3 +459,9 @@ SET_METADATA "system" "usr/idc/hall.idc" 0 0 644 "u:object_r:system_file:s0"
 SET_METADATA "vendor" "usr" 0 0 755 "u:object_r:vendor_file:s0"
 SET_METADATA "vendor" "usr/idc" 0 0 755 "u:object_r:vendor_file:s0"
 SET_METADATA "vendor" "usr/idc/hall.idc" 0 0 644 "u:object_r:vendor_file:s0"
+
+# Delay bootanimation exit by 25s (non-blocking) to cover lockscreen initialization
+if [[ -f "$APKTOOL_DIR/system/framework/services.jar/smali_classes2/com/android/server/wm/WindowManagerService.smali" ]]; then
+    sed -i 's/const-string\/jumbo v0, "service\.bootanim\.exit"/const-string\/jumbo v0, "sys.onerom.bootanim.ready"/' \
+        "$APKTOOL_DIR/system/framework/services.jar/smali_classes2/com/android/server/wm/WindowManagerService.smali"
+fi

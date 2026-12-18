@@ -26,3 +26,6 @@ service s10-user-defaults /system/bin/sh /system/etc/s10-user-defaults.sh
 
 on property:sys.boot_completed=1
     start s10-user-defaults
+
+on property:sys.onerom.bootanim.ready=1
+    exec_background /system/bin/sh -c "sleep 25; setprop service.bootanim.exit 1"
