@@ -43,6 +43,8 @@ LOG_STEP_OUT
 
 LOG_STEP_IN "- Setting SF flags and UI performance optimizations"
 SET_PROP "vendor" "debug.sf.latch_unsignaled" "1"
+SET_PROP "product" "ro.dalvik.vm.enable_uffd_gc" "false"
+SET_PROP "system" "ro.dalvik.vm.enable_uffd_gc" "false"
 SET_PROP "vendor" "debug.sf.enable_gl_backpressure" "0"
 SET_PROP "vendor" "debug.sf.disable_backpressure" "1"
 SET_PROP "vendor" "renderthread.skia.reduceopstasksplitting" "true"
@@ -66,6 +68,8 @@ SET_PROP "vendor" "ro.surface_flinger.max_frame_buffer_acquired_buffers" "3"
 SET_PROP "vendor" "ro.surface_flinger.set_idle_timer_ms" "0"
 SET_PROP "vendor" "ro.surface_flinger.set_touch_timer_ms" "0"
 SET_PROP "vendor" "debug.sf.latch_unsignaled" "1"
+SET_PROP "product" "ro.dalvik.vm.enable_uffd_gc" "false"
+SET_PROP "system" "ro.dalvik.vm.enable_uffd_gc" "false"
 SET_PROP "vendor" "ro.surface_flinger.set_display_power_timer_ms" "0"
 LOG_STEP_OUT
 
