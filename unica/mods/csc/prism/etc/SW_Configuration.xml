@@ -1,13 +1,13 @@
 <?xml version='1.0' encoding='utf-8'?>
 <SW-Configuration>
     <MobileData>
-        <PublicName>SM-S938B</PublicName>
+        <PublicName>SM-S948B</PublicName>
     </MobileData>
     <OmcYn>Y</OmcYn>
     <MultiCode>OXM</MultiCode>
     <CustomerDataSet>
-        <CSCName>S938BOXM</CSCName>
-        <CSCVersion>5BYI3</CSCVersion>
+        <CSCName>S948BOXM</CSCName>
+        <CSCVersion>7ZZLF</CSCVersion>
         <NbCustomer>107</NbCustomer>
         <CustomerData src="/Customer/ACR/customer.xml" />
         <CustomerData src="/Customer/AFG/customer.xml" />
@@ -120,22 +120,22 @@
     <OmcInfo>
         <OmcCode>
             <CustomerCode>ACR</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_ACR_16_0003</Version>
+            <Version>SAOMC_SM-S948B_OXM_ACR_16_0003</Version>
             <CustomerEdition>ED0003</CustomerEdition>
         </OmcCode>
         <OmcCode>
             <CustomerCode>AFG</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_AFG_16_0001</Version>
+            <Version>SAOMC_SM-S948B_OXM_AFG_16_0001</Version>
             <CustomerEdition>ED0001</CustomerEdition>
         </OmcCode>
         <OmcCode>
             <CustomerCode>AFR</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_AFR_16_0001</Version>
+            <Version>SAOMC_SM-S948B_OXM_AFR_16_0001</Version>
             <CustomerEdition>ED0001</CustomerEdition>
         </OmcCode>
         <OmcCode>
             <CustomerCode>BKD</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_BKD_16_0003</Version>
+            <Version>SAOMC_SM-S948B_OXM_BKD_16_0003</Version>
             <CustomerEdition>ED0003</CustomerEdition>
             <Packages>
                 <package name="com.rsupport.rs.activity.rsupport.aas2" />
@@ -143,7 +143,7 @@
         </OmcCode>
         <OmcCode>
             <CustomerCode>BNG</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_BNG_16_0003</Version>
+            <Version>SAOMC_SM-S948B_OXM_BNG_16_0003</Version>
             <CustomerEdition>ED0003</CustomerEdition>
             <Packages>
                 <package name="com.rsupport.rs.activity.rsupport.aas2" />
@@ -151,17 +151,17 @@
         </OmcCode>
         <OmcCode>
             <CustomerCode>BOG</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_BOG_16_0001</Version>
+            <Version>SAOMC_SM-S948B_OXM_BOG_16_0001</Version>
             <CustomerEdition>ED0001</CustomerEdition>
         </OmcCode>
         <OmcCode>
             <CustomerCode>CAC</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_CAC_16_0002</Version>
+            <Version>SAOMC_SM-S948B_OXM_CAC_16_0002</Version>
             <CustomerEdition>ED0001</CustomerEdition>
         </OmcCode>
         <OmcCode>
             <CustomerCode>CAU</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_CAU_16_0004</Version>
+            <Version>SAOMC_SM-S948B_OXM_CAU_16_0004</Version>
             <CustomerEdition>ED0002</CustomerEdition>
         </OmcCode>
         <OmcCode>
@@ -171,37 +171,37 @@
         </OmcCode>
         <OmcCode>
             <CustomerCode>DKR</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_DKR_16_0001</Version>
+            <Version>SAOMC_SM-S948B_OXM_DKR_16_0001</Version>
             <CustomerEdition>ED0001</CustomerEdition>
         </OmcCode>
         <OmcCode>
             <CustomerCode>ECT</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_ECT_16_0002</Version>
+            <Version>SAOMC_SM-S948B_OXM_ECT_16_0002</Version>
             <CustomerEdition>ED0002</CustomerEdition>
         </OmcCode>
         <OmcCode>
             <CustomerCode>EGY</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_EGY_16_0001</Version>
+            <Version>SAOMC_SM-S948B_OXM_EGY_16_0001</Version>
             <CustomerEdition>ED0001</CustomerEdition>
         </OmcCode>
         <OmcCode>
             <CustomerCode>EUX</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_EUX_16_0040</Version>
+            <Version>SAOMC_SM-S948B_OXM_EUX_16_0040</Version>
             <CustomerEdition>ED0001</CustomerEdition>
         </OmcCode>
         <OmcCode>
             <CustomerCode>EUY</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_EUY_16_0009</Version>
+            <Version>SAOMC_SM-S948B_OXM_EUY_16_0009</Version>
             <CustomerEdition>ED0001</CustomerEdition>
         </OmcCode>
         <OmcCode>
             <CustomerCode>FWD</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_FWD_16_0001</Version>
+            <Version>SAOMC_SM-S948B_OXM_FWD_16_0001</Version>
             <CustomerEdition>ED0001</CustomerEdition>
         </OmcCode>
         <OmcCode>
             <CustomerCode>GLB</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_GLB_16_0003</Version>
+            <Version>SAOMC_SM-S948B_OXM_GLB_16_0003</Version>
             <CustomerEdition>ED0002</CustomerEdition>
             <Packages>
                 <package name="com.rsupport.rs.activity.rsupport.aas2" />
@@ -210,7 +210,7 @@
         </OmcCode>
         <OmcCode>
             <CustomerCode>ILO</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_ILO_16_0004</Version>
+            <Version>SAOMC_SM-S948B_OXM_ILO_16_0004</Version>
             <CustomerEdition>ED0003</CustomerEdition>
             <Packages>
                 <package name="com.rsupport.rs.activity.rsupport.aas2" />
@@ -218,12 +218,12 @@
         </OmcCode>
         <OmcCode>
             <CustomerCode>ILP</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_ILP_16_0001</Version>
+            <Version>SAOMC_SM-S948B_OXM_ILP_16_0001</Version>
             <CustomerEdition>ED0001</CustomerEdition>
         </OmcCode>
         <OmcCode>
             <CustomerCode>INS</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_INS_16_0002</Version>
+            <Version>SAOMC_SM-S948B_OXM_INS_16_0002</Version>
             <CustomerEdition>ED0002</CustomerEdition>
             <Packages>
                 <package name="com.rsupport.rs.activity.rsupport.aas2" />
@@ -231,32 +231,32 @@
         </OmcCode>
         <OmcCode>
             <CustomerCode>KSA</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_KSA_16_0007</Version>
+            <Version>SAOMC_SM-S948B_OXM_KSA_16_0007</Version>
             <CustomerEdition>ED0002</CustomerEdition>
         </OmcCode>
         <OmcCode>
             <CustomerCode>LYS</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_LYS_16_0001</Version>
+            <Version>SAOMC_SM-S948B_OXM_LYS_16_0001</Version>
             <CustomerEdition>ED0001</CustomerEdition>
         </OmcCode>
         <OmcCode>
             <CustomerCode>MEO</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_MEO_16_0002</Version>
+            <Version>SAOMC_SM-S948B_OXM_MEO_16_0002</Version>
             <CustomerEdition>ED0001</CustomerEdition>
         </OmcCode>
         <OmcCode>
             <CustomerCode>MET</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_MET_16_0002</Version>
+            <Version>SAOMC_SM-S948B_OXM_MET_16_0002</Version>
             <CustomerEdition>ED0001</CustomerEdition>
         </OmcCode>
         <OmcCode>
             <CustomerCode>MID</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_MID_16_0003</Version>
+            <Version>SAOMC_SM-S948B_OXM_MID_16_0003</Version>
             <CustomerEdition>ED0002</CustomerEdition>
         </OmcCode>
         <OmcCode>
             <CustomerCode>MM1</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_MM1_16_0005</Version>
+            <Version>SAOMC_SM-S948B_OXM_MM1_16_0005</Version>
             <CustomerEdition>ED0002</CustomerEdition>
             <Packages>
                 <package name="com.ministryofhomeaffairs.sgsecure.mhasg" />
@@ -265,12 +265,12 @@
         </OmcCode>
         <OmcCode>
             <CustomerCode>MOB</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_MOB_16_0002</Version>
+            <Version>SAOMC_SM-S948B_OXM_MOB_16_0002</Version>
             <CustomerEdition>ED0001</CustomerEdition>
         </OmcCode>
         <OmcCode>
             <CustomerCode>MOT</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_MOT_16_0001</Version>
+            <Version>SAOMC_SM-S948B_OXM_MOT_16_0001</Version>
             <CustomerEdition>ED0001</CustomerEdition>
             <Packages>
                 <package name="si.telekom.selfcare.web" />
@@ -285,7 +285,7 @@
         </OmcCode>
         <OmcCode>
             <CustomerCode>MSR</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_MSR_16_0002</Version>
+            <Version>SAOMC_SM-S948B_OXM_MSR_16_0002</Version>
             <CustomerEdition>ED0001</CustomerEdition>
             <Packages>
                 <package name="deezer.android.app" />
@@ -294,12 +294,12 @@
         </OmcCode>
         <OmcCode>
             <CustomerCode>MWD</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_MWD_16_0001</Version>
+            <Version>SAOMC_SM-S948B_OXM_MWD_16_0001</Version>
             <CustomerEdition>ED0001</CustomerEdition>
         </OmcCode>
         <OmcCode>
             <CustomerCode>NPB</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_NPB_16_0001</Version>
+            <Version>SAOMC_SM-S948B_OXM_NPB_16_0001</Version>
             <CustomerEdition>ED0001</CustomerEdition>
             <Packages>
                 <package name="com.rsupport.rs.activity.rsupport.aas2" />
@@ -307,7 +307,7 @@
         </OmcCode>
         <OmcCode>
             <CustomerCode>OPS</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_OPS_16_0003</Version>
+            <Version>SAOMC_SM-S948B_OXM_OPS_16_0003</Version>
             <CustomerEdition>ED0001</CustomerEdition>
             <Packages>
                 <package name="au.com.optus.selfservice" />
@@ -316,17 +316,17 @@
         </OmcCode>
         <OmcCode>
             <CustomerCode>PAK</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_PAK_16_0001</Version>
+            <Version>SAOMC_SM-S948B_OXM_PAK_16_0001</Version>
             <CustomerEdition>ED0001</CustomerEdition>
         </OmcCode>
         <OmcCode>
             <CustomerCode>PKD</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_PKD_16_0002</Version>
+            <Version>SAOMC_SM-S948B_OXM_PKD_16_0002</Version>
             <CustomerEdition>ED0001</CustomerEdition>
         </OmcCode>
         <OmcCode>
             <CustomerCode>PLS</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_PLS_16_0001</Version>
+            <Version>SAOMC_SM-S948B_OXM_PLS_16_0001</Version>
             <CustomerEdition>ED0001</CustomerEdition>
             <Packages>
                 <package name="pl.plus.plusonline" />
@@ -336,12 +336,12 @@
         </OmcCode>
         <OmcCode>
             <CustomerCode>PRT</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_PRT_16_0001</Version>
+            <Version>SAOMC_SM-S948B_OXM_PRT_16_0001</Version>
             <CustomerEdition>ED0001</CustomerEdition>
         </OmcCode>
         <OmcCode>
             <CustomerCode>SER</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_SER_16_0002</Version>
+            <Version>SAOMC_SM-S948B_OXM_SER_16_0002</Version>
             <CustomerEdition>ED0001</CustomerEdition>
             <Packages>
                 <package name="com.rsupport.rs.activity.rsupport.aas2" />
@@ -349,12 +349,12 @@
         </OmcCode>
         <OmcCode>
             <CustomerCode>SFR</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_SFR_16_0003</Version>
+            <Version>SAOMC_SM-S948B_OXM_SFR_16_0003</Version>
             <CustomerEdition>ED0001</CustomerEdition>
         </OmcCode>
         <OmcCode>
             <CustomerCode>SIM</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_SIM_16_0005</Version>
+            <Version>SAOMC_SM-S948B_OXM_SIM_16_0005</Version>
             <CustomerEdition>ED0001</CustomerEdition>
             <Packages>
                 <package name="si.nkbm.bnk.android" />
@@ -363,7 +363,7 @@
         </OmcCode>
         <OmcCode>
             <CustomerCode>SIN</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_SIN_16_0005</Version>
+            <Version>SAOMC_SM-S948B_OXM_SIN_16_0005</Version>
             <CustomerEdition>ED0002</CustomerEdition>
             <Packages>
                 <package name="com.ministryofhomeaffairs.sgsecure.mhasg" />
@@ -376,12 +376,12 @@
         </OmcCode>
         <OmcCode>
             <CustomerCode>SKZ</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_SKZ_16_0003</Version>
+            <Version>SAOMC_SM-S948B_OXM_SKZ_16_0003</Version>
             <CustomerEdition>ED0002</CustomerEdition>
         </OmcCode>
         <OmcCode>
             <CustomerCode>SLK</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_SLK_16_0001</Version>
+            <Version>SAOMC_SM-S948B_OXM_SLK_16_0001</Version>
             <CustomerEdition>ED0001</CustomerEdition>
             <Packages>
                 <package name="com.rsupport.rs.activity.rsupport.aas2" />
@@ -389,12 +389,12 @@
         </OmcCode>
         <OmcCode>
             <CustomerCode>SOZ</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_SOZ_16_0002</Version>
+            <Version>SAOMC_SM-S948B_OXM_SOZ_16_0002</Version>
             <CustomerEdition>ED0001</CustomerEdition>
         </OmcCode>
         <OmcCode>
             <CustomerCode>STH</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_STH_16_0005</Version>
+            <Version>SAOMC_SM-S948B_OXM_STH_16_0005</Version>
             <CustomerEdition>ED0002</CustomerEdition>
             <Packages>
                 <package name="com.ministryofhomeaffairs.sgsecure.mhasg" />
@@ -405,12 +405,12 @@
         </OmcCode>
         <OmcCode>
             <CustomerCode>SWC</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_SWC_16_0004</Version>
+            <Version>SAOMC_SM-S948B_OXM_SWC_16_0004</Version>
             <CustomerEdition>ED0002</CustomerEdition>
         </OmcCode>
         <OmcCode>
             <CustomerCode>TEL</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_TEL_16_0004</Version>
+            <Version>SAOMC_SM-S948B_OXM_TEL_16_0004</Version>
             <CustomerEdition>ED0002</CustomerEdition>
             <Packages>
                 <package name="com.telstra.mobile.android.mytelstra" />
@@ -418,7 +418,7 @@
         </OmcCode>
         <OmcCode>
             <CustomerCode>THL</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_THL_16_0004</Version>
+            <Version>SAOMC_SM-S948B_OXM_THL_16_0004</Version>
             <CustomerEdition>ED0001</CustomerEdition>
             <Packages>
                 <package name="com.rsupport.rs.activity.rsupport.aas2" />
@@ -427,17 +427,17 @@
         </OmcCode>
         <OmcCode>
             <CustomerCode>TOP</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_TOP_16_0003</Version>
+            <Version>SAOMC_SM-S948B_OXM_TOP_16_0003</Version>
             <CustomerEdition>ED0001</CustomerEdition>
         </OmcCode>
         <OmcCode>
             <CustomerCode>TUN</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_TUN_16_0001</Version>
+            <Version>SAOMC_SM-S948B_OXM_TUN_16_0001</Version>
             <CustomerEdition>ED0001</CustomerEdition>
         </OmcCode>
         <OmcCode>
             <CustomerCode>TUR</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_TUR_16_0007</Version>
+            <Version>SAOMC_SM-S948B_OXM_TUR_16_0007</Version>
             <CustomerEdition>ED0002</CustomerEdition>
             <Packages>
                 <package name="com.galaxyfirsatlari" />
@@ -448,7 +448,7 @@
         </OmcCode>
         <OmcCode>
             <CustomerCode>VAU</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_VAU_16_0002</Version>
+            <Version>SAOMC_SM-S948B_OXM_VAU_16_0002</Version>
             <CustomerEdition>ED0001</CustomerEdition>
             <Packages>
                 <package name="au.com.vodafone.mobile.gss" />
@@ -457,7 +457,7 @@
         </OmcCode>
         <OmcCode>
             <CustomerCode>VIP</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_VIP_16_0005</Version>
+            <Version>SAOMC_SM-S948B_OXM_VIP_16_0005</Version>
             <CustomerEdition>ED0001</CustomerEdition>
         </OmcCode>
         <OmcCode>
@@ -477,7 +477,7 @@
         </OmcCode>
         <OmcCode>
             <CustomerCode>XFA</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_XFA_16_0004</Version>
+            <Version>SAOMC_SM-S948B_OXM_XFA_16_0004</Version>
             <CustomerEdition>ED0003</CustomerEdition>
             <Packages>
                 <package name="com.rsupport.rs.activity.rsupport.aas2" />
@@ -485,7 +485,7 @@
         </OmcCode>
         <OmcCode>
             <CustomerCode>XFV</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_XFV_16_0004</Version>
+            <Version>SAOMC_SM-S948B_OXM_XFV_16_0004</Version>
             <CustomerEdition>ED0002</CustomerEdition>
             <Packages>
                 <package name="za.co.vodacom.vodapay" />
@@ -496,7 +496,7 @@
         </OmcCode>
         <OmcCode>
             <CustomerCode>XID</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_XID_16_0002</Version>
+            <Version>SAOMC_SM-S948B_OXM_XID_16_0002</Version>
             <CustomerEdition>ED0002</CustomerEdition>
             <Packages>
                 <package name="com.srin.garut" />
@@ -506,7 +506,7 @@
         </OmcCode>
         <OmcCode>
             <CustomerCode>XME</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_XME_16_0003</Version>
+            <Version>SAOMC_SM-S948B_OXM_XME_16_0003</Version>
             <CustomerEdition>ED0001</CustomerEdition>
             <Packages>
                 <package name="com.rsupport.rs.activity.rsupport.aas2" />
@@ -514,17 +514,17 @@
         </OmcCode>
         <OmcCode>
             <CustomerCode>XNZ</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_XNZ_16_0003</Version>
+            <Version>SAOMC_SM-S948B_OXM_XNZ_16_0003</Version>
             <CustomerEdition>ED0001</CustomerEdition>
         </OmcCode>
         <OmcCode>
             <CustomerCode>XSA</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_XSA_16_0002</Version>
+            <Version>SAOMC_SM-S948B_OXM_XSA_16_0002</Version>
             <CustomerEdition>ED0001</CustomerEdition>
         </OmcCode>
         <OmcCode>
             <CustomerCode>XSG</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_XSG_16_0005</Version>
+            <Version>SAOMC_SM-S948B_OXM_XSG_16_0005</Version>
             <CustomerEdition>ED0002</CustomerEdition>
             <Packages>
                 <package name="com.rsupport.rs.activity.rsupport.aas2" />
@@ -532,7 +532,7 @@
         </OmcCode>
         <OmcCode>
             <CustomerCode>XSP</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_XSP_16_0005</Version>
+            <Version>SAOMC_SM-S948B_OXM_XSP_16_0005</Version>
             <CustomerEdition>ED0002</CustomerEdition>
             <Packages>
                 <package name="com.ministryofhomeaffairs.sgsecure.mhasg" />
@@ -541,7 +541,7 @@
         </OmcCode>
         <OmcCode>
             <CustomerCode>XTC</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_XTC_16_0002</Version>
+            <Version>SAOMC_SM-S948B_OXM_XTC_16_0002</Version>
             <CustomerEdition>ED0001</CustomerEdition>
             <Packages>
                 <package name="com.rsupport.rs.activity.rsupport.aas2" />
@@ -550,7 +550,7 @@
         </OmcCode>
         <OmcCode>
             <CustomerCode>XXV</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_XXV_16_0003</Version>
+            <Version>SAOMC_SM-S948B_OXM_XXV_16_0003</Version>
             <CustomerEdition>ED0001</CustomerEdition>
             <Packages>
                 <package name="com.rsupport.rs.activity.rsupport.aas2" />
@@ -558,7 +558,7 @@
         </OmcCode>
         <OmcCode>
             <CustomerCode>ARO</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_ARO_16_0009</Version>
+            <Version>SAOMC_SM-S948B_OXM_ARO_16_0009</Version>
             <CustomerEdition>ED0004</CustomerEdition>
             <Packages>
                 <package name="com.samsungar.shop" />
@@ -566,12 +566,12 @@
         </OmcCode>
         <OmcCode>
             <CustomerCode>BVO</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_BVO_16_0006</Version>
+            <Version>SAOMC_SM-S948B_OXM_BVO_16_0006</Version>
             <CustomerEdition>ED0001</CustomerEdition>
         </OmcCode>
         <OmcCode>
             <CustomerCode>CDR</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_CDR_16_0008</Version>
+            <Version>SAOMC_SM-S948B_OXM_CDR_16_0008</Version>
             <CustomerEdition>ED0004</CustomerEdition>
             <Packages>
                 <package name="com.instagram.android" />
@@ -586,13 +586,13 @@
         </OmcCode>
         <OmcCode>
             <CustomerCode>CGU</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_CGU_16_0007</Version>
+            <Version>SAOMC_SM-S948B_OXM_CGU_16_0007</Version>
             <CustomerEdition>ED0003</CustomerEdition>
             <Packages />
         </OmcCode>
         <OmcCode>
             <CustomerCode>CHE</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_CHE_16_0012</Version>
+            <Version>SAOMC_SM-S948B_OXM_CHE_16_0012</Version>
             <CustomerEdition>ED0003</CustomerEdition>
             <Packages>
                 <package name="cl.entel.appswlsdesa" />
@@ -600,7 +600,7 @@
         </OmcCode>
         <OmcCode>
             <CustomerCode>CHL</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_CHL_16_0006</Version>
+            <Version>SAOMC_SM-S948B_OXM_CHL_16_0006</Version>
             <CustomerEdition>ED0003</CustomerEdition>
             <Packages>
                 <package name="com.claroColombia.contenedor" />
@@ -615,12 +615,12 @@
         </OmcCode>
         <OmcCode>
             <CustomerCode>CHO</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_CHO_16_0012</Version>
+            <Version>SAOMC_SM-S948B_OXM_CHO_16_0012</Version>
             <CustomerEdition>ED0003</CustomerEdition>
         </OmcCode>
         <OmcCode>
             <CustomerCode>CHT</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_CHT_16_0007</Version>
+            <Version>SAOMC_SM-S948B_OXM_CHT_16_0007</Version>
             <CustomerEdition>ED0003</CustomerEdition>
             <Packages>
                 <package name="cl.movistarplay" />
@@ -630,7 +630,7 @@
         </OmcCode>
         <OmcCode>
             <CustomerCode>COB</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_COB_16_0008</Version>
+            <Version>SAOMC_SM-S948B_OXM_COB_16_0008</Version>
             <CustomerEdition>ED0003</CustomerEdition>
             <Packages>
                 <package name="movistar.android.app" />
@@ -642,13 +642,13 @@
         </OmcCode>
         <OmcCode>
             <CustomerCode>COL</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_COL_16_0005</Version>
+            <Version>SAOMC_SM-S948B_OXM_COL_16_0005</Version>
             <CustomerEdition>ED0002</CustomerEdition>
             <Packages />
         </OmcCode>
         <OmcCode>
             <CustomerCode>COM</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_COM_16_0007</Version>
+            <Version>SAOMC_SM-S948B_OXM_COM_16_0007</Version>
             <CustomerEdition>ED0003</CustomerEdition>
             <Packages>
                 <package name="com.instagram.android" />
@@ -664,12 +664,12 @@
         </OmcCode>
         <OmcCode>
             <CustomerCode>COO</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_COO_16_0005</Version>
+            <Version>SAOMC_SM-S948B_OXM_COO_16_0005</Version>
             <CustomerEdition>ED0001</CustomerEdition>
         </OmcCode>
         <OmcCode>
             <CustomerCode>CRC</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_CRC_16_0007</Version>
+            <Version>SAOMC_SM-S948B_OXM_CRC_16_0007</Version>
             <CustomerEdition>ED0004</CustomerEdition>
             <Packages>
                 <package name="com.claroColombia.contenedor" />
@@ -685,7 +685,7 @@
         </OmcCode>
         <OmcCode>
             <CustomerCode>CTI</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_CTI_16_0006</Version>
+            <Version>SAOMC_SM-S948B_OXM_CTI_16_0006</Version>
             <CustomerEdition>ED0003</CustomerEdition>
             <Packages>
                 <package name="com.claroColombia.contenedor" />
@@ -703,7 +703,7 @@
         </OmcCode>
         <OmcCode>
             <CustomerCode>CTP</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_CTP_16_0007</Version>
+            <Version>SAOMC_SM-S948B_OXM_CTP_16_0007</Version>
             <CustomerEdition>ED0004</CustomerEdition>
             <Packages>
                 <package name="com.telcelam.lockscreen" />
@@ -720,7 +720,7 @@
         </OmcCode>
         <OmcCode>
             <CustomerCode>CTU</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_CTU_16_0007</Version>
+            <Version>SAOMC_SM-S948B_OXM_CTU_16_0007</Version>
             <CustomerEdition>ED0004</CustomerEdition>
             <Packages>
                 <package name="com.claroColombia.contenedor" />
@@ -736,7 +736,7 @@
         </OmcCode>
         <OmcCode>
             <CustomerCode>DOR</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_DOR_16_0007</Version>
+            <Version>SAOMC_SM-S948B_OXM_DOR_16_0007</Version>
             <CustomerEdition>ED0004</CustomerEdition>
             <Packages>
                 <package name="com.orange.mobile.ecare" />
@@ -746,7 +746,7 @@
         </OmcCode>
         <OmcCode>
             <CustomerCode>EBE</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_EBE_16_0006</Version>
+            <Version>SAOMC_SM-S948B_OXM_EBE_16_0006</Version>
             <CustomerEdition>ED0001</CustomerEdition>
             <Packages>
                 <package name="com.amazon.mShop.android.shopping" />
@@ -756,7 +756,7 @@
         </OmcCode>
         <OmcCode>
             <CustomerCode>ECO</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_ECO_16_0007</Version>
+            <Version>SAOMC_SM-S948B_OXM_ECO_16_0007</Version>
             <CustomerEdition>ED0003</CustomerEdition>
             <Packages>
                 <package name="com.claroColombia.contenedor" />
@@ -772,27 +772,27 @@
         </OmcCode>
         <OmcCode>
             <CustomerCode>EON</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_EON_16_0006</Version>
+            <Version>SAOMC_SM-S948B_OXM_EON_16_0006</Version>
             <CustomerEdition>ED0002</CustomerEdition>
         </OmcCode>
         <OmcCode>
             <CustomerCode>EUY</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_EUY_16_0009</Version>
+            <Version>SAOMC_SM-S948B_OXM_EUY_16_0009</Version>
             <CustomerEdition>ED0001</CustomerEdition>
         </OmcCode>
         <OmcCode>
             <CustomerCode>GLO</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_GLO_16_0006</Version>
+            <Version>SAOMC_SM-S948B_OXM_GLO_16_0006</Version>
             <CustomerEdition>ED0001</CustomerEdition>
         </OmcCode>
         <OmcCode>
             <CustomerCode>GTO</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_GTO_16_0014</Version>
+            <Version>SAOMC_SM-S948B_OXM_GTO_16_0014</Version>
             <CustomerEdition>ED0006</CustomerEdition>
         </OmcCode>
         <OmcCode>
             <CustomerCode>IUS</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_IUS_16_0008</Version>
+            <Version>SAOMC_SM-S948B_OXM_IUS_16_0008</Version>
             <CustomerEdition>ED0003</CustomerEdition>
             <Packages>
                 <package name="com.att.miatt" />
@@ -801,17 +801,17 @@
         </OmcCode>
         <OmcCode>
             <CustomerCode>MXO</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_MXO_16_0005</Version>
+            <Version>SAOMC_SM-S948B_OXM_MXO_16_0005</Version>
             <CustomerEdition>ED0001</CustomerEdition>
         </OmcCode>
         <OmcCode>
             <CustomerCode>PEO</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_PEO_16_0008</Version>
+            <Version>SAOMC_SM-S948B_OXM_PEO_16_0008</Version>
             <CustomerEdition>ED0002</CustomerEdition>
         </OmcCode>
         <OmcCode>
             <CustomerCode>PET</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_PET_16_0009</Version>
+            <Version>SAOMC_SM-S948B_OXM_PET_16_0009</Version>
             <CustomerEdition>ED0004</CustomerEdition>
             <Packages>
                 <package name="com.claroColombia.contenedor" />
@@ -827,7 +827,7 @@
         </OmcCode>
         <OmcCode>
             <CustomerCode>PGU</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_PGU_16_0008</Version>
+            <Version>SAOMC_SM-S948B_OXM_PGU_16_0008</Version>
             <CustomerEdition>ED0005</CustomerEdition>
             <Packages>
                 <package name="com.claroColombia.contenedor" />
@@ -843,7 +843,7 @@
         </OmcCode>
         <OmcCode>
             <CustomerCode>PNT</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_PNT_16_0011</Version>
+            <Version>SAOMC_SM-S948B_OXM_PNT_16_0011</Version>
             <CustomerEdition>ED0003</CustomerEdition>
             <Packages>
                 <package name="com.sec.android.app.latin.launcher.entel.play" />
@@ -852,7 +852,7 @@
         </OmcCode>
         <OmcCode>
             <CustomerCode>PSN</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_PSN_16_0004</Version>
+            <Version>SAOMC_SM-S948B_OXM_PSN_16_0004</Version>
             <CustomerEdition>ED0002</CustomerEdition>
             <Packages>
                 <package name="ar.com.personal" />
@@ -862,7 +862,7 @@
         </OmcCode>
         <OmcCode>
             <CustomerCode>PSP</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_PSP_16_0006</Version>
+            <Version>SAOMC_SM-S948B_OXM_PSP_16_0006</Version>
             <CustomerEdition>ED0004</CustomerEdition>
             <Packages>
                 <package name="py.com.personal.tiendapersonal" />
@@ -870,7 +870,7 @@
         </OmcCode>
         <OmcCode>
             <CustomerCode>SAM</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_SAM_16_0009</Version>
+            <Version>SAOMC_SM-S948B_OXM_SAM_16_0009</Version>
             <CustomerEdition>ED0003</CustomerEdition>
             <Packages>
                 <package name="tdp.app.col" />
@@ -880,7 +880,7 @@
         </OmcCode>
         <OmcCode>
             <CustomerCode>TCE</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_TCE_16_0007</Version>
+            <Version>SAOMC_SM-S948B_OXM_TCE_16_0007</Version>
             <CustomerEdition>ED0004</CustomerEdition>
             <Packages>
                 <package name="com.amazon.mShop.android.shopping" />
@@ -898,13 +898,13 @@
         </OmcCode>
         <OmcCode>
             <CustomerCode>TGP</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_TGP_16_0009</Version>
+            <Version>SAOMC_SM-S948B_OXM_TGP_16_0009</Version>
             <CustomerEdition>ED0005</CustomerEdition>
             <Packages />
         </OmcCode>
         <OmcCode>
             <CustomerCode>TMM</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_TMM_16_0006</Version>
+            <Version>SAOMC_SM-S948B_OXM_TMM_16_0006</Version>
             <CustomerEdition>ED0003</CustomerEdition>
             <Packages>
                 <package name="com.amazon.mShop.android.shopping" />
@@ -913,17 +913,17 @@
         </OmcCode>
         <OmcCode>
             <CustomerCode>TPA</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_TPA_16_0011</Version>
+            <Version>SAOMC_SM-S948B_OXM_TPA_16_0011</Version>
             <CustomerEdition>ED0005</CustomerEdition>
         </OmcCode>
         <OmcCode>
             <CustomerCode>UFN</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_UFN_16_0008</Version>
+            <Version>SAOMC_SM-S948B_OXM_UFN_16_0008</Version>
             <CustomerEdition>ED0004</CustomerEdition>
         </OmcCode>
         <OmcCode>
             <CustomerCode>UFU</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_UFU_16_0006</Version>
+            <Version>SAOMC_SM-S948B_OXM_UFU_16_0006</Version>
             <CustomerEdition>ED0002</CustomerEdition>
             <Packages>
                 <package name="com.movistar.mimovistar" />
@@ -931,17 +931,17 @@
         </OmcCode>
         <OmcCode>
             <CustomerCode>UPO</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_UPO_16_0008</Version>
+            <Version>SAOMC_SM-S948B_OXM_UPO_16_0008</Version>
             <CustomerEdition>ED0004</CustomerEdition>
         </OmcCode>
         <OmcCode>
             <CustomerCode>UYO</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_UYO_16_0006</Version>
+            <Version>SAOMC_SM-S948B_OXM_UYO_16_0006</Version>
             <CustomerEdition>ED0003</CustomerEdition>
         </OmcCode>
         <OmcCode>
             <CustomerCode>ZTA</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_ZTA_16_0006</Version>
+            <Version>SAOMC_SM-S948B_OXM_ZTA_16_0006</Version>
             <CustomerEdition>ED0003</CustomerEdition>
             <Packages>
                 <package name="br.com.netcombo.now" />
@@ -957,7 +957,7 @@
         </OmcCode>
         <OmcCode>
             <CustomerCode>ZTM</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_ZTM_16_0005</Version>
+            <Version>SAOMC_SM-S948B_OXM_ZTM_16_0005</Version>
             <CustomerEdition>ED0001</CustomerEdition>
             <Packages>
                 <package name="br.com.timbrasil.meutim" />
@@ -967,7 +967,7 @@
         </OmcCode>
         <OmcCode>
             <CustomerCode>ZTO</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_ZTO_16_0008</Version>
+            <Version>SAOMC_SM-S948B_OXM_ZTO_16_0008</Version>
             <CustomerEdition>ED0004</CustomerEdition>
             <Packages>
                 <package name="com.rsupport.rs.activity.rsupport.aas2" />
@@ -976,7 +976,7 @@
         </OmcCode>
         <OmcCode>
             <CustomerCode>ZVV</CustomerCode>
-            <Version>SAOMC_SM-S938B_OXM_ZVV_16_0009</Version>
+            <Version>SAOMC_SM-S948B_OXM_ZVV_16_0009</Version>
             <CustomerEdition>ED0004</CustomerEdition>
             <Packages>
                 <package name="com.amazon.mShop.android.shopping" />
