@@ -65,7 +65,7 @@ done
 
 echo "=========================================================="
 echo " Starting OneROM Zeta 9.5 Build for $TARGET"
-echo " Source Donor: Galaxy S26 Ultra Beta 3 (SM-S948B / S948BXXU7ZZLF)"
+echo " Source Donor: Galaxy S26 Ultra Beta 4 (SM-S948B / S948BXXU7ZZLF)"
 echo " Target Base: Exynos 9820 HALs / OneKernel"
 echo " Build Engine: OneROM Native"
 echo " Status: ${STATUS_ARGS[1]:-Public Beta}"

@@ -1,5 +1,13 @@
 # OneROM Changelog
 
+# 9.5.0.4 (Zeta)
+- Base & Firmware:
+  - Rebased onto Galaxy S26 Ultra One UI 9.5 Beta 4 donor firmware (`SM-S948B / S948BXXU7ZZLF`, Android 17 QPR2).
+  - Fixed CSC version reporting (`S948BOXM7ZZLF` / `SAOMC_SM-S948B`).
+- Boot & UI:
+  - Updated animated bootanimation with `OneROM` and `Powered by: DaManMikey`.
+  - Updated `FotaAgent` button to `Powered by DaManMikey` with a brief ROM info popup.
+
 # 9.5.0.3 (Zeta)
 - Base & Firmware:
   - Rebased onto Galaxy S26 Ultra One UI 9.5 Beta 3 donor firmware (`SM-S948B / S948BXXU7ZZLC`, Android 17 QPR2).

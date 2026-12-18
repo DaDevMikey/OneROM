@@ -1561,7 +1561,7 @@
 
     const-string v3, "ROM version"
 
-    const-string v4, "Zeta 9.5.0.3"
+    const-string v4, "Zeta 9.5.0.4"
 
     invoke-static/range {v0 .. v5}, Lcom/android/settings/OneROMHelper;->addPreference(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroidx/preference/Preference$OnPreferenceClickListener;)Landroidx/preference/Preference;
 
@@ -2571,7 +2571,7 @@
     move-result-object p0
 
     .line 655
-    const-string v0, "OneROM Zeta 9.5.0.3 (Android 17 QPR2)\nBuild: S948BXXU7ZZLF \u2022 Exynos 9820\nKernel: OneKernel-9.5 (Linux 4.14.356)\nKernelSU: 3.4.2 (uapi 5)\n\nChanges in Zeta 9.5.0.3:\n\u2022 Rebased onto S26 Ultra Beta 3 (S948BXXU7ZZLF)\n\u2022 Fixed MTP & USB gadget initialization\n\u2022 Fixed CoverAuto wake/sleep (hall.idc)\n\u2022 Restored Battery Health in Settings\n\u2022 Fixed About phone relative links & crash\n\u2022 Improved SurfaceFlinger animation pacing"
+    const-string v0, "OneROM Zeta 9.5.0.4 (Android 17 QPR2)\nBuild: S948BXXU7ZZLF \u2022 Exynos 9820\nKernel: OneKernel-9.5 (Linux 4.14.356)\nKernelSU: 3.4.2 (uapi 5)\n\nChanges in Zeta 9.5.0.4:\n\u2022 Rebased onto S26 Ultra Beta 4 (S948BXXU7ZZLF)\n\u2022 Fixed MTP & USB gadget initialization\n\u2022 Fixed CoverAuto wake/sleep (hall.idc)\n\u2022 Restored Battery Health in Settings\n\u2022 Fixed About phone relative links & crash\n\u2022 Improved SurfaceFlinger animation pacing"
 
     invoke-virtual {p0, v0}, Landroid/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
