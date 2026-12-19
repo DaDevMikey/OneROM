@@ -26,6 +26,13 @@ service s10-user-defaults /system/bin/sh /system/etc/s10-user-defaults.sh
 
 on property:sys.boot_completed=1
     start s10-user-defaults
+    write /sys/devices/system/cpu/cpufreq/policy0/scaling_governor performance
+    write /sys/devices/system/cpu/cpufreq/policy4/scaling_governor performance
+    write /sys/devices/system/cpu/cpufreq/policy6/scaling_governor performance
+    write /proc/sys/vm/swappiness 60
+    write /proc/sys/vm/vfs_cache_pressure 100
+    write /proc/sys/vm/dirty_background_ratio 5
+    write /proc/sys/vm/dirty_ratio 15
 
 on property:sys.onerom.bootanim.ready=1
     exec_background u:r:init:s0 root root -- /system/bin/sh -c "sleep 25; /system/bin/setprop service.bootanim.exit 1"

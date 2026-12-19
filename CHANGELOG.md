@@ -15,7 +15,8 @@
 - Display & UI:
   - Expanded Bixby key actions: Trigger mode (`Always`, `Screen on only`, `Unlocked only`), `Mute / Vibrate / Sound`, `Mute / Sound toggle`, `Modes and Routines`, and `Custom app` picker.
   - Upgraded animated bootanimation to **1080p (`1080x2280`)** with calm ArtisanROM-style layered silk waves, untouched neon `OneROM` logo, animated Galaxy AI sparkles, and `Powered by: DaManMikey`.
-  - Added optional **Boot progress line** (single-line fading stage ticker) and **Live boot log box** (LiveBoot-style monospace log overlay) toggles in OneROM Settings -> UI.
+  - Fixed **Quick Reboot** crash in OneROM Settings (`ctl.restart zygote` instead of unsupported `userspace` reboot).
+  - Allowlisted `MotionPhoto.apk` in `S10AppCodeOverrides`.
   - Made the **Beta build** warning banner clickable to display Known Beta Bugs.
   - Lowered `status_bar_camera_top_margin` and tightened cutout padding on `beyond1lte` and `beyond2lte`.
   - Added animated Galaxy AI sparkle inside the `OneROM` banner in Software information and OneROM Settings (`rom_logo_anim.webp`).
@@ -23,6 +24,7 @@
   - Removed Advanced reboot options from OneROM Settings -> Extra and Developer options from the OneROM Settings main screen.
 - Kernel & Connectivity:
   - Upgraded `OneKERNEL+-9.5` to Linux **`4.14.357` LTS** with **Multi-Gen LRU (MGLRU v13)** and `ocfs2`/`ima`/`inet_defrag` security fixes (kernel work credited to AaronB / `aaronthetechie1`).
+  - Set default CPU governor to **`performance`** (via kernel defconfig + `s10-user-defaults.rc`) along with `deadline` I/O scheduler, `fq_codel` qdisc, `CONFIG_F2FS_UNFAIR_RWSEM`, and VM tuning (`swappiness=60`, `dirty_background_ratio=5`, `dirty_ratio=15`).
   - Fixed Mobile Hotspot over Wi-Fi sharing on `beyond1lte` (`dnsmasq` pidfile + `netd` `posix_spawn` flags for Linux 4.14; untested on `beyond2lte`).
 - Build System:
   - Added Smart Build (`--smart-build` / `--keep-smart-build-files`) and automatic Debug/Beta/Unofficial build warnings in OneROM Settings.
@@ -31,6 +33,7 @@
   - Eye Comfort Shield still does not tint the display on Exynos 9820.
   - Built-in Screen Recording crashes after ~4s and saves a corrupted file (recordings under 4s report no data); `scrcpy` mirroring works.
   - Bluetooth A2DP media audio still routes through the phone speaker (waiting on S24 FE One UI 9.5 donor base).
+  - Customization Service (`com.samsung.android.rubin.app`) fails Runestone server authentication (empty certificate chain on unlocked bootloader).
 
 # 9.5.0.3 (Zeta)
 - Base & Firmware:

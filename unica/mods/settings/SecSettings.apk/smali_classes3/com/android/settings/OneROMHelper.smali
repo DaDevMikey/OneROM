@@ -1523,14 +1523,6 @@
 
     invoke-static/range {v0 .. v5}, Lcom/android/settings/OneROMHelper;->addSwitch(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)Landroidx/preference/SecSwitchPreference;
 
-    const-string v4, "Show subtle single-line startup hints (requires full reboot)"
-
-    const-string v2, "onerom_boot_progress"
-
-    const-string v3, "Boot progress line"
-
-    invoke-static/range {v0 .. v5}, Lcom/android/settings/OneROMHelper;->addSwitch(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)Landroidx/preference/SecSwitchPreference;
-
     return-void
 .end method
 
@@ -2811,7 +2803,7 @@
 
     move-result-object p0
 
-    const-string v0, "The following issues are known in OneROM Zeta 9.5.0.4 (Public Beta):\n\n\u2022 Bluetooth A2DP media audio: media still routes through the phone speaker (waiting on S24 FE One UI 9.5 donor base for cleaner audio offload handoff).\n\n\u2022 Eye Comfort Shield: still does not tint the display on Exynos 9820.\n\n\u2022 Built-in Screen Recording: crashes after ~4s and saves a corrupted video (under 4s reports no data). scrcpy mirroring works.\n\nNotes:\n\u2022 Mobile Hotspot over Wi-Fi sharing: fixed on Galaxy S10 (beyond1lte), untested on Galaxy S10+ (beyond2lte)."
+    const-string v0, "The following issues are known in OneROM Zeta 9.5.0.4 (Public Beta):\n\n\u2022 Bluetooth A2DP media audio: media still routes through the phone speaker (waiting on S24 FE One UI 9.5 donor base for cleaner audio offload handoff).\n\n\u2022 Eye Comfort Shield: still does not tint the display on Exynos 9820.\n\n\u2022 Built-in Screen Recording: crashes after ~4s and saves a corrupted video (under 4s reports no data). scrcpy mirroring works.\n\n\u2022 Customization Service: fails Runestone authentication (empty certificate chain on unlocked bootloader).\n\nNotes:\n\u2022 Mobile Hotspot over Wi-Fi sharing: fixed on Galaxy S10 (beyond1lte), untested on Galaxy S10+ (beyond2lte)."
 
     invoke-virtual {p0, v0}, Landroid/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
@@ -2852,7 +2844,7 @@
     move-result-object p0
 
     .line 655
-    const-string v0, "OneROM Zeta 9.5.0.4 (Android 17 QPR2)\nBuild: S948BXXU7ZZLF \u2022 Exynos 9820\nKernel: OneKERNEL+-9.5 (Linux 4.14.357, MGLRU v13)\nKernelSU-Next: 3.4.2 (uapi 5)\n\nChanges in Zeta 9.5.0.4 (Beta 4):\n\u2022 Rebased onto S26 Ultra Beta 4 (S948BXXU7ZZLF)\n\u2022 Fixed CSC version reporting (S948BOXM7ZZLF)\n\u2022 Upgraded OneKERNEL+-9.5 to Linux 4.14.357 LTS + MGLRU v13 + ocfs2/ima/inet_defrag security fixes\n\u2022 Fixed Mobile Hotspot over Wi-Fi sharing on beyond1lte (untested on beyond2lte)\n\u2022 Disabled uffd GC to fix random HeapTaskDaemon crashes\n\u2022 Disabled HWC VDS (fixes scrcpy & screenshot crashes)\n\u2022 Applied skiaglthreaded, FUSE passthrough & traced=0\n\u2022 Switched pm.dexopt to speed-profile / shared=speed\n\u2022 Expanded Bixby key actions: Trigger mode, Mute/Vibrate/Sound, Mute/Sound toggle, Modes & Routines, and Custom app picker\n\u2022 Upgraded bootanimation to 1080p calm ArtisanROM-style waves with optional Boot progress line & Live boot log box toggles\n\u2022 Clickable Beta build warning opens Known Beta Bugs popup\n\u2022 Adjusted status bar cutout padding & animated OneROM banners\n\u2022 Added Smart Build & updated FotaAgent popup"
+    const-string v0, "OneROM Zeta 9.5.0.4 (Android 17 QPR2)\nBuild: S948BXXU7ZZLF \u2022 Exynos 9820\nKernel: OneKERNEL+-9.5 (Linux 4.14.357, MGLRU v13, perf gov)\nKernelSU-Next: 3.4.2 (uapi 5)\n\nChanges in Zeta 9.5.0.4 (Beta 4):\n\u2022 Rebased onto S26 Ultra Beta 4 (S948BXXU7ZZLF)\n\u2022 Fixed CSC version reporting (S948BOXM7ZZLF)\n\u2022 Upgraded OneKERNEL+-9.5 to Linux 4.14.357 LTS + MGLRU v13 + ocfs2/ima/inet_defrag security fixes\n\u2022 Set default CPU governor to performance + deadline/fq_codel/f2fs_unfair_rwsem tuning\n\u2022 Fixed Mobile Hotspot over Wi-Fi sharing on beyond1lte (untested on beyond2lte)\n\u2022 Disabled uffd GC to fix random HeapTaskDaemon crashes\n\u2022 Disabled HWC VDS (fixes scrcpy & screenshot crashes)\n\u2022 Applied skiaglthreaded, FUSE passthrough & traced=0\n\u2022 Switched pm.dexopt to speed-profile / shared=speed\n\u2022 Allowlisted MotionPhoto.apk in S10AppCodeOverrides\n\u2022 Expanded Bixby key actions: Trigger mode, Mute/Vibrate/Sound, Mute/Sound toggle, Modes & Routines, and Custom app picker\n\u2022 Fixed Quick Reboot crash (ctl.restart zygote)\n\u2022 Upgraded bootanimation to 1080p calm ArtisanROM-style waves\n\u2022 Clickable Beta build warning opens Known Beta Bugs popup\n\u2022 Adjusted status bar cutout padding & animated OneROM banners\n\u2022 Added Smart Build & updated FotaAgent popup"
 
     invoke-virtual {p0, v0}, Landroid/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
