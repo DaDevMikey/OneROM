@@ -2650,7 +2650,7 @@
 
     move-result-object p0
 
-    const-string v0, "The following issues are known in OneROM Zeta 9.5.0.4 (Public Beta):\n\n\u2022 Bluetooth A2DP media audio: media still routes through the phone speaker (waiting on S24 FE One UI 9.5 donor base for cleaner audio offload handoff).\n\n\u2022 Mobile Hotspot over Wi-Fi sharing: works on mobile data, but fails when sharing Wi-Fi.\n\n\u2022 Built-in Screen Recording: crashes after ~4s and saves a corrupted video (under 4s reports no data). scrcpy mirroring works."
+    const-string v0, "The following issues are known in OneROM Zeta 9.5.0.4 (Public Beta):\n\n\u2022 Bluetooth A2DP media audio: media still routes through the phone speaker (waiting on S24 FE One UI 9.5 donor base for cleaner audio offload handoff).\n\n\u2022 Built-in Screen Recording: crashes after ~4s and saves a corrupted video (under 4s reports no data). scrcpy mirroring works.\n\nNotes:\n\u2022 Mobile Hotspot over Wi-Fi sharing: fixed on Galaxy S10 (beyond1lte), untested on Galaxy S10+ (beyond2lte)."
 
     invoke-virtual {p0, v0}, Landroid/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
