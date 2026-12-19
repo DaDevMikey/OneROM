@@ -2,16 +2,14 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 LOG=/data/local/tmp/onerom_boot_stage.log
 
-# Bind-mount the selected 1080p bootanimation overlay BEFORE BootAnimation loads
+# Bind-mount the subtle single-line startup hint animation before BootAnimation loads
 if ! grep -q "bootsamsungloop.webp" /proc/mounts 2>/dev/null; then
-    if [ "$(getprop persist.sys.onerom.boot_log_box)" = "1" ]; then
-        /system/bin/mount -o bind /system/media/bootsamsungloop_logbox.webp /system/media/bootsamsungloop.webp 2>/dev/null || true
-    elif [ "$(getprop persist.sys.onerom.boot_progress)" = "1" ]; then
+    if [ "$(getprop persist.sys.onerom.boot_progress)" = "1" ]; then
         /system/bin/mount -o bind /system/media/bootsamsungloop_progress.webp /system/media/bootsamsungloop.webp 2>/dev/null || true
     fi
 fi
 
-# Record real live boot milestones
+# Record real live boot milestones to /data/local/tmp/onerom_boot_stage.log
 rm -f "$LOG" 2>/dev/null || true
 echo "[boot] Starting kernel & HAL services..." >> "$LOG" 2>/dev/null || true
 while [ "$(getprop sys.boot_completed)" != "1" ]; do

@@ -1523,19 +1523,11 @@
 
     invoke-static/range {v0 .. v5}, Lcom/android/settings/OneROMHelper;->addSwitch(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)Landroidx/preference/SecSwitchPreference;
 
-    const-string v4, "Show single-line boot stage progress on startup screen"
+    const-string v4, "Show subtle single-line startup hints (requires full reboot)"
 
     const-string v2, "onerom_boot_progress"
 
     const-string v3, "Boot progress line"
-
-    invoke-static/range {v0 .. v5}, Lcom/android/settings/OneROMHelper;->addSwitch(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)Landroidx/preference/SecSwitchPreference;
-
-    const-string v4, "Show larger LiveBoot-style log box during startup"
-
-    const-string v2, "onerom_boot_log_box"
-
-    const-string v3, "Live boot log box"
 
     invoke-static/range {v0 .. v5}, Lcom/android/settings/OneROMHelper;->addSwitch(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)Landroidx/preference/SecSwitchPreference;
 

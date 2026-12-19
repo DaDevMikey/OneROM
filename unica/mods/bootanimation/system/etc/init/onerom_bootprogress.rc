@@ -2,9 +2,6 @@
 on property:persist.sys.onerom.boot_progress=1
     start onerom_bootlog
 
-on property:persist.sys.onerom.boot_log_box=1
-    start onerom_bootlog
-
 service onerom_bootlog /system/bin/sh /system/bin/onerom_bootprogress.sh
     class core
     user root
