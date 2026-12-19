@@ -69,6 +69,8 @@
 
     move-result-object p1
 
+    if-eqz p1, :cond_5
+
     invoke-virtual {p1}, Lcom/android/systemui/wallpaper/tilt/SequentialAnimator;->isRunning()Z
 
     move-result p1

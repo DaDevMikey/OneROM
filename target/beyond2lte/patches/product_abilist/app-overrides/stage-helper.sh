@@ -7,7 +7,13 @@ temporary="$(mktemp -d)"
 trap 'rm -rf "$temporary"' EXIT
 d8="${D8:-$(command -v d8 || true)}"
 if [[ ! -x "$d8" ]]; then
-    d8="$(dirname "$(readlink -f "$(command -v apksigner)")")/d8"
+    apksigner_path="$(command -v apksigner || true)"
+    if [[ -n "$apksigner_path" ]]; then
+        d8="$(dirname "$(readlink -f "$apksigner_path")")/d8"
+    fi
+fi
+if [[ ! -x "$d8" ]]; then
+    d8="$(ls -1v "${ANDROID_HOME:-$HOME/Android/Sdk}"/build-tools/*/d8 /home/*/Android/Sdk/build-tools/*/d8 2>/dev/null | tail -n 1 || true)"
 fi
 if [[ ! -x "$d8" ]]; then
     printf 'Android build-tools d8 is required for signed-app code overrides\n' >&2
