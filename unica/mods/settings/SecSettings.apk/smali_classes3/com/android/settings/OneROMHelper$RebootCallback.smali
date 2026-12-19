@@ -44,8 +44,17 @@
     invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
     move-result v0
     if-eqz v0, :cond_quick
+    :try_start_qr
+    const-string v0, "ctl.restart"
+    const-string v1, "zygote"
+    invoke-static {v0, v1}, Landroid/os/SemSystemProperties;->set(Ljava/lang/String;Ljava/lang/String;)V
+    :try_end_qr
+    .catch Ljava/lang/Throwable; {:try_start_qr .. :try_end_qr} :catch_qr
+    return-void
+
+    :catch_qr
     iget-object p0, p0, Lcom/android/settings/OneROMHelper$RebootCallback;->val$context:Landroid/content/Context;
-    const-string v0, "userspace"
+    const/4 v0, 0x0
     invoke-static {p0, v0}, Lcom/android/settings/OneROMHelper;->-$$Nest$smrebootDevice(Landroid/content/Context;Ljava/lang/String;)V
     return-void
 

@@ -1,9 +1,9 @@
-on post-fs-data && property:persist.sys.onerom.boot_progress=1
-    mount none /system/media/bootsamsungloop_progress.webp /system/media/bootsamsungloop.webp bind rec
+on property:persist.sys.onerom.boot_progress=1
+    exec u:r:init:s0 root root -- /system/bin/sh -c "if [ \"$(getprop persist.sys.onerom.boot_log_box)\" != \"1\" ]; then /system/bin/mount -o bind /system/media/bootsamsungloop_progress.webp /system/media/bootsamsungloop.webp; fi"
     start onerom_bootlog
 
-on post-fs-data && property:persist.sys.onerom.boot_log_box=1
-    mount none /system/media/bootsamsungloop_logbox.webp /system/media/bootsamsungloop.webp bind rec
+on property:persist.sys.onerom.boot_log_box=1
+    exec u:r:init:s0 root root -- /system/bin/mount -o bind /system/media/bootsamsungloop_logbox.webp /system/media/bootsamsungloop.webp
     start onerom_bootlog
 
 service onerom_bootlog /system/bin/sh /system/bin/onerom_bootprogress.sh
