@@ -211,9 +211,11 @@
 
     const-string v3, "Beta build"
 
-    const-string v4, "This is a beta build and may contain bugs."
+    const-string v4, "This is a beta build and may contain bugs. Tap to view known bugs."
 
-    const/4 v5, 0x0
+    new-instance v5, Lcom/android/settings/OneROMHelper$BetaBugsClickListener;
+
+    invoke-direct {v5, p1}, Lcom/android/settings/OneROMHelper$BetaBugsClickListener;-><init>(Landroid/content/Context;)V
 
     move-object v0, p0
 
@@ -2627,6 +2629,43 @@
     invoke-static/range {v1 .. v6}, Lcom/android/settings/OneROMHelper;->addPreference(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroidx/preference/Preference$OnPreferenceClickListener;)Landroidx/preference/Preference;
 
     .line 649
+    return-void
+.end method
+
+.method public static showBetaKnownBugs(Landroid/content/Context;)V
+    .registers 3
+
+    if-nez p0, :cond_ok
+
+    return-void
+
+    :cond_ok
+    new-instance v0, Landroid/app/AlertDialog$Builder;
+
+    invoke-direct {v0, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
+
+    const-string p0, "Known Beta Bugs (9.5.0.4)"
+
+    invoke-virtual {v0, p0}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
+
+    move-result-object p0
+
+    const-string v0, "The following issues are known in OneROM Zeta 9.5.0.4 (Public Beta):\n\n\u2022 Bluetooth A2DP media audio: media still routes through the phone speaker (waiting on S24 FE One UI 9.5 donor base for cleaner audio offload handoff).\n\n\u2022 Mobile Hotspot over Wi-Fi sharing: works on mobile data, but fails when sharing Wi-Fi.\n\n\u2022 Built-in Screen Recording: crashes after ~4s and saves a corrupted video (under 4s reports no data). scrcpy mirroring works."
+
+    invoke-virtual {p0, v0}, Landroid/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
+
+    move-result-object p0
+
+    const-string v0, "Close"
+
+    const/4 v1, 0x0
+
+    invoke-virtual {p0, v0, v1}, Landroid/app/AlertDialog$Builder;->setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
+
     return-void
 .end method
 
