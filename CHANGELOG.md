@@ -13,17 +13,24 @@
   - Disabled background Perfetto tracing (`persist.traced.enable=0`, `persist.traced_perf.enable=0`).
   - Switched `pm.dexopt` defaults to `speed-profile` (`shared=speed`).
 - Display & UI:
-  - Fixed Eye Comfort Shield availability (`config_nightDisplayAvailable=true` and cleared donor Qualcomm `SEC_FLOATING_FEATURE_LCD_CONFIG_HW_MDNIE=QC` flag).
-  - Lowered `status_bar_camera_top_margin` on `beyond1lte` (`2.65mm`) and `beyond2lte` (`44px`) to align the battery pill better with the camera cutout.
-  - Updated animated bootanimation with the untouched neon `OneROM` logo, animated Galaxy AI sparkles, bottom wave animation, and `Powered by: DaManMikey` (optimized to `720x1520` @ `30ms`).
+  - Expanded Bixby key actions: Trigger mode (`Always`, `Screen on only`, `Unlocked only`), `Mute / Vibrate / Sound`, `Mute / Sound toggle`, `Modes and Routines`, and `Custom app` picker.
+  - Upgraded animated bootanimation to **1080p (`1080x2280`)** with calm ArtisanROM-style layered silk waves, untouched neon `OneROM` logo, animated Galaxy AI sparkles, and `Powered by: DaManMikey`.
+  - Added optional **Boot progress line** (single-line fading stage ticker) and **Live boot log box** (LiveBoot-style monospace log overlay) toggles in OneROM Settings -> UI.
+  - Made the **Beta build** warning banner clickable to display Known Beta Bugs.
+  - Lowered `status_bar_camera_top_margin` and tightened cutout padding on `beyond1lte` and `beyond2lte`.
   - Added animated Galaxy AI sparkle inside the `OneROM` banner in Software information and OneROM Settings (`rom_logo_anim.webp`).
   - Updated `FotaAgent` button to `Powered by DaManMikey` with a brief ROM info popup.
   - Removed Advanced reboot options from OneROM Settings -> Extra and Developer options from the OneROM Settings main screen.
+- Kernel & Connectivity:
+  - Upgraded `OneKERNEL+-9.5` to Linux **`4.14.357` LTS** with **Multi-Gen LRU (MGLRU v13)** and `ocfs2`/`ima`/`inet_defrag` security fixes (kernel work credited to AaronB / `aaronthetechie1`).
+  - Fixed Mobile Hotspot over Wi-Fi sharing on `beyond1lte` (`dnsmasq` pidfile + `netd` `posix_spawn` flags for Linux 4.14; untested on `beyond2lte`).
 - Build System:
   - Added Smart Build (`--smart-build` / `--keep-smart-build-files`) and automatic Debug/Beta/Unofficial build warnings in OneROM Settings.
+  - Added `d8` Android SDK build-tools fallback and `WallpaperTilt` null guard.
 - Known Issues / In Progress:
-  - Built-in Screen Recording crashes after ~4s and saves a corrupted file (recordings under 4s report no data).
-  - Mobile Hotspot and Bluetooth A2DP media audio remain under investigation.
+  - Eye Comfort Shield still does not tint the display on Exynos 9820.
+  - Built-in Screen Recording crashes after ~4s and saves a corrupted file (recordings under 4s report no data); `scrcpy` mirroring works.
+  - Bluetooth A2DP media audio still routes through the phone speaker (waiting on S24 FE One UI 9.5 donor base).
 
 # 9.5.0.3 (Zeta)
 - Base & Firmware:

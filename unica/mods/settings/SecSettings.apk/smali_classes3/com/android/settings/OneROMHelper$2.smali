@@ -87,7 +87,7 @@
 
     move-result p2
 
-    if-eqz p2, :cond_check_vk_key
+    if-eqz p2, :cond_check_boot_logbox
 
     if-eqz p1, :set_bp_off
 
@@ -99,9 +99,42 @@
     const-string p2, "0"
 
     :apply_bp_prop
-    const-string v0, "persist.onerom.boot_progress"
+    :try_start_bp
+    const-string v0, "persist.sys.onerom.boot_progress"
 
     invoke-static {v0, p2}, Landroid/os/SemSystemProperties;->set(Ljava/lang/String;Ljava/lang/String;)V
+    :try_end_bp
+    .catch Ljava/lang/Throwable; {:try_start_bp .. :try_end_bp} :cond_done
+
+    goto :cond_done
+
+    :cond_check_boot_logbox
+    const-string p2, "onerom_boot_log_box"
+
+    iget-object v0, p0, Lcom/android/settings/OneROMHelper$2;->val$key:Ljava/lang/String;
+
+    invoke-virtual {p2, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p2
+
+    if-eqz p2, :cond_check_vk_key
+
+    if-eqz p1, :set_blb_off
+
+    const-string p2, "1"
+
+    goto :apply_blb_prop
+
+    :set_blb_off
+    const-string p2, "0"
+
+    :apply_blb_prop
+    :try_start_blb
+    const-string v0, "persist.sys.onerom.boot_log_box"
+
+    invoke-static {v0, p2}, Landroid/os/SemSystemProperties;->set(Ljava/lang/String;Ljava/lang/String;)V
+    :try_end_blb
+    .catch Ljava/lang/Throwable; {:try_start_blb .. :try_end_blb} :cond_done
 
     goto :cond_done
 
