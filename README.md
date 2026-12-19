@@ -237,8 +237,7 @@ file.
 - **ArtisanROM**: For the Exynos 9820 kernel lineage and vendor bringup reference.
 - **Rodrigo Brown / @rodrigonbrown-rgb**: For stellarRom, Galaxy S10+ (`beyond2lte`) bringup patches, dual front camera punch-hole assets, and Exynos 9820 platform optimizations.
 - **KernelSU Next Team**: For modern root support on Android 17.
-- **AaronB (`aaronthetechie1`)**: For the updated KernelSU integration,
-  wallpaper tilt effect, and help with the face-unlock port.
+- **AaronB (`aaronthetechie1`)**: For the kernel fork, KernelSU-Next legacy integration, and Exynos 9820 kernel work.
 - **Joshua Malava**: For the original Note10 One UI 9.5 app adapted for S10.
 - **OneROM Contributors & @DaDevMikey**: For the OneROM port, patches, and native One UI 9 adaptation.
 
