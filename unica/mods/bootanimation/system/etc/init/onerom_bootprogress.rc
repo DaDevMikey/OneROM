@@ -1,0 +1,10 @@
+on post-fs-data && property:persist.onerom.boot_progress=1
+    mount none /system/media/bootsamsungloop_progress.webp /system/media/bootsamsungloop.webp bind rec
+    start onerom_bootlog
+
+service onerom_bootlog /system/bin/sh /system/bin/onerom_bootprogress.sh
+    class late_start
+    user root
+    group root log
+    oneshot
+    disabled

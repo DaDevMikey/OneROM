@@ -70,11 +70,38 @@
 
     move-result p2
 
-    if-eqz p2, :cond_check_vk_key
+    if-eqz p2, :cond_check_boot_prog
 
     iget-object p2, p0, Lcom/android/settings/OneROMHelper$2;->val$context:Landroid/content/Context;
 
     invoke-static {p2, p1}, Lcom/android/settings/OneROMExtras;->onHeadlinePillToggled(Landroid/content/Context;Z)V
+
+    goto :cond_done
+
+    :cond_check_boot_prog
+    const-string p2, "onerom_boot_progress"
+
+    iget-object v0, p0, Lcom/android/settings/OneROMHelper$2;->val$key:Ljava/lang/String;
+
+    invoke-virtual {p2, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p2
+
+    if-eqz p2, :cond_check_vk_key
+
+    if-eqz p1, :set_bp_off
+
+    const-string p2, "1"
+
+    goto :apply_bp_prop
+
+    :set_bp_off
+    const-string p2, "0"
+
+    :apply_bp_prop
+    const-string v0, "persist.onerom.boot_progress"
+
+    invoke-static {v0, p2}, Landroid/os/SemSystemProperties;->set(Ljava/lang/String;Ljava/lang/String;)V
 
     goto :cond_done
 

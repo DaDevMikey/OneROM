@@ -45,6 +45,25 @@
 .method public onValue(Ljava/lang/String;)V
     .registers 5
 
+    const-string v0, "Custom app"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_save
+
+    iget-object v0, p0, Lcom/android/settings/OneROMHelper$29$1;->val$context:Landroid/content/Context;
+
+    iget-object v1, p0, Lcom/android/settings/OneROMHelper$29$1;->val$key:Ljava/lang/String;
+
+    iget-object v2, p0, Lcom/android/settings/OneROMHelper$29$1;->val$preference:Landroidx/preference/Preference;
+
+    invoke-static {v0, v1, v2}, Lcom/android/settings/OneROMHelper;->showBixbyAppPicker(Landroid/content/Context;Ljava/lang/String;Landroidx/preference/Preference;)V
+
+    return-void
+
+    :cond_save
     iget-object v0, p0, Lcom/android/settings/OneROMHelper$29$1;->val$context:Landroid/content/Context;
 
     invoke-virtual {v0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
