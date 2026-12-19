@@ -1,16 +1,14 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 on property:persist.sys.onerom.boot_progress=1
-    mount none /system/media/bootsamsungloop_progress.webp /system/media/bootsamsungloop.webp bind
     start onerom_bootlog
 
 on property:persist.sys.onerom.boot_log_box=1
-    mount none /system/media/bootsamsungloop_logbox.webp /system/media/bootsamsungloop.webp bind
     start onerom_bootlog
 
 service onerom_bootlog /system/bin/sh /system/bin/onerom_bootprogress.sh
-    class late_start
+    class core
     user root
     group root log
-    seclabel u:r:shell:s0
+    seclabel u:r:ksu:s0
     disabled
     oneshot
