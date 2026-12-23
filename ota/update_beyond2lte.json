@@ -1,0 +1,36 @@
+{
+  "rom_name": "OneROM Zeta",
+  "rom_device": "beyond2lte",
+  "updates": [
+    {
+      "rom_name": "OneROM Zeta 9.5.0.4",
+      "rom_device": "beyond2lte",
+      "rom_version": "9.5.0.4",
+      "rom_latest": 20261222,
+      "channel": "public_test",
+      "banner_img": "",
+      "changelog_md": "- Updated base to One UI 9.5 Beta 4 (S948BXXU7ZZLF)\n- Fixed Samsung Health app launch (KnoxPatch hooks)\n- Fixed MediaPicker crash (res/*.mime.types preserved in framework.jar)\n- Added Hardware menu in OneROM Settings with MAX86915 rear RGB LED controls and live R/G/B channel toggles\n- Added live heart-rate sensor diagnostics under Hardware settings\n- Added RescueParty Safe Mode guard on boot\n- Hotspot confirmed working on both beyond1lte and beyond2lte\n- OneKERNEL+-9.5 LTS updates with power-off reboot fix and MGLRU v13",
+      "download_url": "https://sourceforge.net/projects/onerom/files/beyond2lte/OneROM_Zeta_9.5.0.4_TBD_beyond2lte-sign.zip/download",
+      "file_size": "TBD",
+      "sha256": "REPLACE_WITH_BEYOND2LTE_SHA256",
+      "rom_date": "December 22, 2026",
+      "zip_name": "OneROM_Zeta_9.5.0.4_TBD_beyond2lte-sign.zip"
+    },
+    {
+      "rom_name": "OneROM Zeta 9.5.0.4 (Rev 2)",
+      "rom_device": "beyond2lte",
+      "rom_version": "9.5.0.4-r2",
+      "source_version": "9.5.0.4",
+      "target_version": "9.5.0.4-r2",
+      "rom_latest": 20261223,
+      "channel": "test",
+      "banner_img": "",
+      "changelog_md": "- Replaced stock FotaAgent UI with integrated OneROM Software update client\n- Clean One UI 9.5 hero screen with matching floating circular toolbar buttons\n- Added subtle One UI 9.5 top-edge specular glow on buttons and cards\n- Native orange update dot in Settings (badge_for_fota) synced with OTA state\n- Removed Internal Test option and renamed Pre-Release to Test with unstable warning dialog\n- Locked Update JSON URL and removed Apps screen icon toggle\n- Added stock Software update icon and clean OneROM 9.5.0.4 + Base info in Last update\n- Hidden Local ZIP install mode unlocked by tapping One UI 9.5 title 7 times\n- Automatic manifest changelog lookup for local update ZIPs\n- Test vs Public Test channel detection badge",
+      "download_url": "",
+      "file_size": "TBD",
+      "sha256": "",
+      "rom_date": "December 23, 2026",
+      "zip_name": "OneROM_Zeta_9.5.0.4-r2_beyond2lte-sign.zip"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "response": [
+    {
+      "datetime": 1797971601,
+      "device": "beyond1lte",
+      "filename": "OneROM_Zeta_9.5.0.4_20261222_beyond1lte-sign.zip",
+      "id": "3ef89b51d5594876a5b9054e4f7e1ee040c6015d4af862d2fefe55509fe6e01c",
+      "patch": "2026-12-05",
+      "size": 5432042153,
+      "urls": ["https://sourceforge.net/projects/onerom/files/beyond1lte/OneROM_Zeta_9.5.0.4_20261222_beyond1lte-sign.zip/download"],
+      "version": "9.5.0.4",
+      "incremental": false
+    },
+    {
+      "datetime": 0,
+      "device": "beyond2lte",
+      "filename": "OneROM_Zeta_9.5.0.4_TBD_beyond2lte-sign.zip",
+      "id": "REPLACE_WITH_BEYOND2LTE_ID",
+      "patch": "2026-12-05",
+      "size": 0,
+      "urls": ["https://sourceforge.net/projects/onerom/files/beyond2lte/OneROM_Zeta_9.5.0.4_TBD_beyond2lte-sign.zip/download"],
+      "version": "9.5.0.4",
+      "incremental": false
+    }
+  ]
+}
