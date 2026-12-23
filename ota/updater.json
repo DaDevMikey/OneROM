@@ -1,7 +1,7 @@
 {
-  "versionCode": 67,
-  "versionName": "1.0.66",
-  "downloadUrl": "https://raw.githubusercontent.com/DaDevMikey/OneROM/seventeenqpr2/ota/test/OneROMUpdater-1.0.66.apk",
-  "sha256": "6d3e46affe4758007a5d6f900030f29fdfefd4b7cf246abad1188c47814ab165",
-  "changelog": "- Fixed button not switching to Cancel after connecting\n- Added Pause / Resume download support (HTTP Range resume)\n- Bumped Software update client to 1.0.66"
+  "versionCode": 68,
+  "versionName": "1.0.67",
+  "downloadUrl": "https://raw.githubusercontent.com/DaDevMikey/OneROM/seventeenqpr2/ota/test/OneROMUpdater-1.0.67.apk",
+  "sha256": "56058e646975b456476c177753adf24af90cf7c42d52dcccaf763104645710d4",
+  "changelog": "- Added live download speed (MB/s) and ETA countdown in UI and notification\n- Fixed Pause preserving partial .part download file for clean resume\n- Added stability guards for wakeLock, wifiLock, and cancellation\n- Bumped Software update client to 1.0.67"
 }
