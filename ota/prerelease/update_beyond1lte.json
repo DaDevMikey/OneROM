@@ -3,20 +3,20 @@
   "rom_device": "beyond1lte",
   "updates": [
     {
-      "rom_name": "OneROM Zeta 9.5.0.4 (OTA Test)",
+      "rom_name": "OneROM Zeta 9.5.0.4 (Rev 2)",
       "rom_device": "beyond1lte",
-      "rom_version": "9.5.0.4-test",
+      "rom_version": "9.5.0.4-r2",
       "source_version": "9.5.0.4",
-      "target_version": "9.5.0.4-test",
+      "target_version": "9.5.0.4-r2",
       "rom_latest": 20261223,
       "channel": "test",
       "banner_img": "",
-      "changelog_md": "- Safe end-to-end OTA test package (879 bytes)\n- Verifies Test channel discovery, download, SHA-256 check, orange dot sync, and TWRP openrecoveryscript trigger\n- Makes ZERO changes to any partition on your device",
-      "download_url": "https://raw.githubusercontent.com/DaDevMikey/OneROM/seventeenqpr2/ota/test/OneROM_Zeta_9.5.0.4-9.5.0.4-test.zip",
-      "file_size": "1 KB",
-      "sha256": "a62c054ae910ff73d0a0b8a9b95c543d855130921b096c802e3c1f577cfe0d3b",
+      "changelog_md": "- Replaced stock FotaAgent UI with integrated OneROM Software update client (1.0.65)\n- Clean One UI 9.5 hero screen with matching floating circular toolbar buttons\n- Crisp One UI 9.5 top-edge light reflection on buttons, cards, and popup menus\n- Native orange update dot in Settings (badge_for_fota) with automatic WRITE_SETTINGS grant\n- Automatic KernelSU-Next root access for OneROM Updates on boot\n- Removed Internal Test option and renamed Pre-Release to Test with unstable warning dialog\n- Locked Update JSON URL and removed Apps screen icon toggle\n- Stock Software update icon and clean OneROM 9.5.0.4 + Base info in Last update\n- Hidden Local ZIP install mode unlocked by tapping One UI 9.5 title 7 times or enabling Debug mode\n- Automatic manifest changelog lookup for local update ZIPs and Last update\n- Connecting loading state on Download button and clean post-install state reset\n- Updater app self-updates via the About page",
+      "download_url": "https://sourceforge.net/projects/onerom/files/beyond1lte/test/OneROM_Zeta_9.5.0.4_20261223-1_beyond1lte-sign.zip/download",
+      "file_size": "5.1 GB",
+      "sha256": "6a3e2f89c22aa615e8a7de3ac96309af195d90d15163ec8b2bbf0e0619fb5dd8",
       "rom_date": "December 23, 2026",
-      "zip_name": "OneROM_Zeta_9.5.0.4-9.5.0.4-test.zip"
+      "zip_name": "OneROM_Zeta_9.5.0.4_20261223-1_beyond1lte-sign.zip"
     }
   ]
 }
