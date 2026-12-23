@@ -1,7 +1,7 @@
 {
-  "versionCode": 65,
-  "versionName": "1.0.64",
-  "downloadUrl": "",
-  "sha256": "",
-  "changelog": "OneROM Software update client with One UI 9.5 styling"
+  "versionCode": 66,
+  "versionName": "1.0.65",
+  "downloadUrl": "https://raw.githubusercontent.com/DaDevMikey/OneROM/seventeenqpr2/ota/test/OneROMUpdater-1.0.65.apk",
+  "sha256": "dbbe682ff4b47b215da633f5b97dda6899780cd25fd0259656634614f887a8cc",
+  "changelog": "- Fixed post-install screen reset after recovery flash\n- Added connecting loading state on Download button\n- Added install unknown apps permission check for non-root self-updates\n- Bumped Software update client to 1.0.65"
 }
