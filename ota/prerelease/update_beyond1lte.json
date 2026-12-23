@@ -1,0 +1,22 @@
+{
+  "rom_name": "OneROM Zeta",
+  "rom_device": "beyond1lte",
+  "updates": [
+    {
+      "rom_name": "OneROM Zeta 9.5.0.4 (OTA Test)",
+      "rom_device": "beyond1lte",
+      "rom_version": "9.5.0.4-test",
+      "source_version": "9.5.0.4",
+      "target_version": "9.5.0.4-test",
+      "rom_latest": 20261223,
+      "channel": "test",
+      "banner_img": "",
+      "changelog_md": "- Safe end-to-end OTA test package (879 bytes)\n- Verifies Test channel discovery, download, SHA-256 check, orange dot sync, and TWRP openrecoveryscript trigger\n- Makes ZERO changes to any partition on your device",
+      "download_url": "https://raw.githubusercontent.com/DaDevMikey/OneROM/seventeenqpr2/ota/test/OneROM_Zeta_9.5.0.4-9.5.0.4-test.zip",
+      "file_size": "1 KB",
+      "sha256": "a62c054ae910ff73d0a0b8a9b95c543d855130921b096c802e3c1f577cfe0d3b",
+      "rom_date": "December 23, 2026",
+      "zip_name": "OneROM_Zeta_9.5.0.4-9.5.0.4-test.zip"
+    }
+  ]
+}
