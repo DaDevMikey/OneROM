@@ -11,10 +11,10 @@
       "rom_latest": 20261223,
       "channel": "test",
       "banner_img": "",
-      "changelog_md": "- Updated ROM version/build number to 9.5.0.4-r2\n- Replaced stock FotaAgent UI with integrated OneROM Software update client (1.0.67)\n- Live download speed (MB/s), ETA countdown, and Pause / Resume support\n- Clean One UI 9.5 hero screen with matching floating circular toolbar buttons\n- Crisp One UI 9.5 top-edge light reflection on buttons, cards, and popup menus\n- Native orange update dot in Settings (badge_for_fota) with automatic WRITE_SETTINGS grant\n- Automatic KernelSU-Next root access for OneROM Updates on boot\n- Removed Internal Test option and renamed Pre-Release to Test with unstable warning dialog\n- Locked Update JSON URL and removed Apps screen icon toggle\n- Hidden Local ZIP install mode unlocked by tapping One UI 9.5 title 7 times or enabling Debug mode\n- Automatic manifest changelog lookup for local update ZIPs and Last update\n- Updater app self-updates via the About page",
+      "changelog_md": "- Updated ROM version/build number to 9.5.0.4-r2\n- Fixed TWRP flashing hang caused by system.new.dat.br exceeding 4 GiB (brotli quality 8 + build-time size guard)\n- Replaced stock FotaAgent UI with integrated OneROM Software update client (1.0.67)\n- Live download speed (MB/s), ETA countdown, and Pause / Resume support\n- Clean One UI 9.5 hero screen with matching floating circular toolbar buttons\n- Crisp One UI 9.5 top-edge light reflection on buttons, cards, and popup menus\n- Native orange update dot in Settings (badge_for_fota) with automatic WRITE_SETTINGS grant\n- Automatic KernelSU-Next root access for OneROM Updates on boot\n- Removed Internal Test option and renamed Pre-Release to Test with unstable warning dialog\n- Locked Update JSON URL and removed Apps screen icon toggle\n- Hidden Local ZIP install mode unlocked by tapping One UI 9.5 title 7 times or enabling Debug mode\n- Automatic manifest changelog lookup for local update ZIPs and Last update\n- Updater app self-updates via the About page",
       "download_url": "https://sourceforge.net/projects/onerom/files/beyond1lte/test/OneROM_Zeta_9.5.0.4-r2_20261223_beyond1lte-sign.zip/download",
-      "file_size": "5.1 GB",
-      "sha256": "04c6abd94b1bb2d9ce451f0e066353248321dcb8fdf6cfcb69f5fa7ddcbd6b57",
+      "file_size": "5.0 GB",
+      "sha256": "e1af03d75321fb7b4f9db17c5d93508352aecb20adc335f9fddcfa8d5538c799",
       "rom_date": "December 23, 2026",
       "zip_name": "OneROM_Zeta_9.5.0.4-r2_20261223_beyond1lte-sign.zip"
     }
