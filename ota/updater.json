@@ -1,7 +1,7 @@
 {
-  "versionCode": 68,
-  "versionName": "1.0.67",
-  "downloadUrl": "https://raw.githubusercontent.com/DaDevMikey/OneROM/seventeenqpr2/ota/test/OneROMUpdater-1.0.67.apk",
-  "sha256": "56058e646975b456476c177753adf24af90cf7c42d52dcccaf763104645710d4",
-  "changelog": "- Added live download speed (MB/s) and ETA countdown in UI and notification\n- Fixed Pause preserving partial .part download file for clean resume\n- Added stability guards for wakeLock, wifiLock, and cancellation\n- Bumped Software update client to 1.0.67"
+  "versionCode": 69,
+  "versionName": "1.0.68",
+  "downloadUrl": "https://raw.githubusercontent.com/DaDevMikey/OneROM/seventeenqpr2/ota/test/OneROMUpdater-1.0.68.apk",
+  "sha256": "ea12fe597c24fa2ec42ec410493b9f03582fb437264ee0c1d524e6de72f068ff",
+  "changelog": "- Preserve -rN revision suffix when reading ro.unica.version (exact match with OneROM Settings)\n- Pick single newest manifest entry using numeric + revision comparison\n- Return Up to date instead of falling back to older versions when latest entry has no download URL\n- Bumped Software update client to 1.0.68"
 }
