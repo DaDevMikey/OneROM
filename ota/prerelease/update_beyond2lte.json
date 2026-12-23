@@ -6,7 +6,6 @@
       "rom_name": "OneROM Zeta 9.5.0.4 (Rev 3)",
       "rom_device": "beyond2lte",
       "rom_version": "9.5.0.4-r3",
-      "source_version": "9.5.0.4-r2",
       "target_version": "9.5.0.4-r3",
       "rom_latest": 20261224,
       "channel": "test",
