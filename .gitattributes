@@ -7,6 +7,8 @@
 *.apk binary
 *.apex binary
 *.bin binary
+*.img binary
+*.zip binary
 *.so binary
 *.jar binary
 *.pk8 binary
@@ -24,18 +26,17 @@ prebuilts/bootable/deprecated-ota/updater binary
 prebuilts/*/*/*/** binary
 unica/mods/csc/*/** binary
 unica/mods/rezetprop/system/bin/rezetprop binary
-unica/mods_95/rezetprop/system/bin/rezetprop binary
-unica/mods_95/bootlogo/*.bin binary
 unica/patches/product_feature/resolution/system/system/bin/* binary
 
 # Platform-specific prebuilt blobs
 platform/exynos9820/patches/vendor/vendor/** binary
-platform/exynos990/patches/vendor/vendor/** binary
-
-# Device-specific prebuilt blobs
-target/r8s/patches/vendor/vendor/** binary
 
 # Fonts must never be line-ending converted
 *.ttf binary
 *.otf binary
 *.ttc binary
+
+# Exclude decompiled full-class smali overrides and embedded app sources from GitHub Linguist stats
+platform/exynos9820/patches/wallpaper_tilt/files/**/*.smali linguist-vendored
+unica/mods/settings/SecSettings.apk/smali*/**/*.smali linguist-vendored
+external/onerom-updater/** linguist-vendored
