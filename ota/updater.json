@@ -1,7 +1,7 @@
 {
-  "versionCode": 69,
-  "versionName": "1.0.68",
-  "downloadUrl": "https://raw.githubusercontent.com/DaDevMikey/OneROM/seventeenqpr2/ota/test/OneROMUpdater-1.0.68.apk",
-  "sha256": "ea12fe597c24fa2ec42ec410493b9f03582fb437264ee0c1d524e6de72f068ff",
-  "changelog": "- Preserve -rN revision suffix when reading ro.unica.version (exact match with OneROM Settings)\n- Pick single newest manifest entry using numeric + revision comparison\n- Return Up to date instead of falling back to older versions when latest entry has no download URL\n- Bumped Software update client to 1.0.68"
+  "versionCode": 70,
+  "versionName": "1.0.69",
+  "downloadUrl": "https://raw.githubusercontent.com/DaDevMikey/OneROM/seventeenqpr2/ota/test/OneROMUpdater-1.0.69.apk",
+  "sha256": "3f821f78483af5755b447ef3c95f480b652e6a49f09cc0e880de1567c1a57b68",
+  "changelog": "- Added Redownload and install button under Last update\n- Checks server availability first and warns if the update is no longer available\n- Includes revision-aware (-rN) version matching and no fallback to older builds\n- Bumped Software update client to 1.0.69"
 }
