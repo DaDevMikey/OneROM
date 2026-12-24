@@ -11,27 +11,11 @@
       "channel": "test",
       "banner_img": "",
       "changelog_md": "- Fixed FotaAgent redirect patch (.locals 1) so main Settings -> Software update opens OneROM Software update (1.0.67)\n- Removed duplicate OneROM Updates entry from OneROM Settings\n- OneROM Settings now reads ROM version dynamically from ro.unica.version (shows Zeta 9.5.0.4-r3)\n- Updated Settings changelog, Known Beta Bugs, and updater changelog to match actual changes\n- Fixed TWRP flashing hang caused by system.new.dat.br exceeding 4 GiB (brotli quality 8 + build-time size guard)\n- Fixed system partition capacity check shell syntax in updater-script\n- Live download speed (MB/s), ETA countdown, Pause / Resume, and About page self-updates in OneROM Software update (1.0.67)\n- Automatic WRITE_SETTINGS grant for orange update dot (badge_for_fota) and KernelSU-Next root access on boot",
-      "download_url": "",
+      "download_url": "https://sourceforge.net/projects/onerom/files/beyond2lte/test/OneROM_Zeta_9.5.0.4-r3_20261224_beyond2lte-sign.zip/download",
       "file_size": "5.0 GB",
       "sha256": "bb4a344c374ba7a711b704bf8c1de3c0ad1f26a9010e59669a6346fe683b6621",
       "rom_date": "December 24, 2026",
       "zip_name": "OneROM_Zeta_9.5.0.4-r3_20261224_beyond2lte-sign.zip"
-    },
-    {
-      "rom_name": "OneROM Zeta 9.5.0.4 (Rev 2)",
-      "rom_device": "beyond2lte",
-      "rom_version": "9.5.0.4-r2",
-      "source_version": "9.5.0.4",
-      "target_version": "9.5.0.4-r2",
-      "rom_latest": 20261223,
-      "channel": "test",
-      "banner_img": "",
-      "changelog_md": "- Replaced stock FotaAgent UI with integrated OneROM Software update client (1.0.65)\n- Clean One UI 9.5 hero screen with matching floating circular toolbar buttons\n- Crisp One UI 9.5 top-edge light reflection on buttons, cards, and popup menus\n- Native orange update dot in Settings (badge_for_fota) with automatic WRITE_SETTINGS grant\n- Automatic KernelSU-Next root access for OneROM Updates on boot\n- Removed Internal Test option and renamed Pre-Release to Test with unstable warning dialog\n- Locked Update JSON URL and removed Apps screen icon toggle\n- Stock Software update icon and clean OneROM 9.5.0.4 + Base info in Last update\n- Hidden Local ZIP install mode unlocked by tapping One UI 9.5 title 7 times or enabling Debug mode\n- Automatic manifest changelog lookup for local update ZIPs and Last update\n- Connecting loading state on Download button and clean post-install state reset\n- Updater app self-updates via the About page",
-      "download_url": "https://sourceforge.net/projects/onerom/files/beyond2lte/test/OneROM_Zeta_9.5.0.4_20261223-1_beyond2lte-sign.zip/download",
-      "file_size": "5.1 GB",
-      "sha256": "b77245b933b46c44936b6d13f11bacf80dfb8551383ae60d8fa2b7bc389fffaf",
-      "rom_date": "December 23, 2026",
-      "zip_name": "OneROM_Zeta_9.5.0.4_20261223-1_beyond2lte-sign.zip"
     }
   ]
 }
