@@ -1,7 +1,7 @@
 {
-  "versionCode": 72,
-  "versionName": "1.0.71",
-  "downloadUrl": "https://raw.githubusercontent.com/DaDevMikey/OneROM/seventeenqpr2/ota/test/OneROMUpdater-1.0.71.apk",
-  "sha256": "fe0f5228af0b3a1eb9422f2e4e9148f7314a3fc733c70336eecdd041d8769812",
-  "changelog": "- Fixed Pause/Resume/Cancel race conditions (immediate socket disconnect + runId guarding)\n- Fixed Redownload from Last update now showing full update info and changelog\n- Includes \"You're offline\" popup with \"Auto-check when online\"\n- Bumped Software update client to 1.0.71"
+  "versionCode": 73,
+  "versionName": "1.0.72",
+  "downloadUrl": "https://raw.githubusercontent.com/DaDevMikey/OneROM/seventeenqpr2/ota/test/OneROMUpdater-1.0.72.apk",
+  "sha256": "0ccfae639f686498114da860ee98dea6a1c767b428fb18622227b7bfc2efff52",
+  "changelog": "- Fixed mid-download Cancel button not resetting the UI\n- Delete downloaded .part/.zip files immediately when cancelling a download\n- Clear saved download prefs on cancel and clean updater zips after ROM install\n- Bumped Software update client to 1.0.72"
 }
