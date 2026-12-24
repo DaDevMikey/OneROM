@@ -3,6 +3,22 @@
   "rom_device": "beyond1lte",
   "updates": [
     {
+      "rom_name": "OneROM Zeta 9.5.0.4 (Public Beta 4)",
+      "rom_device": "beyond1lte",
+      "rom_version": "9.5.0.4-r5",
+      "target_version": "9.5.0.4-r5",
+      "rom_latest": 20261224,
+      "channel": "release",
+      "min_app_version_code": 78,
+      "banner_img": "",
+      "changelog_md": "- All changes since 9.5.0.3:\n- Rebased onto Galaxy S26 Ultra One UI 9.5 Beta 4 (SM-S948B / S948BXXU7ZZLF, Android 17 QPR2) and fixed CSC reporting\n- Backported SoftwareInfoBannerPreferenceController fix and super_night.mpi.v2 Night mode camera features from OneROM_next\n- Integrated OneROM Software update (1.0.77) as a preinstalled privileged system app with automatic root and WRITE_SETTINGS, Release default channel, Staging channel rename, persistent build/patch cache, min ROM/app version gating, live speed/ETA, Pause/Resume/Cancel, offline auto-check, Redownload last update, and in-app self-updates\n- Added 30 FPS animated OTA-only TWRP screen (OneROM pill + Galaxy AI stars + ocean wave footer), sleek One UI 9.5 progress bar with shimmer, Rebooting... transition, and automatic Entering recovery... TWRP splash patching\n- Added BOOT_COMPLETED post-update receiver checking and deleting /cache/onerom_status.flag with View changelog notification\n- Fixed TWRP 4 GiB system.new.dat.br hang (brotli q8 with hard build guard), updater-script capacity check, and stray progress reset\n- Upgraded OneKERNEL+-9.5 to Linux 4.14.357 LTS with MGLRU v13, KernelSU-Next v3.4.2, security fixes, performance default governor, and deadline/fq_codel/f2fs_unfair_rwsem tuning (credit: AaronB / aaronthetechie1)\n- Fixed Mobile Hotspot over Wi-Fi sharing on S10 and S10+, power-off auto-reboot (exynos-acme.c), S10+ snap-service crash, Quick Reboot crash, and MotionPhoto.apk allowlist\n- Disabled uffd GC and HWC VDS (fixes random HeapTaskDaemon and screenshot/scrcpy crashes); enabled skiaglthreaded, FUSE passthrough, traced=0, and speed-profile dexopt\n- Added Hardware category in OneROM Settings (Bixby key actions + MAX86915 Rear RGB LED controls), integrated knoxpatch (Samsung Health), PlayIntegrityHooks, and KeyboxImitationHooks\n- Upgraded bootanimation to 1080p silk waves, adjusted status bar cutout padding, animated OneROM banners, and dynamic ro.unica.version display",
+      "download_url": "",
+      "file_size": "5.1 GB",
+      "sha256": "5df9f13f2ab39e9192f38fad1fb1eec4abcf5f5387bc10b428db2f01c94edfa9",
+      "rom_date": "December 24, 2026",
+      "zip_name": "OneROM_Zeta_9.5.0.4-r5_20261224_beyond1lte-sign.zip"
+    },
+    {
       "rom_name": "OneROM Zeta 9.5.0.4",
       "rom_device": "beyond1lte",
       "rom_version": "9.5.0.4",

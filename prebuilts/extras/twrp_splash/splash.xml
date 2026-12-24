@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<recovery>
+	<details>
+		<resolution width="1080" height="1920"/>
+		<author>OneROM</author>
+		<title>OneROM</title>
+		<description>OneROM splash screen</description>
+		<themeversion>6</themeversion>
+	</details>
+
+	<resources>
+		<font name="font_l" filename="RobotoCondensed-Regular.ttf" size="46"/>
+		<image name="splashlogo" filename="splashlogo"/>
+	</resources>
+
+	<variables>
+		<variable name="screen_width" value="1080"/>
+		<variable name="screen_height" value="1920"/>
+		<variable name="background_color" value="#000000"/>
+		<variable name="text_color" value="#9EB6D4"/>
+	</variables>
+
+	<pages>
+		<page name="splash">
+			<background color="%background_color%"/>
+
+			<image>
+				<image resource="splashlogo"/>
+				<placement x="0" y="0" w="1080" h="1920"/>
+			</image>
+
+			<text color="%text_color%">
+				<font resource="font_l"/>
+				<placement x="540" y="920" placement="5"/>
+				<text>Entering recovery...</text>
+			</text>
+		</page>
+	</pages>
+</recovery>

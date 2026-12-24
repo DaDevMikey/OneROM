@@ -367,14 +367,18 @@ GENERATE_UPDATER_SCRIPT()
             echo    '));'
         fi
         echo    'show_progress(1, 200);'
+        echo    'package_extract_file("twrp_ota_helper.sh", "/tmp/twrp_ota_helper.sh");'
+        echo    'set_metadata("/tmp/twrp_ota_helper.sh", "uid", 0, "gid", 0, "dmode", 0755, "fmode", 0755);'
+        echo    'run_program("/sbin/sh", "-c", ". /tmp/twrp_ota_helper.sh && ota_update_ui 5 \"Preparing installation...\" || true");'
         echo    'ui_print("Unmounting partitions before update...");'
         echo    'run_program("/sbin/sh", "-c", "umount -f /system /system_root /vendor /product /odm /prism /optics /cache 2>/dev/null || true");'
         if [ "$TARGET_SUPER_PARTITION_SIZE" -eq 0 ] && [ "$TARGET_PLATFORM" == "exynos9820" ]; then
             echo    'ui_print("Checking system partition capacity...");'
-            echo    'run_program("/sbin/sh", "-c", "DEV=\"'"$TARGET_BOOT_DEVICE_PATH"'/system\"; if [ -e \"$DEV\" ]; then SZ=\$(blockdev --getsize64 \"$DEV\" 2>/dev/null || echo 0); if [ \"\$SZ\" -gt 0 ] && [ \"\$SZ\" -lt 7000000000 ]; then echo \"===============================================\"; echo \"FATAL ERROR: System partition is too small!\"; echo \"Detected capacity: \$SZ bytes (< 7 GB)\"; echo \"You MUST flash Exynos9820_Repartition.zip in TWRP\"; echo \"before installing OneROM Zeta!\"; echo \"===============================================\"; exit 1; fi; fi");'
+            echo    'run_program("/sbin/sh", "-c", "DEV=\"'"$TARGET_BOOT_DEVICE_PATH"'/system\"; if [ -e \"$DEV\" ]; then SZ=$(blockdev --getsize64 \"$DEV\" 2>/dev/null || echo 0); if [ \"$SZ\" -gt 0 ] && [ \"$SZ\" -lt 7000000000 ]; then echo \"===============================================\"; echo \"FATAL ERROR: System partition is too small!\"; echo \"Detected capacity: $SZ bytes (< 7 GB)\"; echo \"You MUST flash Exynos9820_Repartition.zip in TWRP\"; echo \"before installing OneROM Zeta!\"; echo \"===============================================\"; exit 1; fi; fi");'
         fi
         if $HAS_SYSTEM; then
             echo -e "\n# Patch partition system\n"
+            echo    'run_program("/sbin/sh", "-c", ". /tmp/twrp_ota_helper.sh && ota_update_ui 10 \"Patching system...\" || true");'
             echo    'ui_print("Patching system image unconditionally...");'
             echo -n    'block_image_update('
             if [ "$TARGET_SUPER_PARTITION_SIZE" -ne 0 ]; then
@@ -391,6 +395,7 @@ GENERATE_UPDATER_SCRIPT()
         fi
         if $HAS_VENDOR; then
             echo -e "\n# Patch partition vendor\n"
+            echo    'run_program("/sbin/sh", "-c", ". /tmp/twrp_ota_helper.sh && ota_update_ui 55 \"Patching vendor...\" || true");'
             echo    'ui_print("Patching vendor image unconditionally...");'
             echo -n    'block_image_update('
             if [ "$TARGET_SUPER_PARTITION_SIZE" -ne 0 ]; then
@@ -407,6 +412,7 @@ GENERATE_UPDATER_SCRIPT()
         fi
         if $HAS_PRODUCT; then
             echo -e "\n# Patch partition product\n"
+            echo    'run_program("/sbin/sh", "-c", ". /tmp/twrp_ota_helper.sh && ota_update_ui 68 \"Patching product...\" || true");'
             echo    'ui_print("Patching product image unconditionally...");'
             echo -n    'block_image_update('
             if [ "$TARGET_SUPER_PARTITION_SIZE" -ne 0 ]; then
@@ -439,6 +445,7 @@ GENERATE_UPDATER_SCRIPT()
         fi
         if $HAS_ODM; then
             echo -e "\n# Patch partition odm\n"
+            echo    'run_program("/sbin/sh", "-c", ". /tmp/twrp_ota_helper.sh && ota_update_ui 78 \"Patching odm...\" || true");'
             echo    'ui_print("Patching odm image unconditionally...");'
             echo -n    'block_image_update('
             if [ "$TARGET_SUPER_PARTITION_SIZE" -ne 0 ]; then
@@ -530,7 +537,7 @@ GENERATE_UPDATER_SCRIPT()
         else
             echo -e "\n"
         fi
-        echo    'set_progress(0);'
+        # Keep progress advancing smoothly into boot/kernel flashing
         if $HAS_DTB; then
             echo    'ui_print("Full Patching dtb.img img...");'
             echo -n 'package_extract_file("dtb.img", "'
@@ -556,6 +563,7 @@ GENERATE_UPDATER_SCRIPT()
             echo    '/vendor_boot");'
         fi
         if $HAS_BOOT; then
+            echo    'run_program("/sbin/sh", "-c", ". /tmp/twrp_ota_helper.sh && ota_update_ui 88 \"Flashing kernel...\" || true");'
             echo    'ui_print("Installing boot image...");'
             echo -n 'package_extract_file("boot.img", "'
             echo -n "$TARGET_BOOT_DEVICE_PATH"
@@ -575,6 +583,19 @@ GENERATE_UPDATER_SCRIPT()
         fi
 
         echo -e "\n"
+        echo    'run_program("/sbin/sh", "-c", ". /tmp/twrp_ota_helper.sh && ota_update_ui 92 \"Patching recovery splash...\" || true");'
+        echo    'ui_print("Patching recovery splash...");'
+        echo    'run_program("/sbin/sh", "-c", "mkdir -p /tmp/twrp_splash");'
+        echo    'package_extract_file("magiskboot", "/tmp/twrp_splash/magiskboot");'
+        echo    'package_extract_file("splash.xml", "/tmp/twrp_splash/splash.xml");'
+        echo    'package_extract_file("splashlogo.png", "/tmp/twrp_splash/splashlogo.png");'
+        echo    'package_extract_file("patch_twrp_splash.sh", "/tmp/patch_twrp_splash.sh");'
+        echo    'set_metadata("/tmp/twrp_splash/magiskboot", "uid", 0, "gid", 0, "dmode", 0755, "fmode", 0755);'
+        echo    'set_metadata("/tmp/patch_twrp_splash.sh", "uid", 0, "gid", 0, "dmode", 0755, "fmode", 0755);'
+        echo    'run_program("/tmp/patch_twrp_splash.sh");'
+
+        echo -e "\n"
+        echo    'run_program("/sbin/sh", "-c", ". /tmp/twrp_ota_helper.sh && ota_update_ui 96 \"Cleaning up...\" || true");'
         echo    'ui_print("Cleaning up...");'
         echo    'package_extract_file("cleanup.sh", "/tmp/cleanup.sh");'
         echo    'set_metadata("/tmp/cleanup.sh", "uid", 0, "gid", 0, "dmode", 0755, "fmode", 0755);'
@@ -582,6 +603,8 @@ GENERATE_UPDATER_SCRIPT()
 
         echo -e "\n"
         echo    'set_progress(1);'
+        echo    'ui_print("Update complete. Rebooting...");'
+        echo    'run_program("/sbin/sh", "-c", ". /tmp/twrp_ota_helper.sh && ota_update_ui 100 \"Update complete. Rebooting...\" && ota_write_success_flag \"'"$ROM_VERSION"'\" || true");'
         echo    'ui_print("****************************************************");'
         echo    'ui_print(" ");'
     } > "$SCRIPT_FILE"
@@ -649,9 +672,13 @@ mkdir -p "$TMP_DIR/META-INF/com/google/android"
 cp -a "$SRC_DIR/prebuilts/bootable/deprecated-ota/updater" "$TMP_DIR/META-INF/com/google/android/update-binary"
 mkdir -p "$TMP_DIR/scripts"
 cp -a "$SRC_DIR/prebuilts/extras/cleanup.sh" "$TMP_DIR/scripts/cleanup.sh"
+cp -a "$SRC_DIR/prebuilts/extras/twrp_ota_helper.sh" "$TMP_DIR/scripts/twrp_ota_helper.sh"
+cp -a "$SRC_DIR/prebuilts/extras/patch_twrp_splash.sh" "$TMP_DIR/scripts/patch_twrp_splash.sh"
+mkdir -p "$TMP_DIR/scripts/twrp_splash"
+cp -a "$SRC_DIR/prebuilts/extras/twrp_splash/." "$TMP_DIR/scripts/twrp_splash/"
 
 LOG_STEP_IN "- Building OS partitions"
-BROTLI_QUALITY=7
+BROTLI_QUALITY=8
 SMART_CACHE_ROOT="$OUT_DIR/smart_cache/$TARGET_CODENAME"
 
 GET_PARTITION_SMART_HASH()
@@ -728,6 +755,11 @@ while IFS= read -r f; do
         LOG "- Compressing $PARTITION.new.dat"
         # https://android.googlesource.com/platform/build/+/refs/tags/android-15.0.0_r1/tools/releasetools/common.py#3585
         EVAL "brotli --quality=\"$BROTLI_QUALITY\" --output=\"$TMP_DIR/$PARTITION.new.dat.br\" \"$TMP_DIR/$PARTITION.new.dat\"" || exit 1
+        BR_SIZE="$(stat -c%s "$TMP_DIR/$PARTITION.new.dat.br")"
+        if [ "$BR_SIZE" -ge 4294967296 ]; then
+            LOGE "$PARTITION.new.dat.br is $BR_SIZE bytes (>= 4 GiB). Legacy updater will hang due to 32-bit size truncation."
+            exit 1
+        fi
         rm -f "$TMP_DIR/$PARTITION.new.dat"
 
         if [[ "${SMART_BUILD:-false}" == "true" ]]; then
