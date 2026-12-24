@@ -1,7 +1,7 @@
 {
-  "versionCode": 76,
-  "versionName": "1.0.75",
-  "downloadUrl": "https://raw.githubusercontent.com/DaDevMikey/OneROM/seventeenqpr2/ota/test/OneROMUpdater-1.0.75.apk",
-  "sha256": "b962ee1c87f93e097cdf554a55817011c28a4b467f7e16a4a4c67c82719719d3",
-  "changelog": "- Rebuilt OTA-only TWRP theme from native OneROM boot animation (all 36 frames at 30 FPS)\n- Animated OneROM pill logo, Galaxy AI stars, and bottom ocean wave footer\n- Sleek single One UI 9.5 progress bar with 30 FPS shimmer overlay\n- Custom Update complete / Rebooting... screen replacing stock action_complete\n- Updated TWRP status strings to show Installing update... and Starting update...\n- Bumped Software update client to 1.0.75"
+  "versionCode": 77,
+  "versionName": "1.0.76",
+  "downloadUrl": "https://raw.githubusercontent.com/DaDevMikey/OneROM/seventeenqpr2/ota/test/OneROMUpdater-1.0.76.apk",
+  "sha256": "21e9aa8d42e19e81127e867fa01e16e2297582f7d5322738a666f82a1471eaca",
+  "changelog": "- Added client-side min_rom_version and min_app_version_code gating in RomUpdateInfo\n- Automatically skips incompatible patch updates so older ROMs receive the prerequisite base build first\n- Includes 30 FPS animated OneROM OTA theme, wave footer, sleek progress bar, and Rebooting... screen\n- Bumped Software update client to 1.0.76"
 }
