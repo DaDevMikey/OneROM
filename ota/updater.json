@@ -1,7 +1,7 @@
 {
-  "versionCode": 74,
-  "versionName": "1.0.73",
-  "downloadUrl": "https://raw.githubusercontent.com/DaDevMikey/OneROM/seventeenqpr2/ota/test/OneROMUpdater-1.0.73.apk",
-  "sha256": "c763742f9116695c9ce1abc6af21d954ee2c9458d848b2b2f66a87ef21c7c972",
-  "changelog": "- Added post-update BOOT_COMPLETED receiver checking and deleting /cache/onerom_status.flag\n- Shows post-update notification and confirmation dialog with View changelog button\n- Clears stale completion flag before rebooting to recovery\n- Bumped Software update client to 1.0.73"
+  "versionCode": 75,
+  "versionName": "1.0.74",
+  "downloadUrl": "https://raw.githubusercontent.com/DaDevMikey/OneROM/seventeenqpr2/ota/test/OneROMUpdater-1.0.74.apk",
+  "sha256": "b0731699484d7191367764751eb379937f04ff174e2344352b1fceed7f4b6a98",
+  "changelog": "- Bundled OTA-only TWRP theme (twrp_ota_ui.zip) built from stock S10 TWRP 3.7.1 (themeversion 6)\n- Theme preserves all stock TWRP pages and overrides only action_page visuals during OTA install\n- Automatically stages ui.zip before recovery reboot and removes it after install and on boot\n- Bumped Software update client to 1.0.74"
 }
