@@ -11,26 +11,11 @@
       "channel": "test",
       "banner_img": "",
       "changelog_md": "- Fixed OneROM Software update missing on clean installs (allowlisted com.monsterrom.updater in allowed-system-preload-apps.xml and added preinstalled-packages XML)\n- Bundled OneROM Software update 1.0.69 as a privileged system app with automatic KernelSU-Next root and WRITE_SETTINGS access\n- Added Redownload and install button under Last update (verifies server availability first)\n- Revision-aware (-rN) version matching with no fallback to older builds when download_url is empty\n- Backported SoftwareInfoBannerPreferenceController IllegalAccessError fix from OneROM_next\n- Restored super_night.mpi.v2 & Night mode rear/zoom camera features from OneROM_next\n- Added *.img binary rule to .gitattributes (prevents boot.img ramdisk corruption)\n- Cleaned up .gitattributes/.gitignore and stale build logs",
-      "download_url": "",
+      "download_url": "https://sourceforge.net/projects/onerom/files/beyond2lte/test/OneROM_Zeta_9.5.0.4-r4_20261224_beyond2lte-sign.zip/download",
       "file_size": "5.0 GB",
       "sha256": "b31b1ec073ab97f1cae4c3ba45a5f5bba29f87acbc2fc0ec385483bee0ffaada",
       "rom_date": "December 24, 2026",
       "zip_name": "OneROM_Zeta_9.5.0.4-r4_20261224_beyond2lte-sign.zip"
-    },
-    {
-      "rom_name": "OneROM Zeta 9.5.0.4 (Rev 3)",
-      "rom_device": "beyond2lte",
-      "rom_version": "9.5.0.4-r3",
-      "target_version": "9.5.0.4-r3",
-      "rom_latest": 20261224,
-      "channel": "test",
-      "banner_img": "",
-      "changelog_md": "- Fixed FotaAgent redirect patch (.locals 1) so main Settings -> Software update opens OneROM Software update (1.0.67)\n- Removed duplicate OneROM Updates entry from OneROM Settings\n- OneROM Settings now reads ROM version dynamically from ro.unica.version (shows Zeta 9.5.0.4-r3)\n- Updated Settings changelog, Known Beta Bugs, and updater changelog to match actual changes\n- Fixed TWRP flashing hang caused by system.new.dat.br exceeding 4 GiB (brotli quality 8 + build-time size guard)\n- Fixed system partition capacity check shell syntax in updater-script\n- Live download speed (MB/s), ETA countdown, Pause / Resume, and About page self-updates in OneROM Software update (1.0.67)\n- Automatic WRITE_SETTINGS grant for orange update dot (badge_for_fota) and KernelSU-Next root access on boot",
-      "download_url": "https://sourceforge.net/projects/onerom/files/beyond2lte/test/OneROM_Zeta_9.5.0.4-r3_20261224_beyond2lte-sign.zip/download",
-      "file_size": "5.0 GB",
-      "sha256": "bb4a344c374ba7a711b704bf8c1de3c0ad1f26a9010e59669a6346fe683b6621",
-      "rom_date": "December 24, 2026",
-      "zip_name": "OneROM_Zeta_9.5.0.4-r3_20261224_beyond2lte-sign.zip"
     }
   ]
 }
