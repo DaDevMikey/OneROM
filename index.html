@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OneROM Zeta 9.5 — One UI 9.5 for Galaxy S10 &amp; S10+</title>
+  <meta name="description" content="OneROM Zeta 9.5 brings Android 17 QPR2 / One UI 9.5 to the Samsung Galaxy S10 (beyond1lte) and S10+ (beyond2lte) with OneKERNEL+-9.5 and built-in OTA updates." />
+  <style>
+    :root {
+      --bg: #000000;
+      --surface: #0b1019;
+      --surface-2: #111827;
+      --border: rgba(148, 184, 232, 0.14);
+      --border-strong: rgba(148, 184, 232, 0.28);
+      --text: #eef3fb;
+      --muted: #8ea4c2;
+      --dim: #5d7392;
+      --blue: #4da3ff;
+      --cyan: #1bc5b8;
+      --indigo: #5b7cff;
+      --warn: #f59e0b;
+      --radius: 20px;
+      --radius-sm: 12px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.55;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Ambient top glow */
+    .ambient {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(600px 320px at 50% 18%, rgba(59, 130, 246, 0.16), transparent 70%),
+        radial-gradient(420px 260px at 66% 22%, rgba(27, 197, 184, 0.12), transparent 72%);
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Nav */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 0.01em;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* Hero */
+    .hero {
+      padding: 76px 0 56px;
+      text-align: center;
+    }
+    .hero-logo {
+      display: block;
+      margin: 0 auto 24px;
+      width: min(440px, 86vw);
+      height: auto;
+    }
+    h1 {
+      font-size: clamp(28px, 4.4vw, 44px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+    .lead {
+      max-width: 650px;
+      margin: 0 auto 30px;
+      color: var(--muted);
+      font-size: 17px;
+    }
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.12s, box-shadow 0.15s, border-color 0.15s;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: linear-gradient(135deg, #2b7fff, #4da3ff);
+      color: #fff;
+      box-shadow: 0 6px 24px rgba(59, 130, 246, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+    .btn-primary:hover { box-shadow: 0 8px 28px rgba(59, 130, 246, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.45); }
+    .btn-ghost {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border-strong);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+    .btn-ghost:hover { border-color: rgba(148, 184, 232, 0.5); }
+    .btn[aria-disabled="true"] {
+      opacity: 0.55;
+      pointer-events: none;
+    }
+
+    /* Sections */
+    section { padding: 48px 0; }
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+    .sec-head h2 {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+    .sec-head span {
+      color: var(--dim);
+      font-size: 13px;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px;
+      margin-bottom: 22px;
+    }
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .tab-btn.active {
+      background: rgba(77, 163, 255, 0.18);
+      color: #fff;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+
+    /* Grid cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: linear-gradient(180deg, rgba(20, 29, 46, 0.92), rgba(10, 14, 22, 0.96));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .card h3 { font-size: 20px; font-weight: 700; }
+    .codename {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--blue);
+      background: rgba(77, 163, 255, 0.1);
+      border: 1px solid rgba(77, 163, 255, 0.25);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+    .meta strong { color: var(--text); font-weight: 600; }
+    .sha {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--dim);
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      word-break: break-all;
+      margin-bottom: 16px;
+    }
+    .card .btn { width: 100%; }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+    .feat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 18px;
+    }
+    .feat h4 { font-size: 15px; margin-bottom: 6px; color: var(--text); }
+    .feat p { font-size: 13px; color: var(--muted); }
+
+    .changelog-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      white-space: pre-wrap;
+      font-size: 14px;
+      color: #c6d6ea;
+      line-height: 1.7;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+    .steps ol {
+      padding-left: 20px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .steps li { margin-bottom: 8px; }
+    .steps code {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: #a8d0ff;
+      background: rgba(77, 163, 255, 0.1);
+      padding: 1px 6px;
+      border-radius: 5px;
+    }
+    .warn-note {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      background: rgba(245, 158, 11, 0.08);
+      color: #fcd38a;
+      font-size: 13px;
+    }
+
+    /* Footer ocean wave */
+    footer {
+      position: relative;
+      margin-top: 64px;
+      padding: 58px 0 34px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      background: linear-gradient(180deg, transparent 0%, rgba(15, 36, 68, 0.55) 55%, rgba(8, 22, 46, 0.92) 100%);
+      border-top: 1px solid rgba(77, 163, 255, 0.15);
+    }
+    footer a { color: #a8d0ff; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    .powered { margin-top: 10px; color: var(--dim); }
+    .powered strong { color: var(--text); }
+  </style>
+</head>
+<body>
+  <div class="ambient"></div>
+  <div class="wrap">
+    <nav>
+      <a class="nav-brand" href="#">OneROM Zeta 9.5</a>
+      <div class="nav-links">
+        <a href="#downloads">Downloads</a>
+        <a href="#features">Features</a>
+        <a href="#changelog">Changelog</a>
+        <a href="#install">Install</a>
+        <a href="https://github.com/DaDevMikey/OneROM" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <img class="hero-logo" src="./assets/rom_logo_anim.webp" alt="OneROM" width="440" height="126" />
+      <h1>One UI 9.5 for Galaxy S10 &amp; S10+</h1>
+      <p class="lead">
+        Built on Galaxy S26 Ultra donor firmware with OneKERNEL+-9.5 (Linux 4.14.357 LTS + MGLRU v13), KernelSU-Next, hardware RGB LED controls, and integrated OTA updates.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#downloads">Download ROM</a>
+        <a class="btn btn-ghost" href="https://github.com/DaDevMikey/OneROM/releases" target="_blank" rel="noopener">GitHub Releases</a>
+        <a class="btn btn-ghost" id="updater-dl" href="https://raw.githubusercontent.com/DaDevMikey/OneROM/seventeenqpr2/ota/updater.json" target="_blank" rel="noopener">Updater App</a>
+      </div>
+    </header>
+
+    <section id="downloads">
+      <div class="sec-head">
+        <h2>Downloads</h2>
+        <span>Loaded live from OTA manifests</span>
+      </div>
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" id="tab-release" onclick="setChannel('release')">Release</button>
+        <button class="tab-btn" id="tab-staging" onclick="setChannel('staging')">Staging</button>
+      </div>
+      <div class="grid" id="download-cards">
+        <div class="card"><div class="meta">Loading latest builds...</div></div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="sec-head">
+        <h2>Highlights</h2>
+        <span>Tailored for Exynos 9820</span>
+      </div>
+      <div class="feature-grid">
+        <div class="feat">
+          <h4>One UI 9.5 / Android 17 QPR2</h4>
+          <p>Rebased on SM-S948B Beta 4 firmware with fixed cutout geometry, CSC reporting, and threaded Skia GL rendering.</p>
+        </div>
+        <div class="feat">
+          <h4>OneKERNEL+-9.5 LTS</h4>
+          <p>Linux 4.14.357 with MGLRU v13, KernelSU-Next v3.4.2, power-off reboot fix, and foreground app CPU tuning.</p>
+        </div>
+        <div class="feat">
+          <h4>Display, AOD &amp; Camera Fixes</h4>
+          <p>Afterlight-ported HW mDNIe color modes and Eye Comfort Shield, AOD deep sleep fix, ArcSoft HDR libs, and UW camera stability.</p>
+        </div>
+        <div class="feat">
+          <h4>OneROM Software Update</h4>
+          <p>Privileged OTA client with Release &amp; Staging channels, pause/resume/cancel, SHA-256 checks, self-updates, and animated recovery overlay (WiP).</p>
+        </div>
+        <div class="feat">
+          <h4>Hardware Controls</h4>
+          <p>Rear MAX86915 RGB LED customization (modes, brightness, speed, individual R/G/B toggles) and expanded Bixby key remapping.</p>
+        </div>
+        <div class="feat">
+          <h4>KnoxPatch &amp; Integrity</h4>
+          <p>Includes KnoxPatch hooks for Samsung Health plus PlayIntegrityHooks and KeyboxImitationHooks support.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="changelog">
+      <div class="sec-head">
+        <h2>Latest Changelog</h2>
+        <span id="changelog-ver">Loading...</span>
+      </div>
+      <div class="changelog-box" id="changelog-body">Loading changelog from manifest...</div>
+    </section>
+
+    <section id="install">
+      <div class="sec-head">
+        <h2>Installation</h2>
+        <span>Always back up your data first</span>
+      </div>
+      <div class="steps">
+        <div class="card">
+          <h3>Dirty Flash (from OneROM Zeta 9.5)</h3>
+          <ol style="margin-top:12px;">
+            <li>Reboot into TWRP recovery (or use OneROM Software update).</li>
+            <li>Flash the matching zip for your exact model (<code>beyond1lte</code> or <code>beyond2lte</code>).</li>
+            <li>Optional: wipe Dalvik / ART Cache and Cache.</li>
+            <li>Reboot to system. The OneROM recovery splash is applied automatically.</li>
+          </ol>
+        </div>
+        <div class="card">
+          <h3>Clean Install (from stock / other ROM)</h3>
+          <ol style="margin-top:12px;">
+            <li>Unlock bootloader and flash the matching G973/G975 TWRP Odin pack from GitHub Releases.</li>
+            <li>In TWRP: Wipe &rarr; Format Data &rarr; type <code>yes</code>.</li>
+            <li>Flash <code>Exynos9820_Repartition.zip</code>, then tap <strong>Reboot &rarr; Recovery</strong>.</li>
+            <li>Flash <code>Exynos9820_Cleaner.zip</code> and change <code>/data</code> file system to <strong>F2FS</strong>.</li>
+            <li>Flash the OneROM Zeta 9.5 zip and reboot (first boot takes 2–4 minutes).</li>
+          </ol>
+          <div class="warn-note">
+            Android 17 / One UI 9.5 requires <strong>F2FS</strong> on <code>/data</code> and the repartitioned layout. <code>beyond0lte</code> (S10e) and <code>beyondx</code> (S10 5G) are not supported.
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <div class="wrap">
+      <div>
+        <a href="https://github.com/DaDevMikey/OneROM" target="_blank" rel="noopener">GitHub</a>
+        &middot;
+        <a href="https://sourceforge.net/projects/onerom/" target="_blank" rel="noopener">SourceForge</a>
+        &middot;
+        <a href="https://github.com/DaDevMikey/OneROM/blob/seventeenqpr2/CHANGELOG.md" target="_blank" rel="noopener">Full Changelog</a>
+      </div>
+      <div class="powered">Credits: AaronB (aaronthetechie1), Afterlight, siliconKRNL, FelcoX, UN1CA, ExtremeROM</div>
+      <div class="powered">Powered by: <strong>DaManMikey</strong></div>
+    </div>
+  </footer>
+
+  <script>
+    const DEVICES = [
+      { id: "beyond1lte", name: "Galaxy S10", models: "SM-G973F / SM-G973N" },
+      { id: "beyond2lte", name: "Galaxy S10+", models: "SM-G975F / SM-G975N" },
+    ];
+    let currentChannel = "release";
+
+    function manifestUrl(channel, device) {
+      return channel === "staging"
+        ? `./ota/prerelease/update_${device}.json`
+        : `./ota/update_${device}.json`;
+    }
+
+    async function fetchJson(url) {
+      const r = await fetch(url, { cache: "no-store" });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }
+
+    function escapeHtml(s) {
+      return String(s || "").replace(/[&<>"']/g, c => (
+        { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]
+      ));
+    }
+
+    function compareVersions(a, b) {
+      const parse = s => {
+        const clean = String(s || "").trim();
+        const nums = clean.split("-")[0].split(".").map(x => parseInt(x, 10) || 0);
+        const revM = clean.match(/-r(\d+)/i);
+        return { nums, rev: revM ? parseInt(revM[1], 10) : 0 };
+      };
+      const va = parse(a), vb = parse(b);
+      const len = Math.max(va.nums.length, vb.nums.length);
+      for (let i = 0; i < len; i++) {
+        const d = (va.nums[i] || 0) - (vb.nums[i] || 0);
+        if (d !== 0) return d;
+      }
+      return va.rev - vb.rev;
+    }
+
+    async function renderChannel(channel) {
+      const grid = document.getElementById("download-cards");
+      grid.innerHTML = `<div class="card"><div class="meta">Loading ${channel} builds...</div></div>`;
+      const cards = [];
+      let changelogInfo = null;
+
+      for (const dev of DEVICES) {
+        try {
+          const relData = await fetchJson(manifestUrl("release", dev.id));
+          let latest = (relData.updates && relData.updates[0]) || relData;
+          if (channel === "staging") {
+            try {
+              const stgData = await fetchJson(manifestUrl("staging", dev.id));
+              const stgLatest = (stgData.updates && stgData.updates[0]) || stgData;
+              const stgVer = stgLatest.target_version || stgLatest.rom_version || "";
+              const relVer = latest.target_version || latest.rom_version || "";
+              if (compareVersions(stgVer, relVer) > 0) latest = stgLatest;
+            } catch (_) {}
+          }
+          if (!changelogInfo && latest.changelog_md) changelogInfo = latest;
+          const hasUrl = Boolean(latest.download_url && latest.download_url.trim());
+          const ver = escapeHtml(latest.target_version || latest.rom_version || "N/A");
+          const size = escapeHtml(latest.file_size || "—");
+          const date = escapeHtml(latest.rom_date || "—");
+          const sha = escapeHtml(latest.sha256 || "Pending upload");
+          const btn = hasUrl
+            ? `<a class="btn btn-primary" href="${escapeHtml(latest.download_url)}" target="_blank" rel="noopener">Download (${size})</a>`
+            : `<span class="btn btn-ghost" aria-disabled="true">Upload pending</span>`;
+
+          cards.push(`
+            <div class="card">
+              <div class="card-top">
+                <div>
+                  <h3>${escapeHtml(dev.name)}</h3>
+                  <div class="meta" style="margin-bottom:0;">${escapeHtml(dev.models)}</div>
+                </div>
+                <span class="codename">${escapeHtml(dev.id)}</span>
+              </div>
+              <div class="meta">
+                <strong>OneROM ${ver}</strong> &middot; ${date}
+              </div>
+              <div class="sha">SHA-256: ${sha}</div>
+              ${btn}
+            </div>
+          `);
+        } catch (err) {
+          cards.push(`
+            <div class="card">
+              <div class="card-top">
+                <h3>${escapeHtml(dev.name)}</h3>
+                <span class="codename">${escapeHtml(dev.id)}</span>
+              </div>
+              <div class="meta">Could not load ${escapeHtml(channel)} manifest (${escapeHtml(err.message)}).</div>
+            </div>
+          `);
+        }
+      }
+
+      grid.innerHTML = cards.join("");
+      if (changelogInfo) {
+        document.getElementById("changelog-ver").textContent =
+          `OneROM ${changelogInfo.target_version || changelogInfo.rom_version} (${changelogInfo.rom_date || ""})`;
+        document.getElementById("changelog-body").textContent = changelogInfo.changelog_md;
+      } else {
+        document.getElementById("changelog-ver").textContent = channel;
+        document.getElementById("changelog-body").textContent = "No changelog published for this channel yet.";
+      }
+    }
+
+    function setChannel(ch) {
+      currentChannel = ch;
+      document.getElementById("tab-release").classList.toggle("active", ch === "release");
+      document.getElementById("tab-staging").classList.toggle("active", ch === "staging");
+      renderChannel(ch);
+    }
+
+    async function loadUpdaterBadge() {
+      try {
+        const u = await fetchJson("./ota/updater.json");
+        const el = document.getElementById("updater-dl");
+        if (u && u.downloadUrl) {
+          el.href = u.downloadUrl;
+          el.textContent = `Updater v${u.versionName}`;
+        }
+      } catch (_) {}
+    }
+
+    renderChannel("release");
+    loadUpdaterBadge();
+  </script>
+</body>
+</html>
