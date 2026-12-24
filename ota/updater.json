@@ -1,7 +1,7 @@
 {
-  "versionCode": 70,
-  "versionName": "1.0.69",
-  "downloadUrl": "https://raw.githubusercontent.com/DaDevMikey/OneROM/seventeenqpr2/ota/test/OneROMUpdater-1.0.69.apk",
-  "sha256": "3f821f78483af5755b447ef3c95f480b652e6a49f09cc0e880de1567c1a57b68",
-  "changelog": "- Added Redownload and install button under Last update\n- Checks server availability first and warns if the update is no longer available\n- Includes revision-aware (-rN) version matching and no fallback to older builds\n- Bumped Software update client to 1.0.69"
+  "versionCode": 71,
+  "versionName": "1.0.70",
+  "downloadUrl": "https://raw.githubusercontent.com/DaDevMikey/OneROM/seventeenqpr2/ota/test/OneROMUpdater-1.0.70.apk",
+  "sha256": "f793b645d445778379f66f5e6474f0a0b0ba51cdc4b5c02176e01ad752dc94e6",
+  "changelog": "- Show friendly \"You're offline\" popup when device is offline or DNS cannot resolve host\n- Added \"Auto-check when online\" option using ConnectivityManager callback\n- Clearer real error messages for non-offline failures\n- Bumped Software update client to 1.0.70"
 }
