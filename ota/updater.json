@@ -1,7 +1,7 @@
 {
-  "versionCode": 77,
-  "versionName": "1.0.76",
-  "downloadUrl": "https://raw.githubusercontent.com/DaDevMikey/OneROM/seventeenqpr2/ota/test/OneROMUpdater-1.0.76.apk",
-  "sha256": "21e9aa8d42e19e81127e867fa01e16e2297582f7d5322738a666f82a1471eaca",
-  "changelog": "- Added client-side min_rom_version and min_app_version_code gating in RomUpdateInfo\n- Automatically skips incompatible patch updates so older ROMs receive the prerequisite base build first\n- Includes 30 FPS animated OneROM OTA theme, wave footer, sleek progress bar, and Rebooting... screen\n- Bumped Software update client to 1.0.76"
+  "versionCode": 78,
+  "versionName": "1.0.77",
+  "downloadUrl": "https://raw.githubusercontent.com/DaDevMikey/OneROM/seventeenqpr2/ota/test/OneROMUpdater-1.0.77.apk",
+  "sha256": "1377c35431fba5a72f6177715f2853cbaa6f666116212fbc41b01e7f28edd676",
+  "changelog": "- Added persistent on-device build/patch version cache so small patches appear in Last update and are not re-offered\n- Switched revision comparison to Long for monotonic build counters (e.g. 9.5.0.4-r50000001)\n- Renamed Test channel to Staging in both the app and OTA manifests\n- Bumped Software update client to 1.0.77"
 }
