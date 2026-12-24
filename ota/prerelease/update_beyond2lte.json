@@ -3,6 +3,21 @@
   "rom_device": "beyond2lte",
   "updates": [
     {
+      "rom_name": "OneROM Zeta 9.5.0.4 (Rev 4)",
+      "rom_device": "beyond2lte",
+      "rom_version": "9.5.0.4-r4",
+      "target_version": "9.5.0.4-r4",
+      "rom_latest": 20261224,
+      "channel": "test",
+      "banner_img": "",
+      "changelog_md": "- Fixed OneROM Software update missing on clean installs (allowlisted com.monsterrom.updater in allowed-system-preload-apps.xml and added preinstalled-packages XML)\n- Bundled OneROM Software update 1.0.69 as a privileged system app with automatic KernelSU-Next root and WRITE_SETTINGS access\n- Added Redownload and install button under Last update (verifies server availability first)\n- Revision-aware (-rN) version matching with no fallback to older builds when download_url is empty\n- Backported SoftwareInfoBannerPreferenceController IllegalAccessError fix from OneROM_next\n- Restored super_night.mpi.v2 & Night mode rear/zoom camera features from OneROM_next\n- Added *.img binary rule to .gitattributes (prevents boot.img ramdisk corruption)\n- Cleaned up .gitattributes/.gitignore and stale build logs",
+      "download_url": "",
+      "file_size": "",
+      "sha256": "",
+      "rom_date": "December 24, 2026",
+      "zip_name": ""
+    },
+    {
       "rom_name": "OneROM Zeta 9.5.0.4 (Rev 3)",
       "rom_device": "beyond2lte",
       "rom_version": "9.5.0.4-r3",
