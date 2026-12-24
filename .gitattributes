@@ -22,6 +22,7 @@
 *.pdf binary
 
 # ROM-specific prebuilt blobs
+prebuilts/extras/twrp_splash/magiskboot binary
 prebuilts/bootable/deprecated-ota/updater binary
 prebuilts/*/*/*/** binary
 unica/mods/csc/*/** binary
