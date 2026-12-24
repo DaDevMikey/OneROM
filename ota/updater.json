@@ -1,7 +1,7 @@
 {
-  "versionCode": 75,
-  "versionName": "1.0.74",
-  "downloadUrl": "https://raw.githubusercontent.com/DaDevMikey/OneROM/seventeenqpr2/ota/test/OneROMUpdater-1.0.74.apk",
-  "sha256": "b0731699484d7191367764751eb379937f04ff174e2344352b1fceed7f4b6a98",
-  "changelog": "- Bundled OTA-only TWRP theme (twrp_ota_ui.zip) built from stock S10 TWRP 3.7.1 (themeversion 6)\n- Theme preserves all stock TWRP pages and overrides only action_page visuals during OTA install\n- Automatically stages ui.zip before recovery reboot and removes it after install and on boot\n- Bumped Software update client to 1.0.74"
+  "versionCode": 76,
+  "versionName": "1.0.75",
+  "downloadUrl": "https://raw.githubusercontent.com/DaDevMikey/OneROM/seventeenqpr2/ota/test/OneROMUpdater-1.0.75.apk",
+  "sha256": "b962ee1c87f93e097cdf554a55817011c28a4b467f7e16a4a4c67c82719719d3",
+  "changelog": "- Rebuilt OTA-only TWRP theme from native OneROM boot animation (all 36 frames at 30 FPS)\n- Animated OneROM pill logo, Galaxy AI stars, and bottom ocean wave footer\n- Sleek single One UI 9.5 progress bar with 30 FPS shimmer overlay\n- Custom Update complete / Rebooting... screen replacing stock action_complete\n- Updated TWRP status strings to show Installing update... and Starting update...\n- Bumped Software update client to 1.0.75"
 }
