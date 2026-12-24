@@ -1,7 +1,7 @@
 {
-  "versionCode": 78,
-  "versionName": "1.0.77",
-  "downloadUrl": "https://raw.githubusercontent.com/DaDevMikey/OneROM/seventeenqpr2/ota/test/OneROMUpdater-1.0.77.apk",
-  "sha256": "1377c35431fba5a72f6177715f2853cbaa6f666116212fbc41b01e7f28edd676",
-  "changelog": "- Added persistent on-device build/patch version cache so small patches appear in Last update and are not re-offered\n- Switched revision comparison to Long for monotonic build counters (e.g. 9.5.0.4-r50000001)\n- Renamed Test channel to Staging in both the app and OTA manifests\n- Bumped Software update client to 1.0.77"
+  "versionCode": 79,
+  "versionName": "1.0.78",
+  "downloadUrl": "https://raw.githubusercontent.com/DaDevMikey/OneROM/seventeenqpr2/ota/test/OneROMUpdater-1.0.78.apk",
+  "sha256": "fa749f7bead1d43af3a39d5695e5197c6dd0b17079780d23832a41cff6d4870c",
+  "changelog": "- Disabled TWRP screen auto-sleep during OTA installs (tw_screen_timeout_secs=0 and tw_no_screen_timeout=1 in both ui.zip and openrecoveryscript)\n- Bumped Software update client to 1.0.78"
 }
