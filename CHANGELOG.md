@@ -1,17 +1,23 @@
 # OneROM Changelog
 
-# 9.5.0.4-r5 (Zeta - Public Beta 4)
+# 9.5.0.4-r6 (Zeta - Public Beta 4)
 All changes since **9.5.0.3**:
 - Base & Firmware:
   - Rebased onto Galaxy S26 Ultra One UI 9.5 Beta 4 donor firmware (`SM-S948B / S948BXXU7ZZLF`, Android 17 QPR2).
   - Fixed CSC version reporting (`S948BOXM7ZZLF` / `SAOMC_SM-S948B`).
-  - Backported `SoftwareInfoBannerPreferenceController$1` `IllegalAccessError` fix and restored `super_night.mpi.v2` Night mode rear/zoom camera features from `OneROM_next`.
+  - Backported `SoftwareInfoBannerPreferenceController$1` `IllegalAccessError` fix from `OneROM_next`.
+  - Ported from Afterlight:
+    - Fixed **AOD battery drain & deep sleep** (`AOD_FULLSCREEN=0`, `AOD_REFRESH_RATE=1`, `DOZE_AP_SLEEP=TRUE`).
+    - Fixed **screen color modes & Eye Comfort Shield** (`TARGET_HAS_HW_MDNIE=true`, `HW_MDNIE=DDI`, `MDNIE_HW=TRUE`, `MDNIE_MODE=65303`, `NATURAL_MODE_TYPE=2`, `DEFAULT_SCREEN_MODE=4`).
+    - Fixed **Night mode, HDR crash, and 0.5x ultrawide camera stuck after capture** (ported `libhigh_dynamic_range.arcsoft.so` & `liblow_light_hdr.arcsoft.so`, switched `VENDOR_LIB_INFO` to `mfhdr.arcsoft.v4`, `llhdr.arcsoft.v4`, `image_codec.samsung.v2`, `hifills.mpi.v1`, added `LLHDR_PROCESSING_TIMEOUT=2000`, disabled integrated photo night mode).
+    - Improved **CPU usage for foreground apps** (added `/dev/cpuset/foreground-boost`, disabled unsupported ADPF hint spinning on Linux 4.14, fixed `gpu_min_clock`/`gpu_max_clock` ownership, and re-triggered perf tuning on first unlock).
+    - Kept UN1CA boot sound (`PowerOn.ogg`).
 - Software Update & Custom OTA Experience:
   - Replaced stock `FotaAgent` flow with integrated **OneROM Software update (`1.0.77`)** as a privileged system app (allowlisted in `allowed-system-preload-apps.xml` + `preinstalled-packages-com.monsterrom.updater.xml` so it appears cleanly on fresh installs with automatic KernelSU-Next root and `WRITE_SETTINGS` access).
   - Default channel set to **Release**; renamed Test channel to **Staging** in both app and manifests.
   - Added live download speed, ETA, Pause/Resume race-condition fix, mid-download Cancel reset with immediate `.part`/`.zip` cleanup, **Redownload and install** under Last update, offline popup with auto-check on reconnect, and in-app self-updates via About.
   - Added persistent on-device build/patch cache (`getEffectiveVersion()`) with `Long`-safe monotonic revision comparison (`-rN`), `min_rom_version` / `min_app_version_code` gating, and no fallback to older builds when a manifest URL is blank.
-  - Added **30 FPS animated OTA-only TWRP screen** built from the native OneROM boot animation (all 36 frames for the `OneROM` pill + Galaxy AI stars and the animated bottom ocean wave footer), sleek single One UI 9.5 progress bar with 30 FPS shimmer overlay, `Installing update...` / `Starting update...` status strings, and custom `Update complete` / `Rebooting...` screen.
+  - Added **30 FPS animated OTA-only TWRP screen (WiP)** built from the native OneROM boot animation (all 36 frames for the `OneROM` pill + Galaxy AI stars and the animated bottom ocean wave footer), sleek single One UI 9.5 progress bar with 30 FPS shimmer overlay, `Installing update...` / `Starting update...` status strings, live 1-line status console, screen-awake mode, and custom `Update complete` / `Rebooting...` screen.
   - Automatic **OneROM `Entering recovery...` TWRP splash** patching on install (preserves kernel, dtbo, and TWRP; removes TeamWin/eromxt splash) via `patch_twrp_splash.sh` + bundled `magiskboot`.
   - Added `BOOT_COMPLETED` post-update receiver checking and deleting `/cache/onerom_status.flag` and posting a high-priority English notification with **View changelog**.
   - Fixed TWRP flashing hang caused by `system.new.dat.br` exceeding 4 GiB by switching to brotli quality 8 with a hard `< 4 GiB` build-time guard, fixed the system capacity check syntax in `updater-script`, and removed the stray `set_progress(0)` reset before boot/kernel flashing.
@@ -47,7 +53,6 @@ All changes since **9.5.0.3**:
   - Added `*.img binary` and `*.zip binary` rules to `.gitattributes` and cleaned up repo language classification.
   - Added `d8` Android SDK build-tools fallback and `WallpaperTilt` null guard.
 - Known Issues / In Progress:
-  - Eye Comfort Shield still does not tint the display on Exynos 9820.
   - Built-in Screen Recording crashes after ~4s and saves a corrupted file (recordings under 4s report no data); `scrcpy` mirroring works.
   - Bluetooth A2DP media audio still routes through the phone speaker (waiting on S24 FE One UI 9.5 donor base).
   - Customization Service (`com.samsung.android.rubin.app`) fails Runestone server authentication (empty certificate chain on unlocked bootloader).

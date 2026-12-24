@@ -65,20 +65,12 @@
     .nav-brand {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       font-weight: 700;
       font-size: 16px;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.01em;
       color: var(--text);
       text-decoration: none;
-    }
-    .nav-pill {
-      display: inline-block;
-      padding: 2px 10px;
-      border-radius: 999px;
-      border: 1.5px solid rgba(255, 255, 255, 0.85);
-      box-shadow: 0 0 12px rgba(96, 165, 250, 0.45);
-      font-size: 13px;
     }
     .nav-links {
       display: flex;
@@ -95,56 +87,14 @@
 
     /* Hero */
     .hero {
-      padding: 84px 0 60px;
+      padding: 76px 0 56px;
       text-align: center;
     }
-    .logo-row {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 18px;
-      margin-bottom: 24px;
-    }
-    .logo-pill {
-      padding: 12px 34px;
-      border-radius: 999px;
-      border: 3px solid #f4f8ff;
-      box-shadow: 0 0 26px rgba(96, 165, 250, 0.55), inset 0 0 14px rgba(96, 165, 250, 0.2);
-      font-size: clamp(32px, 6vw, 52px);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: #ffffff;
-    }
-    .ai-stars {
-      position: relative;
-      width: 56px;
-      height: 56px;
-    }
-    .star {
-      position: absolute;
-      transform-origin: center;
-      animation: twinkle 2.8s ease-in-out infinite;
-    }
-    .star-1 { width: 34px; height: 34px; left: 0; top: 18px; color: #38bdf8; animation-delay: 0s; }
-    .star-2 { width: 22px; height: 22px; left: 26px; top: 2px; color: #1bc5b8; animation-delay: 0.9s; }
-    .star-3 { width: 18px; height: 18px; left: 32px; top: 32px; color: #3b82f6; animation-delay: 1.7s; }
-    @keyframes twinkle {
-      0%, 100% { transform: scale(0.88) rotate(0deg); opacity: 0.78; }
-      50% { transform: scale(1.12) rotate(12deg); opacity: 1; }
-    }
-
-    .badge {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--cyan);
-      background: rgba(27, 197, 184, 0.1);
-      border: 1px solid rgba(27, 197, 184, 0.28);
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 18px;
+    .hero-logo {
+      display: block;
+      margin: 0 auto 24px;
+      width: min(440px, 86vw);
+      height: auto;
     }
     h1 {
       font-size: clamp(28px, 4.4vw, 44px);
@@ -366,10 +316,7 @@
   <div class="ambient"></div>
   <div class="wrap">
     <nav>
-      <a class="nav-brand" href="#">
-        <span class="nav-pill">OneROM</span>
-        <span>Zeta 9.5</span>
-      </a>
+      <a class="nav-brand" href="#">OneROM Zeta 9.5</a>
       <div class="nav-links">
         <a href="#downloads">Downloads</a>
         <a href="#features">Features</a>
@@ -380,15 +327,7 @@
     </nav>
 
     <header class="hero">
-      <div class="logo-row" aria-label="OneROM">
-        <div class="logo-pill">OneROM</div>
-        <div class="ai-stars" aria-hidden="true">
-          <svg class="star star-1" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l2.8 8.2L23 12l-8.2 2.8L12 23l-2.8-8.2L1 12l8.2-2.8z"/></svg>
-          <svg class="star star-2" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l2.8 8.2L23 12l-8.2 2.8L12 23l-2.8-8.2L1 12l8.2-2.8z"/></svg>
-          <svg class="star star-3" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l2.8 8.2L23 12l-8.2 2.8L12 23l-2.8-8.2L1 12l8.2-2.8z"/></svg>
-        </div>
-      </div>
-      <div class="badge">Android 17 QPR2 &middot; One UI 9.5 Public Beta</div>
+      <img class="hero-logo" src="./assets/rom_logo_anim.webp" alt="OneROM" width="440" height="126" />
       <h1>One UI 9.5 for Galaxy S10 &amp; S10+</h1>
       <p class="lead">
         Built on Galaxy S26 Ultra donor firmware with OneKERNEL+-9.5 (Linux 4.14.357 LTS + MGLRU v13), KernelSU-Next, hardware RGB LED controls, and integrated OTA updates.
@@ -526,6 +465,22 @@
       ));
     }
 
+    function compareVersions(a, b) {
+      const parse = s => {
+        const clean = String(s || "").trim();
+        const nums = clean.split("-")[0].split(".").map(x => parseInt(x, 10) || 0);
+        const revM = clean.match(/-r(\d+)/i);
+        return { nums, rev: revM ? parseInt(revM[1], 10) : 0 };
+      };
+      const va = parse(a), vb = parse(b);
+      const len = Math.max(va.nums.length, vb.nums.length);
+      for (let i = 0; i < len; i++) {
+        const d = (va.nums[i] || 0) - (vb.nums[i] || 0);
+        if (d !== 0) return d;
+      }
+      return va.rev - vb.rev;
+    }
+
     async function renderChannel(channel) {
       const grid = document.getElementById("download-cards");
       grid.innerHTML = `<div class="card"><div class="meta">Loading ${channel} builds...</div></div>`;
@@ -534,8 +489,17 @@
 
       for (const dev of DEVICES) {
         try {
-          const data = await fetchJson(manifestUrl(channel, dev.id));
-          const latest = (data.updates && data.updates[0]) || data;
+          const relData = await fetchJson(manifestUrl("release", dev.id));
+          let latest = (relData.updates && relData.updates[0]) || relData;
+          if (channel === "staging") {
+            try {
+              const stgData = await fetchJson(manifestUrl("staging", dev.id));
+              const stgLatest = (stgData.updates && stgData.updates[0]) || stgData;
+              const stgVer = stgLatest.target_version || stgLatest.rom_version || "";
+              const relVer = latest.target_version || latest.rom_version || "";
+              if (compareVersions(stgVer, relVer) > 0) latest = stgLatest;
+            } catch (_) {}
+          }
           if (!changelogInfo && latest.changelog_md) changelogInfo = latest;
           const hasUrl = Boolean(latest.download_url && latest.download_url.trim());
           const ver = escapeHtml(latest.target_version || latest.rom_version || "N/A");
