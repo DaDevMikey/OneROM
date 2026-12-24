@@ -3,6 +3,21 @@
   "rom_device": "beyond1lte",
   "updates": [
     {
+      "rom_name": "OneROM Zeta 9.5.0.4 (Splash Patch)",
+      "rom_device": "beyond1lte",
+      "rom_version": "9.5.0.4-r5",
+      "target_version": "9.5.0.4-r5",
+      "rom_latest": 20261224,
+      "channel": "test",
+      "banner_img": "",
+      "changelog_md": "- Replaces the default TWRP/TeamWin intro splash with the OneROM boot screen and Entering recovery... text\n- Preserves your existing recovery kernel, dtbo, and TWRP installation\n- Works seamlessly with OneROM Software update 1.0.75 (30 FPS animated OTA screen and Rebooting... transition)\n- Small patch update (~1.4 MB) - no full ROM reflash required",
+      "download_url": "https://raw.githubusercontent.com/DaDevMikey/OneROM/seventeenqpr2/ota/test/OneROM_Splash_Patch_9.5.0.4-r5_20261224_beyond1lte.zip",
+      "file_size": "1.4 MB",
+      "sha256": "847a9772b2206e12eb05e043cf6c0e4700c4ac826706d8f1eb2d2a8bf51c2d80",
+      "rom_date": "December 24, 2026",
+      "zip_name": "OneROM_Splash_Patch_9.5.0.4-r5_20261224_beyond1lte.zip"
+    },
+    {
       "rom_name": "OneROM Zeta 9.5.0.4 (Rev 4)",
       "rom_device": "beyond1lte",
       "rom_version": "9.5.0.4-r4",
