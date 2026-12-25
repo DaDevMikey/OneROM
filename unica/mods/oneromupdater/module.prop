@@ -1,0 +1,4 @@
+id=oneromupdater
+name=OneROM Updates
+author=devcore94, DaDevMikey
+description=OneROM OTA updater (based on MonsterUpdater) hooked into FotaAgent without a separate launcher icon.

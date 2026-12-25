@@ -79,6 +79,7 @@ BUILD()
         local DEX_API_LEVEL
         local DEX_FILENAME
 
+        local SMALI_PIDS=()
         while IFS= read -r d; do
             DEX_API_LEVEL="$(cat "$OUTPUT_PATH/dex_api_version" 2> /dev/null)"
 
@@ -99,10 +100,14 @@ BUILD()
             fi
 
             EVAL "smali a -a \"$DEX_API_LEVEL\" -j \"$THREAD_COUNT\" -o \"$OUTPUT_PATH/$DEX_FILENAME\" \"$d\"" &
+            SMALI_PIDS+=("$!")
         done < <(find "$OUTPUT_PATH" -maxdepth 1 -type d -name "smali*")
 
-        # shellcheck disable=SC2046
-        wait $(jobs -p) || exit 1
+        local SMALI_FAILED=0
+        for pid in "${SMALI_PIDS[@]}"; do
+            wait "$pid" || SMALI_FAILED=1
+        done
+        [ "$SMALI_FAILED" -eq 0 ] || exit 1
         rm -rf "$OUTPUT_PATH"/smali*
     fi
 
@@ -112,10 +117,26 @@ BUILD()
 
     EVAL "apktool b -p \"$FRAMEWORK_DIR\" \"$OUTPUT_PATH\"" || exit 1
 
-    find "$OUTPUT_PATH" -maxdepth 1 -type f -name "*.dex" -delete
-
     local FILE_NAME
     FILE_NAME="$(basename "$INPUT_FILE")"
+
+    # Preserve non-DEX resource files inside JARs (e.g. framework.jar res/*.mime.types)
+    if [[ "$INPUT_FILE" == *".jar" ]] && [ -f "$INPUT_FILE" ]; then
+        local PRESERVE_DIR
+        local DIST_JAR_ABS
+        PRESERVE_DIR="$(mktemp -d)"
+        DIST_JAR_ABS="$(realpath "$OUTPUT_PATH/dist/$FILE_NAME")"
+        if unzip -q -o "$INPUT_FILE" "res/*.mime.types" -d "$PRESERVE_DIR" 2>/dev/null; then
+            if [ -d "$PRESERVE_DIR/res" ] && [ -n "$(ls -A "$PRESERVE_DIR/res" 2>/dev/null)" ]; then
+                LOG "- Restoring mime.types resources into ${INPUT_FILE//$WORK_DIR/}"
+                (cd "$PRESERVE_DIR" && zip -q -r -g "$DIST_JAR_ABS" res) || exit 1
+                unzip -l "$DIST_JAR_ABS" | grep -q "debian.mime.types" || { LOGE "Failed to verify debian.mime.types in $DIST_JAR_ABS"; exit 1; }
+            fi
+        fi
+        rm -rf "$PRESERVE_DIR"
+    fi
+
+    find "$OUTPUT_PATH" -maxdepth 1 -type f -name "*.dex" -delete
 
     if [[ "$INPUT_FILE" == *".apk" ]]; then
         local CERT_PREFIX="aosp"

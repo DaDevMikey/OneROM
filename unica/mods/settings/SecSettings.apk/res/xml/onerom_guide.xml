@@ -20,6 +20,5 @@
     <PreferenceCategory android:title="@string/onerom_related_title">
         <Preference android:title="@string/onerom_software_info_link" android:fragment="com.samsung.android.settings.deviceinfo.softwareinfo.SoftwareInfoSettings" />
         <Preference android:title="@string/onerom_rom_settings_title" android:summary="@string/onerom_rom_settings_summary" android:fragment="io.mesalabs.unica.settings.UnicaSettingsFragment" />
-        <Preference android:title="@string/onerom_changelog_title" android:summary="@string/onerom_changelog_summary" android:fragment="io.mesalabs.unica.settings.ChangelogFragment" />
     </PreferenceCategory>
 </PreferenceScreen>

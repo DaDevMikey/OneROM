@@ -1,0 +1,121 @@
+<?xml version="1.0"?>
+<!--
+    OneROM Zeta 9.5 - Minimal Custom TWRP Theme Override (1440x3040)
+    Target: Samsung Galaxy S10 (beyond1lte / beyond2lte)
+
+    Install path:
+      - /sdcard/TWRP/theme/ui.xml  (runtime override, recommended for testing)
+      - OR /res/ui.xml             (baked into TWRP ramdisk)
+    Companion image:
+      - custom_ota_bg.png (1440x3040 PNG) placed in the same folder:
+        /sdcard/TWRP/theme/custom_ota_bg.png  OR  /res/images/custom_ota_bg.png
+-->
+<recovery>
+    <details>
+        <resolution width="1440" height="3040"/>
+        <author>OneROM Team</author>
+        <title>OneROM Zeta 9.5 OTA</title>
+        <description>Minimal frameless OTA update UI for Galaxy S10 (1440x3040)</description>
+        <preview>custom_ota_bg.png</preview>
+        <themeversion>6</themeversion>
+    </details>
+
+    <resources>
+        <font name="font_status" filename="RobotoCondensed-Regular.ttf" size="42"/>
+        <font name="font_small" filename="RobotoCondensed-Regular.ttf" size="30"/>
+        <image name="custom_ota_bg" filename="custom_ota_bg"/>
+    </resources>
+
+    <variables>
+        <variable name="ui_progress" value="0" persist="0"/>
+        <variable name="custom_total_progress" value="0" persist="0"/>
+        <variable name="custom_patch_status" value="Preparing OneROM Zeta 9.5 update..." persist="0"/>
+        <variable name="ui_text" value="Preparing OneROM Zeta 9.5 update..." persist="0"/>
+
+        <variable name="bg_color" value="#07090F"/>
+        <variable name="text_primary" value="#F4F6FB"/>
+        <variable name="text_secondary" value="#B0B8C9"/>
+        <variable name="bar_track" value="#242C3D"/>
+        <variable name="bar_step_fill" value="#4DA3FF"/>
+        <variable name="bar_total_fill" value="#2BD999"/>
+    </variables>
+
+    <pages>
+        <!-- Active OTA flashing screen: no buttons, no navbar, no console output -->
+        <page name="action_page">
+            <background color="%bg_color%"/>
+
+            <!-- Full-screen custom background placeholder (1440x3040) -->
+            <image>
+                <image resource="custom_ota_bg"/>
+                <placement x="0" y="0" w="1440" h="3040"/>
+            </image>
+
+            <!-- Single clean status text label -->
+            <text style="font_status">
+                <font resource="font_status" color="%text_primary%"/>
+                <placement x="720" y="2180" placement="5"/>
+                <text>%custom_patch_status%</text>
+            </text>
+
+            <!-- Top progress bar: current step / patch progress (0-100%) -->
+            <text style="font_small">
+                <font resource="font_small" color="%text_secondary%"/>
+                <placement x="120" y="2325" placement="0"/>
+                <text>Current step</text>
+            </text>
+
+            <text style="font_small">
+                <font resource="font_small" color="%text_secondary%"/>
+                <placement x="1320" y="2325" placement="2"/>
+                <text>%ui_progress%%</text>
+            </text>
+
+            <progressbar>
+                <placement x="120" y="2380" w="1200" h="20"/>
+                <color foreground="%bar_step_fill%" background="%bar_track%" radius="10"/>
+                <data name="ui_progress"/>
+            </progressbar>
+
+            <!-- Bottom progress bar: overall update process (0-100%) -->
+            <text style="font_small">
+                <font resource="font_small" color="%text_secondary%"/>
+                <placement x="120" y="2465" placement="0"/>
+                <text>Overall progress</text>
+            </text>
+
+            <text style="font_small">
+                <font resource="font_small" color="%text_secondary%"/>
+                <placement x="1320" y="2465" placement="2"/>
+                <text>%custom_total_progress%%</text>
+            </text>
+
+            <progressbar>
+                <placement x="120" y="2520" w="1200" h="20"/>
+                <color foreground="%bar_total_fill%" background="%bar_track%" radius="10"/>
+                <data name="custom_total_progress"/>
+            </progressbar>
+
+            <!-- Subtle English safety notice -->
+            <text style="font_small">
+                <font resource="font_small" color="%text_secondary%"/>
+                <placement x="720" y="2640" placement="5"/>
+                <text>Do not turn off your device during installation.</text>
+            </text>
+        </page>
+
+        <!-- Minimal fallback page in case TWRP enters action_complete briefly before reboot -->
+        <page name="action_complete">
+            <background color="%bg_color%"/>
+            <image>
+                <image resource="custom_ota_bg"/>
+                <placement x="0" y="0" w="1440" h="3040"/>
+            </image>
+            <text style="font_status">
+                <font resource="font_status" color="%text_primary%"/>
+                <placement x="720" y="2420" placement="5"/>
+                <text>Update complete. Rebooting...</text>
+            </text>
+        </page>
+    </pages>
+</recovery>

@@ -5,86 +5,40 @@ from pathlib import Path
 
 
 def patch_update_check_activity(smali_path: Path) -> bool:
+    """Redirect FotaAgent's UpdateCheckActivity directly to OneROMUpdater."""
     src = smali_path.read_text(encoding="utf-8")
     orig = src
 
-    # 0. Implement View.OnClickListener directly on UpdateCheckActivity
-    if "# interfaces" not in src:
-        src = re.sub(
-            r"(\.source [^\n]+\n)",
-            r"\1\n# interfaces\n.implements Landroid/view/View$OnClickListener;\n",
-            src,
-            count=1,
-        )
-    elif "Landroid/view/View$OnClickListener;" not in src:
-        src = src.replace(
-            "# interfaces\n",
-            "# interfaces\n.implements Landroid/view/View$OnClickListener;\n",
-            1,
-        )
-
-    # 1. Replace button label in onCreate() with "Powered by DaManMikey" and re-bind setListeners()
-    btn_pat = re.compile(
-        r"const p1, 0x[0-9a-fA-F]+\s+"
-        r"invoke-virtual \{p0, p1\}, Landroid/content/Context;->getString\(I\)Ljava/lang/String;\s+"
-        r"move-result-object p1\s+"
-        r"const-string v0, \"\"\s+"
-        r"invoke-virtual \{p0, v0, p1\}, Lcom/idm/fotaagent/enabler/ui/common/BaseActivity\$Managed\$WithButtons;->setButtons\(Ljava/lang/CharSequence;Ljava/lang/CharSequence;\)V"
-    )
-    btn_rep = (
-        'const-string p1, "Powered by DaManMikey"\n\n'
-        '    const-string v0, ""\n\n'
-        '    invoke-virtual {p0, v0, p1}, Lcom/idm/fotaagent/enabler/ui/common/BaseActivity$Managed$WithButtons;->setButtons(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)V\n\n'
-        '    invoke-virtual {p0}, Lcom/idm/fotaagent/enabler/ui/updatecheck/UpdateCheckActivity;->setListeners()V'
-    )
-    src, n1 = btn_pat.subn(btn_rep, src, count=1)
-
-    # 2. Replace setListeners() to attach `this` directly as View.OnClickListener
-    set_pat = re.compile(
-        r"\.method public setListeners\(\)V\s+.*?\.end method",
+    redirect_pat = re.compile(
+        r"(\.method public onCreate\(Landroid/os/Bundle;\)V\s+\.(?:registers|locals) \d+\s+)(.*?)(\.end method)",
         flags=re.S,
     )
-    set_rep = (
-        ".method public setListeners()V\n"
-        "    .locals 1\n\n"
-        "    iget-object v0, p0, Lcom/idm/fotaagent/enabler/ui/common/BaseActivity$Managed$WithButtons;->btHighEmphasis:Landroid/widget/Button;\n\n"
-        "    if-eqz v0, :cond_0\n\n"
-        "    invoke-virtual {v0, p0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V\n\n"
-        "    :cond_0\n"
+    redirect_body = (
+        "invoke-super {p0, p1}, Lcom/idm/fotaagent/enabler/ui/common/BaseActivity$Managed$WithButtons$WithInformation;->onCreate(Landroid/os/Bundle;)V\n\n"
+        "    :try_start_onerom\n"
+        "    new-instance p1, Landroid/content/Intent;\n\n"
+        '    const-string v0, "com.onerom.updater.SOFTWARE_UPDATE_SETTINGS"\n\n'
+        "    invoke-direct {p1, v0}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V\n\n"
+        "    const/high16 v0, 0x2000000\n\n"
+        "    invoke-virtual {p1, v0}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;\n\n"
+        "    invoke-virtual {p0, p1}, Landroid/content/Context;->startActivity(Landroid/content/Intent;)V\n"
+        "    :try_end_onerom\n"
+        "    .catch Ljava/lang/Exception; {:try_start_onerom .. :try_end_onerom} :catch_onerom\n\n"
+        "    goto :cond_done\n\n"
+        "    :catch_onerom\n"
+        "    move-exception p1\n\n"
+        "    :cond_done\n"
+        "    invoke-virtual {p0}, Landroid/app/Activity;->finish()V\n\n"
         "    return-void\n"
-        ".end method\n\n"
-        ".method public onClick(Landroid/view/View;)V\n"
-        "    .locals 0\n\n"
-        "    invoke-direct {p0}, Lcom/idm/fotaagent/enabler/ui/updatecheck/UpdateCheckActivity;->runInitByUser()V\n\n"
-        "    return-void\n"
-        ".end method"
     )
-    src, n2 = set_pat.subn(set_rep, src, count=1)
+    # Ensure at least 1 local (v0) or 3 registers (p0, p1, v0)
+    def repl(m):
+        header = re.sub(r"\.registers \d+", ".registers 3", m.group(1))
+        header = re.sub(r"\.locals \d+", ".locals 1", header)
+        return header + redirect_body + m.group(3)
 
-    # 3. Replace runInitByUser() with a brief OneROM info AlertDialog
-    run_pat = re.compile(
-        r"\.method private runInitByUser\(\)V\s+.*?\.end method",
-        flags=re.S,
-    )
-    run_rep = (
-        ".method private runInitByUser()V\n"
-        "    .locals 3\n\n"
-        "    new-instance v0, Landroid/app/AlertDialog$Builder;\n\n"
-        "    invoke-direct {v0, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V\n\n"
-        '    const-string v1, "OneROM Zeta 9.5"\n\n'
-        "    invoke-virtual {v0, v1}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;\n\n"
-        '    const-string v1, "Version: 9.5.0.4 (Android 17 QPR2)\\\\nBase: One UI 9.5 Beta 4 (S948BXXU7ZZLF)\\\\nKernel: OneKernel-9.5\\\\nDeveloper: DaManMikey"\n\n'
-        "    invoke-virtual {v0, v1}, Landroid/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;\n\n"
-        '    const-string v1, "OK"\n\n'
-        "    const/4 v2, 0x0\n\n"
-        "    invoke-virtual {v0, v1, v2}, Landroid/app/AlertDialog$Builder;->setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;\n\n"
-        "    invoke-virtual {v0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;\n\n"
-        "    return-void\n"
-        ".end method"
-    )
-    src, n3 = run_pat.subn(run_rep, src, count=1)
-
-    if n1 == 0 and n2 == 0 and n3 == 0:
+    src, n = redirect_pat.subn(repl, src, count=1)
+    if n == 0:
         return False
 
     if src != orig:

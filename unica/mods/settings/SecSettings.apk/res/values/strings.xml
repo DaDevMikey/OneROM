@@ -18,6 +18,14 @@
     <string name="onerom_ksu_mode_title">KernelSU hook mode</string>
     <string name="onerom_device_codename_title">Device codename</string>
     <string name="onerom_bixby_category_title">Bixby key</string>
+    <string name="onerom_hardware_settings_title">Hardware</string>
+    <string name="onerom_back_led_category_title">Rear RGB LED</string>
+    <string name="onerom_led_enable_title">Enable rear LED</string>
+    <string name="onerom_led_enable_summary">Control the MAX86915 heart-rate RGB LED on the back of the device</string>
+    <string name="onerom_led_mode_title">LED effect</string>
+    <string name="onerom_led_brightness_title">Brightness</string>
+    <string name="onerom_led_speed_title">Animation speed</string>
+    <string name="onerom_led_saturation_title">Color saturation</string>
     <string name="onerom_bixby_single_action_title">Single press</string>
     <string name="onerom_bixby_double_action_title">Double press</string>
     <string name="onerom_bixby_hold_action_title">Press and hold</string>

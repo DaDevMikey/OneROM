@@ -37,9 +37,9 @@
 .method public onClick(Landroid/view/View;)V
     .locals 2
 
-    iget-object p0, p0, Lio/mesalabs/unica/settings/SoftwareInfoBannerPreferenceController$1;->this$0:Lio/mesalabs/unica/settings/SoftwareInfoBannerPreferenceController;
+    invoke-virtual {p1}, Landroid/view/View;->getContext()Landroid/content/Context;
 
-    iget-object p0, p0, Lcom/android/settingslib/core/AbstractPreferenceController;->mContext:Landroid/content/Context;
+    move-result-object p0
 
     if-eqz p0, :cond_0
 

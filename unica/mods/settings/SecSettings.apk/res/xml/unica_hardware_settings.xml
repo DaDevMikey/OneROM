@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen android:title="@string/onerom_hardware_settings_title" settings:hierarchicalParentFragment="io.mesalabs.unica.settings.UnicaSettingsFragment" settings:topLevelPreferenceKey="unica_hardware_settings"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:settings="http://schemas.android.com/apk/res-auto">
+    <PreferenceCategory android:title="@string/onerom_bixby_category_title" android:key="onerom_hardware_bixby_cat">
+        <SecDropDownPreference android:title="@string/onerom_bixby_single_action_title" android:key="onerom_bixby_single_action" android:summary="%s" settings:controller="io.mesalabs.unica.settings.extra.BixbyKeyActionPreferenceController" />
+        <SecDropDownPreference android:title="@string/onerom_bixby_double_action_title" android:key="onerom_bixby_double_action" android:summary="%s" settings:controller="io.mesalabs.unica.settings.extra.BixbyKeyActionPreferenceController" />
+        <SecDropDownPreference android:title="@string/onerom_bixby_hold_action_title" android:key="onerom_bixby_hold_action" android:summary="%s" settings:controller="io.mesalabs.unica.settings.extra.BixbyKeyActionPreferenceController" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="@string/onerom_back_led_category_title" android:key="onerom_hardware_led_cat">
+        <SecSwitchPreference android:title="@string/onerom_led_enable_title" android:key="onerom_led_enable" android:summary="@string/onerom_led_enable_summary" settings:controller="io.mesalabs.unica.settings.hardware.BackLedPreferenceController" />
+        <SecDropDownPreference android:title="@string/onerom_led_mode_title" android:key="onerom_led_mode" android:summary="%s" android:entries="@array/onerom_led_mode_entries" android:entryValues="@array/onerom_led_mode_values" android:defaultValue="0" settings:controller="io.mesalabs.unica.settings.hardware.BackLedPreferenceController" />
+        <SecDropDownPreference android:title="@string/onerom_led_brightness_title" android:key="onerom_led_brightness" android:summary="%s" android:entries="@array/onerom_led_brightness_entries" android:entryValues="@array/onerom_led_brightness_values" android:defaultValue="96" settings:controller="io.mesalabs.unica.settings.hardware.BackLedPreferenceController" />
+        <SecDropDownPreference android:title="@string/onerom_led_speed_title" android:key="onerom_led_speed" android:summary="%s" android:entries="@array/onerom_led_speed_entries" android:entryValues="@array/onerom_led_speed_values" android:defaultValue="10" settings:controller="io.mesalabs.unica.settings.hardware.BackLedPreferenceController" />
+        <SecDropDownPreference android:title="@string/onerom_led_saturation_title" android:key="onerom_led_saturation" android:summary="%s" android:entries="@array/onerom_led_saturation_entries" android:entryValues="@array/onerom_led_saturation_values" android:defaultValue="255" settings:controller="io.mesalabs.unica.settings.hardware.BackLedPreferenceController" />
+    </PreferenceCategory>
+</PreferenceScreen>

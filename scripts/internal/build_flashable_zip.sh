@@ -754,7 +754,11 @@ while IFS= read -r f; do
 
         LOG "- Compressing $PARTITION.new.dat"
         # https://android.googlesource.com/platform/build/+/refs/tags/android-15.0.0_r1/tools/releasetools/common.py#3585
-        EVAL "brotli --quality=\"$BROTLI_QUALITY\" --output=\"$TMP_DIR/$PARTITION.new.dat.br\" \"$TMP_DIR/$PARTITION.new.dat\"" || exit 1
+        if command -v brotli-rs >/dev/null 2>&1; then
+            EVAL "brotli-rs -c -q9 -w22 \"$TMP_DIR/$PARTITION.new.dat\" \"$TMP_DIR/$PARTITION.new.dat.br\"" || exit 1
+        else
+            EVAL "brotli --quality=\"$BROTLI_QUALITY\" --output=\"$TMP_DIR/$PARTITION.new.dat.br\" \"$TMP_DIR/$PARTITION.new.dat\"" || exit 1
+        fi
         BR_SIZE="$(stat -c%s "$TMP_DIR/$PARTITION.new.dat.br")"
         if [ "$BR_SIZE" -ge 4294967296 ]; then
             LOGE "$PARTITION.new.dat.br is $BR_SIZE bytes (>= 4 GiB). Legacy updater will hang due to 32-bit size truncation."

@@ -1,53 +1,56 @@
 # OneROM Changelog
 
-# 9.5.0.4-r6 (Zeta - Public Beta 4)
+# 9.5.0.4-r7 (Zeta - Public Beta 4)
 All changes since **9.5.0.3**:
 - Base & Firmware:
   - Rebased onto Galaxy S26 Ultra One UI 9.5 Beta 4 donor firmware (`SM-S948B / S948BXXU7ZZLF`, Android 17 QPR2).
   - Fixed CSC version reporting (`S948BOXM7ZZLF` / `SAOMC_SM-S948B`).
   - Backported `SoftwareInfoBannerPreferenceController$1` `IllegalAccessError` fix from `OneROM_next`.
-  - Ported from Afterlight:
-    - Fixed **AOD battery drain & deep sleep** (`AOD_FULLSCREEN=0`, `AOD_REFRESH_RATE=1`, `DOZE_AP_SLEEP=TRUE`).
-    - Fixed **screen color modes & Eye Comfort Shield** (`TARGET_HAS_HW_MDNIE=true`, `HW_MDNIE=DDI`, `MDNIE_HW=TRUE`, `MDNIE_MODE=65303`, `NATURAL_MODE_TYPE=2`, `DEFAULT_SCREEN_MODE=4`).
-    - Fixed **Night mode, HDR crash, and 0.5x ultrawide camera stuck after capture** (ported `libhigh_dynamic_range.arcsoft.so` & `liblow_light_hdr.arcsoft.so`, switched `VENDOR_LIB_INFO` to `mfhdr.arcsoft.v4`, `llhdr.arcsoft.v4`, `image_codec.samsung.v2`, `hifills.mpi.v1`, added `LLHDR_PROCESSING_TIMEOUT=2000`, disabled integrated photo night mode).
-    - Improved **CPU usage for foreground apps** (added `/dev/cpuset/foreground-boost`, disabled unsupported ADPF hint spinning on Linux 4.14, fixed `gpu_min_clock`/`gpu_max_clock` ownership, and re-triggered perf tuning on first unlock).
-    - Kept UN1CA boot sound (`PowerOn.ogg`).
-- Software Update & Custom OTA Experience:
-  - Replaced stock `FotaAgent` flow with integrated **OneROM Software update (`1.0.77`)** as a privileged system app (allowlisted in `allowed-system-preload-apps.xml` + `preinstalled-packages-com.monsterrom.updater.xml` so it appears cleanly on fresh installs with automatic KernelSU-Next root and `WRITE_SETTINGS` access).
-  - Default channel set to **Release**; renamed Test channel to **Staging** in both app and manifests.
-  - Added live download speed, ETA, Pause/Resume race-condition fix, mid-download Cancel reset with immediate `.part`/`.zip` cleanup, **Redownload and install** under Last update, offline popup with auto-check on reconnect, and in-app self-updates via About.
-  - Added persistent on-device build/patch cache (`getEffectiveVersion()`) with `Long`-safe monotonic revision comparison (`-rN`), `min_rom_version` / `min_app_version_code` gating, and no fallback to older builds when a manifest URL is blank.
-  - Added **30 FPS animated OTA-only TWRP screen (WiP)** built from the native OneROM boot animation (all 36 frames for the `OneROM` pill + Galaxy AI stars and the animated bottom ocean wave footer), sleek single One UI 9.5 progress bar with 30 FPS shimmer overlay, `Installing update...` / `Starting update...` status strings, live 1-line status console, screen-awake mode, and custom `Update complete` / `Rebooting...` screen.
-  - Automatic **OneROM `Entering recovery...` TWRP splash** patching on install (preserves kernel, dtbo, and TWRP; removes TeamWin/eromxt splash) via `patch_twrp_splash.sh` + bundled `magiskboot`.
-  - Added `BOOT_COMPLETED` post-update receiver checking and deleting `/cache/onerom_status.flag` and posting a high-priority English notification with **View changelog**.
-  - Fixed TWRP flashing hang caused by `system.new.dat.br` exceeding 4 GiB by switching to brotli quality 8 with a hard `< 4 GiB` build-time guard, fixed the system capacity check syntax in `updater-script`, and removed the stray `set_progress(0)` reset before boot/kernel flashing.
-- Stability & Crash Fixes:
-  - Disabled ART userfaultfd GC (`ro.dalvik.vm.enable_uffd_gc=false`) to prevent `HeapTaskDaemon` `SIGABRT` (`fastSubstring`) random crashes on Linux `4.14.356+`.
+- Display, AOD & Color:
+  - Fixed **Eye Comfort Shield** and **Screen Mode** (Vivid, Natural, Basic, AMOLED Photo/Cinema) by bridging `blue_light_filter`, `blue_light_filter_opacity`, and `screen_mode_setting` directly to DDI mDNIe inside `SemMdnieManagerService` (`services.jar`, `platform/exynos9820/patches/miscs/patch_mdnie.py`).
+  - Restored **Fullscreen AOD** (`AOD_FULLSCREEN=1`) while keeping `AOD_REFRESH_RATE=1`, `AOD_ITEM=activeclock=6,aodversion=7`, and `DOZE_AP_SLEEP=TRUE`.
+  - Updated LCD/display floating features (`HW_MDNIE=DDI`, `MDNIE_HW=TRUE`, `MDNIE_MODE=65303`, `REDDISH_COMPENSATION=0`, `WIDE_COLOR_GAMUT=TRUE`, `HFR_SUPPORTED_REFRESH_RATE=60`, `DEFAULT_SCREEN_MODE=4`).
+- Performance, UI & Stability:
+  - Fixed **One UI Home** rapid app open/close choppiness and crashes: defaulted `debug.hwui.renderer=skiagl` and `ro.hwui.use_vulkan=false` (matching `skiaglthreaded`), set `debug.hwui.use_hint_manager=false` in `product/etc/build.prop`, and set `debug.sf.latch_unsignaled=0` and `debug.sf.disable_backpressure=0`.
+  - Fixed foreground CPU tuning init script: split `onerom-updater-su.sh` out of `s10-user-defaults.rc` so Android `init` executes `foreground-boost` cpuset, ADPF disable, GPU clock ownership, and EMS/devfreq tuning cleanly.
+  - Added `libhigh_dynamic_range_bokeh.so`, ArcSoft HDR libs, `image_codec.samsung.v2`, `MMFW_SUPPORT_PHOTOHDR=TRUE`, and `4K60` physical zoom support.
+  - Disabled ART userfaultfd GC (`ro.dalvik.vm.enable_uffd_gc=false`) to prevent `HeapTaskDaemon` `SIGABRT` random crashes on Linux `4.14.356+`.
   - Disabled HWC virtual display (`debug.sf.enable_hwc_vds=0`) so `scrcpy` mirroring works and screenshots no longer crash apps or the device.
   - Fixed S10+ `vendor.samsung.hardware.snap-service` `SIGABRT` (`libImageTagger.camera.samsung.so`).
-- Performance & Optimizations:
-  - Enabled threaded Skia GL RenderEngine (`debug.renderengine.backend=skiaglthreaded`).
-  - Enabled FUSE passthrough (`persist.sys.fuse.passthrough.enable=true`).
-  - Disabled background Perfetto tracing (`persist.traced.enable=0`, `persist.traced_perf.enable=0`).
-  - Switched `pm.dexopt` defaults to `speed-profile` (`shared=speed`).
-- Display & UI:
+  - Enabled threaded Skia GL RenderEngine (`debug.renderengine.backend=skiaglthreaded`), FUSE passthrough (`persist.sys.fuse.passthrough.enable=true`), disabled background Perfetto tracing (`persist.traced.enable=0`, `persist.traced_perf.enable=0`), and switched `pm.dexopt` defaults to `speed-profile` (`shared=speed`).
+- Software Update & Custom OTA Experience (WiP):
+  - Integrated **OneROM Software update (`1.0.80`)** as a preinstalled privileged system app using `getonerom.dev`, with automatic KernelSU-Next root and `WRITE_SETTINGS` access.
+  - Default channel set to **Release**; renamed Test channel to **Staging** in both app and manifests.
+  - Added live download speed, ETA, Pause/Resume/Cancel with immediate `.part`/`.zip` cleanup, **Redownload and install** under Last update, offline popup with auto-check on reconnect, and in-app self-updates via About.
+  - Added persistent on-device build/patch cache (`getEffectiveVersion()`) with `Long`-safe monotonic revision comparison (`-rN`), `min_rom_version` / `min_app_version_code` gating, and no fallback to older builds when a manifest URL is blank.
+  - Added **30 FPS animated OTA-only TWRP screen (WiP)** built from the native OneROM boot animation (all 36 frames for the `OneROM` logo + Galaxy AI stars and the animated bottom ocean wave footer), sleek single One UI 9.5 progress bar with shimmer, `Installing update...` / `Starting update...` status strings, live 1-line status console, screen-awake mode, and custom `Update complete` / `Rebooting...` screen.
+  - Automatic **OneROM `Entering recovery...` TWRP splash** patching on install (preserves kernel, dtbo, and TWRP; removes TeamWin/eromxt splash) via `patch_twrp_splash.sh` + bundled `magiskboot`.
+  - Added `BOOT_COMPLETED` post-update receiver checking and deleting `/cache/onerom_status.flag` and posting a high-priority English notification with **View changelog**.
+  - Fixed TWRP flashing hang caused by `system.new.dat.br` exceeding 4 GiB by switching to `brotli-rs` `-q9 -w22` with a hard `< 4 GiB` build-time guard, fixed the system capacity check syntax in `updater-script`, and removed the stray `set_progress(0)` reset before boot/kernel flashing.
+- Display, UI & OneROM Features:
+  - Updated **Known Beta Bugs** popup to `9.5.0.4-r7` (removed Hotspot and Eye Comfort notes, moved OTA overlay WiP to Notes); removed duplicate in-ROM changelog links and stubbed legacy `OneROMHelper.showChangelog`.
   - Expanded Bixby key actions: Trigger mode (`Always`, `Screen on only`, `Unlocked only`), `Mute / Vibrate / Sound`, `Mute / Sound toggle`, `Modes and Routines`, and `Custom app` picker.
   - Upgraded animated bootanimation to **1080p (`1080x2280`)** with calm ArtisanROM-style layered silk waves, neon `OneROM` logo, animated Galaxy AI sparkles, and `Powered by: DaManMikey`.
+  - Kept UN1CA boot sound (`PowerOn.ogg`).
   - Fixed **Quick Reboot** crash in OneROM Settings (`ctl.restart zygote` instead of unsupported `userspace` reboot).
   - Allowlisted `MotionPhoto.apk` in `S10AppCodeOverrides`.
-  - Made the **Beta build** warning banner clickable to display Known Beta Bugs.
   - Lowered `status_bar_camera_top_margin` and tightened cutout padding on `beyond1lte` and `beyond2lte`.
   - Added animated Galaxy AI sparkle inside the `OneROM` banner in Software information and OneROM Settings (`rom_logo_anim.webp`), and made OneROM Settings read `ro.unica.version` dynamically.
-  - Removed duplicate `OneROM Updates` row, Advanced reboot options, and Developer options from OneROM Settings main screen.
+  - Added `Hardware` category in **OneROM Settings** containing Bixby key customization and **Rear RGB LED** controls (enable, effect mode, brightness, speed, saturation via SELinux-safe init triggers).
+  - Integrated `knoxpatch` (`KnoxPatchHooks`, ICD/SAK/DRK/StorageManagerService/KmxService bypasses), `pif` (`PlayIntegrityHooks`), and `keybox` (`KeyboxImitationHooks`).
+  - Granted Samsung Health sensor permissions declaratively via `default-permissions-shealth.xml`.
 - Kernel & Connectivity:
   - Upgraded `OneKERNEL+-9.5` to Linux **`4.14.357` LTS** with **Multi-Gen LRU (MGLRU v13)**, KernelSU-Next `v3.4.2` (`33355-5 / UAPI 5`), and `ocfs2`/`ima`/`inet_defrag` security fixes (kernel work credited to AaronB / `aaronthetechie1`).
-  - Set default CPU governor to **`performance`** (via kernel defconfig + `s10-user-defaults.rc`) along with `deadline` I/O scheduler, `fq_codel` qdisc, `CONFIG_F2FS_UNFAIR_RWSEM`, and VM tuning (`swappiness=60`, `dirty_background_ratio=5`, `dirty_ratio=15`).
+  - Set default CPU governor to **`performance`** (via kernel defconfig) along with `deadline` I/O scheduler, `fq_codel` qdisc, `CONFIG_F2FS_UNFAIR_RWSEM`, and VM tuning.
   - Fixed power-off auto-reboot (`CLUSTER0_WDTRESET`) in `drivers/cpufreq/exynos-acme.c` (`__exynos_cpufreq_suspend()`).
   - Ported `CONFIG_MAX86915_POWERSHARE_LED` rear RGB LED (`hrm_rainbow` sysfs) driver (credit: `siliconKRNL` via `Exynoobs_crew`) and `exynos_tmu` DTS temperature override support (credit: `FelcoX`).
   - Fixed Mobile Hotspot over Wi-Fi sharing on **both `beyond1lte` (S10) and `beyond2lte` (S10+)** (`dnsmasq` pidfile + `netd` `posix_spawn` flags for Linux 4.14).
-  - Added `Hardware` category in **OneROM Settings** containing Bixby key customization and **Rear RGB LED** controls (enable, effect mode, brightness, speed, saturation via SELinux-safe init triggers).
-  - Integrated `knoxpatch` (`KnoxPatchHooks`, ICD/SAK/DRK/StorageManagerService/KmxService bypasses), `pif` (`PlayIntegrityHooks`), and `keybox` (`KeyboxImitationHooks`) from MonsterROM / UN1CA to fix Samsung Health and enable Play Integrity spoofing.
-  - Granted Samsung Health sensor permissions declaratively via `default-permissions-shealth.xml` and added `/dev/jsqz`, `stune`, `cpuset/sf`, and `zram0` tuning in `s10-user-defaults.rc`.
+- Known Issues:
+  - 0.5x ultrawide camera capture fails after capture (`Camera failed` — `CAM(4)` buffer size mismatch with `JPEG_R`).
+  - Screen Mode advanced sliders (Vivid) do not apply properly yet.
+  - Bluetooth A2DP media audio still routes through the phone speaker.
+  - Built-in Screen Recording crashes after ~4s (`scrcpy` mirroring works).
+  - Customization Service Runestone auth fails on unlocked bootloader.
 - Build System & Repository:
   - Added Smart Build (`--smart-build` / `--keep-smart-build-files`) and automatic Debug/Beta/Unofficial build warnings in OneROM Settings.
   - Added `*.img binary` and `*.zip binary` rules to `.gitattributes` and cleaned up repo language classification.

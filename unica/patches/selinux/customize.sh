@@ -171,6 +171,25 @@ if os.path.exists(plat_p):
             f.writelines(clean_plat)
         print('- Deduplicated system_and_vendor_property_type in plat_sepolicy.cil')
 
+# Allow init to write /sys/power/hrm_rainbow/* for OneROM Hardware -> Rear RGB LED
+if os.path.exists(plat_p):
+    with open(plat_p, 'r') as f:
+        plat_txt = f.read()
+    if 'sysfs_hrm_rainbow' not in plat_txt:
+        hrm_cil = (
+            '\n; OneROM MAX86915 rear RGB LED sysfs control\n'
+            '(type sysfs_hrm_rainbow)\n'
+            '(roletype object_r sysfs_hrm_rainbow)\n'
+            '(typeattributeset file_type (sysfs_hrm_rainbow))\n'
+            '(typeattributeset sysfs_type (sysfs_hrm_rainbow))\n'
+            '(genfscon sysfs /power/hrm_rainbow (u object_r sysfs_hrm_rainbow ((s0) (s0))))\n'
+            '(allow init sysfs_hrm_rainbow (dir (read open search getattr)))\n'
+            '(allow init sysfs_hrm_rainbow (file (read write open getattr setattr)))\n'
+        )
+        with open(plat_p, 'a') as f:
+            f.write(hrm_cil)
+        print('- Added sysfs_hrm_rainbow SELinux policy to plat_sepolicy.cil')
+
 # Clean duplicate declarations from product_sepolicy.cil
 prod_p = os.path.join(work_dir, 'product/etc/selinux/product_sepolicy.cil')
 if os.path.exists(prod_p):

@@ -16,6 +16,33 @@ on property:persist.sys.onerom.headline=true
 on property:persist.sys.onerom.headline=false
     setprop persist.debug.sysui.headline false
 
+on property:persist.sys.onerom.led.mode=*
+    write /sys/power/hrm_rainbow/mode ${persist.sys.onerom.led.mode}
+
+on property:persist.sys.onerom.led.period_ms=*
+    write /sys/power/hrm_rainbow/period_ms ${persist.sys.onerom.led.period_ms}
+
+on property:persist.sys.onerom.led.step=*
+    write /sys/power/hrm_rainbow/step ${persist.sys.onerom.led.step}
+
+on property:persist.sys.onerom.led.brightness=*
+    write /sys/power/hrm_rainbow/brightness ${persist.sys.onerom.led.brightness}
+
+on property:persist.sys.onerom.led.saturation=*
+    write /sys/power/hrm_rainbow/saturation ${persist.sys.onerom.led.saturation}
+
+on property:persist.sys.onerom.led.r_en=*
+    write /sys/power/hrm_rainbow/r_en ${persist.sys.onerom.led.r_en}
+
+on property:persist.sys.onerom.led.g_en=*
+    write /sys/power/hrm_rainbow/g_en ${persist.sys.onerom.led.g_en}
+
+on property:persist.sys.onerom.led.b_en=*
+    write /sys/power/hrm_rainbow/b_en ${persist.sys.onerom.led.b_en}
+
+on property:persist.sys.onerom.led.enable=*
+    write /sys/power/hrm_rainbow/enable ${persist.sys.onerom.led.enable}
+
 service s10-user-defaults /system/bin/sh /system/etc/s10-user-defaults.sh
     class late_start
     user shell
@@ -24,15 +51,93 @@ service s10-user-defaults /system/bin/sh /system/etc/s10-user-defaults.sh
     disabled
     oneshot
 
+service onerom-updater-su /system/bin/sh /system/etc/onerom-updater-su.sh
+    class late_start
+    user root
+    group root
+    seclabel u:r:ksu:s0
+    disabled
+    oneshot
+
+on init
+    mkdir /dev/cpuset/sf 0775 system system
+    write /dev/cpuset/sf/cpus 0-7
+    write /dev/cpuset/sf/mems 0
+    chown system system /dev/cpuset/sf/tasks
+    chown system system /dev/cpuset/sf/cgroup.procs
+    chown system system /dev/cpuset/sf/cpus
+    chmod 0664 /dev/cpuset/sf/tasks
+    chmod 0664 /dev/cpuset/sf/cgroup.procs
+    chmod 0664 /dev/cpuset/sf/cpus
+    mkdir /dev/cpuset/foreground-boost 0775 system system
+    write /dev/cpuset/foreground-boost/cpus 0-7
+    write /dev/cpuset/foreground-boost/mems 0
+    chown system system /dev/cpuset/foreground-boost/tasks
+    chown system system /dev/cpuset/foreground-boost/cgroup.procs
+    chown system system /dev/cpuset/foreground-boost/cpus
+    chmod 0664 /dev/cpuset/foreground-boost/tasks
+    chmod 0664 /dev/cpuset/foreground-boost/cgroup.procs
+    chmod 0664 /dev/cpuset/foreground-boost/cpus
+
+on early-boot
+    # Grant cameraserver (group camera) access to the hardware JPEG squeezer
+    chown mediacodec camera /dev/jsqz
+    chmod 0660 /dev/jsqz
+    # ADPF hint sessions are unsupported on Linux 4.14; disable before zygote
+    setprop debug.hwui.use_hint_manager false
+    setprop debug.sf.enable_adpf_cpu_hint false
+
+on boot
+    write /proc/sys/vm/page-cluster 0
+    setprop persist.sys.disable_rescue true
+    setprop persist.sys.enable_rescue false
+    setprop persist.sys.rescue_level 0
+    setprop sys.rescue_boot_count 0
+
 on property:sys.boot_completed=1
     start s10-user-defaults
-    write /sys/devices/system/cpu/cpufreq/policy0/scaling_governor performance
-    write /sys/devices/system/cpu/cpufreq/policy4/scaling_governor performance
-    write /sys/devices/system/cpu/cpufreq/policy6/scaling_governor performance
-    write /proc/sys/vm/swappiness 60
-    write /proc/sys/vm/vfs_cache_pressure 100
+    start onerom-updater-su
+    trigger onerom_perf95
+
+on property:sys.user.0.ce_available=true
+    trigger onerom_perf95
+
+on onerom_perf95
+    chown system system /sys/kernel/gpu/gpu_min_clock
+    chmod 0664 /sys/kernel/gpu/gpu_min_clock
+    chown system system /sys/kernel/gpu/gpu_max_clock
+    chmod 0664 /sys/kernel/gpu/gpu_max_clock
+    write /sys/devices/system/cpu/cpufreq/policy4/schedutil/up_rate_limit_us 500
+    write /sys/devices/system/cpu/cpufreq/policy6/schedutil/up_rate_limit_us 1000
+    write /sys/devices/system/cpu/cpufreq/policy4/schedutil/down_rate_limit_us 5000
+    write /sys/devices/system/cpu/cpufreq/policy6/schedutil/down_rate_limit_us 4000
+    write /sys/devices/system/cpu/cpufreq/policy0/schedutil/freqvar_boost "160 949000 130 1456000 110 1742000 100"
+    write /sys/devices/system/cpu/cpufreq/policy4/schedutil/freqvar_boost "160 962000 130 1508000 110 2002000 100"
+    write /sys/devices/system/cpu/cpufreq/policy6/schedutil/freqvar_boost "160 936000 130 1456000 115 2080000 100"
+    write /sys/devices/system/cpu/cpufreq/policy6/schedutil/freqvar_st_boost 20
+    write /proc/sys/kernel/sched_util_clamp_min_rt_default 0
+    write /sys/kernel/ems/energy_weight "6 1 1"
+    write /sys/kernel/ems/init_util/initial_util_type 1
+    write /sys/class/devfreq/17000010.devfreq_mif/interactive/target_load "60 676000:75 845000:78 1014000:80 1352000:85 1794000:90 2093000:99"
+    write /sys/block/sda/queue/iosched/slice_idle 0
+    write /sys/block/sda/queue/iosched/group_idle 0
+    write /sys/block/sda/queue/iosched/back_seek_penalty 1
+    write /sys/block/sda/queue/iosched/quantum 16
+    write /sys/block/sda/queue/iosched/low_latency 1
+    write /sys/block/sda/queue/iostats 0
+    write /sys/block/sda/queue/add_random 0
+    write /sys/block/sda/queue/read_ahead_kb 256
+    write /sys/block/sda/queue/nr_requests 256
+    write /proc/sys/kernel/sched_schedstats 0
+    write /proc/sys/vm/swappiness 100
+    write /proc/sys/vm/vfs_cache_pressure 80
     write /proc/sys/vm/dirty_background_ratio 5
-    write /proc/sys/vm/dirty_ratio 15
+    write /proc/sys/vm/dirty_ratio 20
+    write /sys/block/zram0/writeback_limit_enable 1
+    write /sys/block/zram0/writeback_limit 0
+    chmod 0444 /sys/block/zram0/writeback_limit_enable
+    chmod 0444 /sys/block/zram0/writeback_limit
+    chmod 0400 /sys/block/zram0/writeback
 
 on property:sys.onerom.bootanim.ready=1
     exec_background u:r:init:s0 root root -- /system/bin/sh -c "sleep 25; /system/bin/setprop service.bootanim.exit 1"

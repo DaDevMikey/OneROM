@@ -1,0 +1,2 @@
+# Enable built-in Play Integrity Fix by default (matches MonsterROM behavior)
+persist.sys.unica.pif=true

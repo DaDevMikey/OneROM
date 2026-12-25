@@ -13,11 +13,6 @@
         <SecSwitchPreference android:title="@string/unica_gphotos_title" android:key="unica_gphotos" settings:controller="io.mesalabs.unica.settings.extra.GooglePhotosPreferenceController" />
         <SecSwitchPreference android:title="@string/unica_games_spoof_title" android:key="unica_games_spoof" settings:controller="io.mesalabs.unica.settings.extra.GamesPropsPreferenceController" />
     </PreferenceCategory>
-    <PreferenceCategory android:title="@string/onerom_bixby_category_title">
-      <SecDropDownPreference android:title="@string/onerom_bixby_single_action_title" android:key="onerom_bixby_single_action" android:summary="%s" settings:controller="io.mesalabs.unica.settings.extra.BixbyKeyActionPreferenceController" />
-      <SecDropDownPreference android:title="@string/onerom_bixby_double_action_title" android:key="onerom_bixby_double_action" android:summary="%s" settings:controller="io.mesalabs.unica.settings.extra.BixbyKeyActionPreferenceController" />
-      <SecDropDownPreference android:title="@string/onerom_bixby_hold_action_title" android:key="onerom_bixby_hold_action" android:summary="%s" settings:controller="io.mesalabs.unica.settings.extra.BixbyKeyActionPreferenceController" />
-    </PreferenceCategory>
     <PreferenceCategory android:title="@string/onerom_experimental_category_title">
       <Preference android:title="@string/onerom_backup_settings_title" android:key="onerom_backup_settings" android:summary="@string/onerom_backup_settings_summary" settings:controller="io.mesalabs.unica.settings.BackupRestorePreferenceController" />
       <Preference android:title="@string/onerom_restore_settings_title" android:key="onerom_restore_settings" android:summary="@string/onerom_restore_settings_summary" settings:controller="io.mesalabs.unica.settings.BackupRestorePreferenceController" />

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<exceptions>
+    <exception package="com.sec.android.app.shealth">
+        <permission name="android.permission.BODY_SENSORS" fixed="false"/>
+        <permission name="android.permission.BODY_SENSORS_BACKGROUND" fixed="false"/>
+        <permission name="android.permission.health.READ_HEART_RATE" fixed="false"/>
+        <permission name="android.permission.health.WRITE_HEART_RATE" fixed="false"/>
+        <permission name="android.permission.health.READ_OXYGEN_SATURATION" fixed="false"/>
+        <permission name="android.permission.health.WRITE_OXYGEN_SATURATION" fixed="false"/>
+    </exception>
+</exceptions>

@@ -3,6 +3,10 @@ tools/apktool/
 __pycache__/
 *.pyc
 possiblyimportant/
+external/onerom-updater/.gradle/
+external/onerom-updater/build/
+external/onerom-updater/app/build/
+external/onerom-updater/local.properties
 
 # MacOS files
 *.DS_Store
@@ -13,6 +17,8 @@ possiblyimportant/
 # Cert
 security/extremerom_platform.x509.pem
 security/extremerom_platform.pk8
+security/collaborator_90_platform.x509.pem
+security/collaborator_90_platform.pk8
 
 #
 # We don't want to ignore the following even if they are dot-files

@@ -42,11 +42,11 @@ fi
 LOG_STEP_OUT
 
 LOG_STEP_IN "- Setting SF flags and UI performance optimizations"
-SET_PROP "vendor" "debug.sf.latch_unsignaled" "1"
+SET_PROP "vendor" "debug.sf.latch_unsignaled" "0"
 SET_PROP "product" "ro.dalvik.vm.enable_uffd_gc" "false"
 SET_PROP "system" "ro.dalvik.vm.enable_uffd_gc" "false"
 SET_PROP "vendor" "debug.sf.enable_gl_backpressure" "0"
-SET_PROP "vendor" "debug.sf.disable_backpressure" "1"
+SET_PROP "vendor" "debug.sf.disable_backpressure" "0"
 SET_PROP "vendor" "renderthread.skia.reduceopstasksplitting" "true"
 SET_PROP "vendor" "debug.hwui.render_dirty_regions" "false"
 SET_PROP "vendor" "debug.hwui.skia_tracing_enabled" "false"
@@ -137,10 +137,12 @@ SET_PROP "system" "persist.device_config.runtime_native.usap_pool_enabled" "true
 SET_PROP "system" "persist.device_config.activity_manager_native_boot.use_freezer" "true"
 SET_PROP "system" "debug.hwui.skia_atrace_enabled" "false"
 SET_PROP "vendor" "renderthread.skia.reduceopstasksplitting" "true"
-SET_PROP "product" "debug.hwui.use_hint_manager" "true"
-SET_PROP "product" "debug.sf.latch_unsignaled" "1"
-SET_PROP "product" "debug.sf.disable_backpressure" "1"
+SET_PROP "product" "debug.hwui.use_hint_manager" "false"
+SET_PROP "product" "debug.sf.latch_unsignaled" "0"
+SET_PROP "product" "debug.sf.disable_backpressure" "0"
 SET_PROP "product" "debug.sf.enable_gl_backpressure" "0"
+SET_PROP "system" "debug.hwui.renderer" "skiagl"
+SET_PROP "system" "ro.hwui.use_vulkan" "false"
 SET_PROP "product" "debug.sf.high_fps_late_app_phase_offset_ns" "0"
 SET_PROP "product" "debug.sf.high_fps_late_sf_phase_offset_ns" "0"
 
@@ -184,5 +186,12 @@ if [ -f "$FF_PATH" ]; then
     else
         sed -i 's|</SecFloatingFeatureSet>|    <SEC_FLOATING_FEATURE_BIXBY_SUPPORT_LONG_KEY_SERVICE>FALSE</SEC_FLOATING_FEATURE_BIXBY_SUPPORT_LONG_KEY_SERVICE>\n</SecFloatingFeatureSet>|' "$FF_PATH"
     fi
+fi
+LOG_STEP_OUT
+
+LOG_STEP_IN "- Patching SemMdnieManagerService for DDI Eye Comfort Shield & Screen Mode"
+if [ -f "$WORK_DIR/system/system/framework/services.jar" ]; then
+    python3 "$MODPATH/patch_mdnie.py" "$WORK_DIR/system/system/framework/services.jar" || exit 1
+    SET_METADATA "system" "system/framework/services.jar" 0 0 644 "u:object_r:system_file:s0"
 fi
 LOG_STEP_OUT

@@ -15,3 +15,5 @@ PY
 
 SET_METADATA "system" "system/etc/init/s10-user-defaults.rc" 0 0 644 "u:object_r:system_file:s0" || return 1
 SET_METADATA "system" "system/etc/s10-user-defaults.sh" 0 0 644 "u:object_r:system_file:s0" || return 1
+SET_METADATA "system" "system/etc/onerom-updater-su.sh" 0 0 755 "u:object_r:system_file:s0" || return 1
+SET_METADATA "system" "system/etc/default-permissions/default-permissions-shealth.xml" 0 0 644 "u:object_r:system_file:s0" || return 1

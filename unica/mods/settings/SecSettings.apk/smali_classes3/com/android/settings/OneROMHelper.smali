@@ -456,6 +456,58 @@
 
     invoke-static/range {v0 .. v5}, Lcom/android/settings/OneROMHelper;->addSwitch(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)Landroidx/preference/SecSwitchPreference;
 
+    return-void
+.end method
+
+.method public static buildHardwareScreen(Landroidx/preference/PreferenceFragmentCompat;)V
+    .registers 10
+
+    if-nez p0, :cond_hw_ok
+
+    return-void
+
+    :cond_hw_ok
+    invoke-virtual {p0}, Landroidx/preference/PreferenceFragmentCompat;->getContext()Landroid/content/Context;
+
+    move-result-object v1
+
+    if-nez v1, :cond_hw_ctx
+
+    return-void
+
+    :cond_hw_ctx
+    invoke-virtual {p0}, Landroidx/preference/PreferenceFragmentCompat;->getPreferenceScreen()Landroidx/preference/PreferenceScreen;
+
+    move-result-object v0
+
+    if-nez v0, :cond_hw_has_scr
+
+    invoke-virtual {p0}, Landroidx/preference/PreferenceFragmentCompat;->getPreferenceManager()Landroidx/preference/PreferenceManager;
+
+    move-result-object v0
+
+    invoke-virtual {v0, v1}, Landroidx/preference/PreferenceManager;->createPreferenceScreen(Landroid/content/Context;)Landroidx/preference/PreferenceScreen;
+
+    move-result-object v0
+
+    invoke-virtual {p0, v0}, Landroidx/preference/PreferenceFragmentCompat;->setPreferenceScreen(Landroidx/preference/PreferenceScreen;)V
+
+    :cond_hw_has_scr
+    move-object p0, v0
+
+    const-string v0, "onerom_bixby_trigger_mode"
+
+    invoke-virtual {p0, v0}, Landroidx/preference/PreferenceScreen;->findPreference(Ljava/lang/CharSequence;)Landroidx/preference/Preference;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_hw_build
+
+    return-void
+
+    :cond_hw_build
+    invoke-virtual {p0}, Landroidx/preference/PreferenceGroup;->removeAll()V
+
     .line 596
     const-string v0, "Bixby key actions"
 
@@ -577,7 +629,504 @@
 
     invoke-static {v0, v1, v3, v4, v2}, Lcom/android/settings/OneROMHelper;->setupBixbyPref(Landroidx/preference/PreferenceCategory;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)V
 
+    const-string v0, "Rear RGB LED"
+
+    invoke-static {p0, v1, v0}, Lcom/android/settings/OneROMHelper;->addCategory(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;)Landroidx/preference/PreferenceCategory;
+
+    move-result-object v7
+
+    const-string v2, "onerom_led_enable"
+
+    const-string v3, "Enable rear LED"
+
+    const-string v4, "Control the MAX86915 heart-rate RGB LED on the back of the device"
+
+    const/4 v5, 0x0
+
+    move-object v0, v7
+
+    invoke-static/range {v0 .. v5}, Lcom/android/settings/OneROMHelper;->addSwitch(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)Landroidx/preference/SecSwitchPreference;
+
+    move-result-object v2
+
+    const-string v3, "persist.sys.onerom.led.enable"
+
+    const-string v4, "0"
+
+    invoke-static {v3, v4}, Landroid/os/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v4
+
+    const-string v5, "1"
+
+    invoke-virtual {v5, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v6
+
+    invoke-virtual {v2, v6}, Landroidx/preference/TwoStatePreference;->setChecked(Z)V
+
+    new-instance v4, Lcom/android/settings/OneROMHelper$LedSwitchListener;
+
+    invoke-direct {v4, v3, v7}, Lcom/android/settings/OneROMHelper$LedSwitchListener;-><init>(Ljava/lang/String;Landroidx/preference/PreferenceCategory;)V
+
+    invoke-virtual {v2, v4}, Landroidx/preference/Preference;->setOnPreferenceChangeListener(Landroidx/preference/Preference$OnPreferenceChangeListener;)V
+
+    # --- Mode dropdown ---
+    const-string v2, "onerom_led_mode"
+
+    const-string v3, "LED effect"
+
+    const/4 v4, 0x3
+
+    new-array v4, v4, [Ljava/lang/String;
+
+    const-string v5, "Rainbow cycle"
+
+    const/4 v0, 0x0
+
+    aput-object v5, v4, v0
+
+    const-string v5, "Pastel sweep"
+
+    const/4 v0, 0x1
+
+    aput-object v5, v4, v0
+
+    const-string v5, "White breathe"
+
+    const/4 v0, 0x2
+
+    aput-object v5, v4, v0
+
+    const/4 v5, 0x3
+
+    new-array v5, v5, [Ljava/lang/String;
+
+    const-string v0, "0"
+
+    const/4 v6, 0x0
+
+    aput-object v0, v5, v6
+
+    const-string v0, "1"
+
+    const/4 v6, 0x1
+
+    aput-object v0, v5, v6
+
+    const-string v0, "2"
+
+    const/4 v6, 0x2
+
+    aput-object v0, v5, v6
+
+    const-string v0, "persist.sys.onerom.led.mode"
+
+    const-string v6, "0"
+
+    move-object v8, v6
+
+    move-object v6, v5
+
+    move-object v5, v4
+
+    move-object v4, v3
+
+    move-object v3, v2
+
+    move-object v2, v1
+
+    move-object v1, v7
+
+    move-object v7, v0
+
+    invoke-static/range {v1 .. v8}, Lcom/android/settings/OneROMHelper;->addLedList(Landroidx/preference/PreferenceCategory;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+
+    move-object v7, v1
+
+    move-object v1, v2
+
+    # --- Brightness dropdown ---
+    const-string v2, "onerom_led_brightness"
+
+    const-string v3, "Brightness"
+
+    const/4 v4, 0x5
+
+    new-array v4, v4, [Ljava/lang/String;
+
+    const-string v5, "Low (32)"
+
+    const/4 v0, 0x0
+
+    aput-object v5, v4, v0
+
+    const-string v5, "Medium (64)"
+
+    const/4 v0, 0x1
+
+    aput-object v5, v4, v0
+
+    const-string v5, "Default (96)"
+
+    const/4 v0, 0x2
+
+    aput-object v5, v4, v0
+
+    const-string v5, "High (128)"
+
+    const/4 v0, 0x3
+
+    aput-object v5, v4, v0
+
+    const-string v5, "Maximum (255)"
+
+    const/4 v0, 0x4
+
+    aput-object v5, v4, v0
+
+    const/4 v5, 0x5
+
+    new-array v5, v5, [Ljava/lang/String;
+
+    const-string v0, "32"
+
+    const/4 v6, 0x0
+
+    aput-object v0, v5, v6
+
+    const-string v0, "64"
+
+    const/4 v6, 0x1
+
+    aput-object v0, v5, v6
+
+    const-string v0, "96"
+
+    const/4 v6, 0x2
+
+    aput-object v0, v5, v6
+
+    const-string v0, "128"
+
+    const/4 v6, 0x3
+
+    aput-object v0, v5, v6
+
+    const-string v0, "255"
+
+    const/4 v6, 0x4
+
+    aput-object v0, v5, v6
+
+    const-string v0, "persist.sys.onerom.led.brightness"
+
+    const-string v6, "96"
+
+    move-object v8, v6
+
+    move-object v6, v5
+
+    move-object v5, v4
+
+    move-object v4, v3
+
+    move-object v3, v2
+
+    move-object v2, v1
+
+    move-object v1, v7
+
+    move-object v7, v0
+
+    invoke-static/range {v1 .. v8}, Lcom/android/settings/OneROMHelper;->addLedList(Landroidx/preference/PreferenceCategory;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+
+    move-object v7, v1
+
+    move-object v1, v2
+
+    # --- Speed dropdown ---
+    const-string v2, "onerom_led_speed"
+
+    const-string v3, "Animation speed"
+
+    const/4 v4, 0x4
+
+    new-array v4, v4, [Ljava/lang/String;
+
+    const-string v5, "Fast (5 ms)"
+
+    const/4 v0, 0x0
+
+    aput-object v5, v4, v0
+
+    const-string v5, "Normal (10 ms)"
+
+    const/4 v0, 0x1
+
+    aput-object v5, v4, v0
+
+    const-string v5, "Slow (20 ms)"
+
+    const/4 v0, 0x2
+
+    aput-object v5, v4, v0
+
+    const-string v5, "Very slow (40 ms)"
+
+    const/4 v0, 0x3
+
+    aput-object v5, v4, v0
+
+    const/4 v5, 0x4
+
+    new-array v5, v5, [Ljava/lang/String;
+
+    const-string v0, "5"
+
+    const/4 v6, 0x0
+
+    aput-object v0, v5, v6
+
+    const-string v0, "10"
+
+    const/4 v6, 0x1
+
+    aput-object v0, v5, v6
+
+    const-string v0, "20"
+
+    const/4 v6, 0x2
+
+    aput-object v0, v5, v6
+
+    const-string v0, "40"
+
+    const/4 v6, 0x3
+
+    aput-object v0, v5, v6
+
+    const-string v0, "persist.sys.onerom.led.period_ms"
+
+    const-string v6, "10"
+
+    move-object v8, v6
+
+    move-object v6, v5
+
+    move-object v5, v4
+
+    move-object v4, v3
+
+    move-object v3, v2
+
+    move-object v2, v1
+
+    move-object v1, v7
+
+    move-object v7, v0
+
+    invoke-static/range {v1 .. v8}, Lcom/android/settings/OneROMHelper;->addLedList(Landroidx/preference/PreferenceCategory;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+
+    move-object v7, v1
+
+    move-object v1, v2
+
+    # --- Separate R / G / B LED toggles ---
+    const-string v2, "onerom_led_r_en"
+
+    const-string v3, "Red LED"
+
+    const-string v4, "Include red channel (LED2)"
+
+    const-string v5, "persist.sys.onerom.led.r_en"
+
+    move-object v0, v7
+
+    invoke-static/range {v0 .. v5}, Lcom/android/settings/OneROMHelper;->addLedChannelSwitch(Landroidx/preference/PreferenceCategory;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+
+    const-string v2, "onerom_led_g_en"
+
+    const-string v3, "Green LED"
+
+    const-string v4, "Include green channel (LED3)"
+
+    const-string v5, "persist.sys.onerom.led.g_en"
+
+    move-object v0, v7
+
+    invoke-static/range {v0 .. v5}, Lcom/android/settings/OneROMHelper;->addLedChannelSwitch(Landroidx/preference/PreferenceCategory;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+
+    const-string v2, "onerom_led_b_en"
+
+    const-string v3, "Blue LED"
+
+    const-string v4, "Include blue channel (LED4)"
+
+    const-string v5, "persist.sys.onerom.led.b_en"
+
+    move-object v0, v7
+
+    invoke-static/range {v0 .. v5}, Lcom/android/settings/OneROMHelper;->addLedChannelSwitch(Landroidx/preference/PreferenceCategory;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+
+    # --- Hide children initially when LED is OFF ---
+    const-string v3, "persist.sys.onerom.led.enable"
+
+    const-string v4, "0"
+
+    invoke-static {v3, v4}, Landroid/os/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v4
+
+    const-string v5, "1"
+
+    invoke-virtual {v5, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v4
+
+    invoke-static {v7, v4}, Lcom/android/settings/OneROMHelper$LedSwitchListener;->updateChildrenVisibility(Landroidx/preference/PreferenceCategory;Z)V
+
+    const-string v0, "Sensors"
+
+    invoke-static {p0, v1, v0}, Lcom/android/settings/OneROMHelper;->addCategory(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;)Landroidx/preference/PreferenceCategory;
+
+    move-result-object v0
+
+    new-instance v6, Lcom/android/settings/OneROMHelper$HrmTestClickListener;
+
+    invoke-direct {v6, v1}, Lcom/android/settings/OneROMHelper$HrmTestClickListener;-><init>(Landroid/content/Context;)V
+
+    const-string v2, "onerom_hrm_check"
+
+    const-string v3, "Check heart rate sensor"
+
+    const-string v4, "Inspect MAX86917 rear optical heart-rate sensor status"
+
+    move-object v5, v4
+
+    move-object v4, v3
+
+    move-object v3, v2
+
+    move-object v2, v1
+
+    move-object v1, v0
+
+    invoke-static/range {v1 .. v6}, Lcom/android/settings/OneROMHelper;->addPreference(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroidx/preference/Preference$OnPreferenceClickListener;)Landroidx/preference/Preference;
+
     .line 631
+    :cond_hw_done
+    return-void
+.end method
+
+.method private static addLedList(Landroidx/preference/PreferenceCategory;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    .registers 16
+
+    invoke-static {p6, p7}, Landroid/os/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    const/4 v1, 0x0
+
+    aget-object v7, p4, v1
+
+    array-length v2, p5
+
+    :goto_find_sum
+    if-ge v1, v2, :cond_sum_ready
+
+    aget-object v3, p5, v1
+
+    invoke-virtual {v0, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v3
+
+    if-eqz v3, :cond_next_sum
+
+    array-length v3, p4
+
+    if-ge v1, v3, :cond_sum_ready
+
+    aget-object v7, p4, v1
+
+    goto :cond_sum_ready
+
+    :cond_next_sum
+    add-int/lit8 v1, v1, 0x1
+
+    goto :goto_find_sum
+
+    :cond_sum_ready
+    new-instance v0, Lcom/android/settings/OneROMHelper$LedListListener;
+
+    move-object v1, p1
+
+    move-object v2, p3
+
+    move-object v3, p4
+
+    move-object v4, p5
+
+    move-object v5, p6
+
+    move-object v6, p7
+
+    invoke-direct/range {v0 .. v6}, Lcom/android/settings/OneROMHelper$LedListListener;-><init>(Landroid/content/Context;Ljava/lang/String;[Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+
+    move-object v5, v0
+
+    move-object v0, p0
+
+    move-object v1, p1
+
+    move-object v2, p2
+
+    move-object v3, p3
+
+    move-object v4, v7
+
+    invoke-static/range {v0 .. v5}, Lcom/android/settings/OneROMHelper;->addPreference(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroidx/preference/Preference$OnPreferenceClickListener;)Landroidx/preference/Preference;
+
+    return-void
+.end method
+
+.method private static addLedChannelSwitch(Landroidx/preference/PreferenceCategory;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    .registers 12
+
+    move-object v0, p0
+
+    move-object v1, p1
+
+    move-object v2, p2
+
+    move-object v3, p3
+
+    move-object v4, p4
+
+    const/4 v5, 0x1
+
+    invoke-static/range {v0 .. v5}, Lcom/android/settings/OneROMHelper;->addSwitch(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)Landroidx/preference/SecSwitchPreference;
+
+    move-result-object v0
+
+    const-string v1, "1"
+
+    invoke-static {p5, v1}, Landroid/os/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {v1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    invoke-virtual {v0, v1}, Landroidx/preference/TwoStatePreference;->setChecked(Z)V
+
+    new-instance v1, Lcom/android/settings/OneROMHelper$LedSwitchListener;
+
+    invoke-direct {v1, p5}, Lcom/android/settings/OneROMHelper$LedSwitchListener;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v0, v1}, Landroidx/preference/Preference;->setOnPreferenceChangeListener(Landroidx/preference/Preference$OnPreferenceChangeListener;)V
+
     return-void
 .end method
 
@@ -1640,11 +2189,46 @@
 
     invoke-direct {v5, v1}, Lcom/android/settings/OneROMHelper$13;-><init>(Landroid/content/Context;)V
 
+    const-string v2, "ro.unica.version"
+
+    const-string v3, ""
+
+    invoke-static {v2, v3}, Landroid/os/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v3
+
+    if-eqz v3, :cond_ver_ok
+
+    const-string v2, "ro.onerom.version"
+
+    const-string v3, "9.5.0.4-r4"
+
+    invoke-static {v2, v3}, Landroid/os/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
+
+    :cond_ver_ok
+    new-instance v3, Ljava/lang/StringBuilder;
+
+    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v4, "Zeta "
+
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v4
+
     const-string v2, "unica_rom_version"
 
     const-string v3, "ROM version"
-
-    const-string v4, "Zeta 9.5.0.4"
 
     invoke-static/range {v0 .. v5}, Lcom/android/settings/OneROMHelper;->addPreference(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroidx/preference/Preference$OnPreferenceClickListener;)Landroidx/preference/Preference;
 
@@ -1889,6 +2473,61 @@
     .line 448
     :cond_129
     :goto_129
+    new-instance v6, Lcom/android/settings/OneROMHelper$HardwareClickListener;
+
+    invoke-direct {v6, v1}, Lcom/android/settings/OneROMHelper$HardwareClickListener;-><init>(Landroid/content/Context;)V
+
+    const-string v3, "unica_hardware_settings"
+
+    const-string v4, "Hardware"
+
+    const-string v5, "Bixby key and rear RGB LED controls"
+
+    move-object v8, v2
+
+    move-object v2, v1
+
+    move-object v1, v8
+
+    invoke-static/range {v1 .. v6}, Lcom/android/settings/OneROMHelper;->addPreference(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroidx/preference/Preference$OnPreferenceClickListener;)Landroidx/preference/Preference;
+
+    move-result-object p0
+
+    move-object v1, v2
+
+    move-object v2, v8
+
+    invoke-virtual {v1}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v0
+
+    const-string v3, "sec_ic_settings_devicecare"
+
+    invoke-virtual {v1}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
+
+    move-result-object v4
+
+    invoke-virtual {v0, v3, v7, v4}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+
+    move-result v0
+
+    if-eqz v0, :cond_hw_icon_done
+
+    :try_start_hw_icon
+    invoke-virtual {v1, v0}, Landroid/content/Context;->getDrawable(I)Landroid/graphics/drawable/Drawable;
+
+    move-result-object v0
+
+    invoke-virtual {p0, v0}, Landroidx/preference/Preference;->setIcon(Landroid/graphics/drawable/Drawable;)V
+    :try_end_hw_icon
+    .catch Ljava/lang/Exception; {:try_start_hw_icon .. :try_end_hw_icon} :catch_hw_icon
+
+    goto :cond_hw_icon_done
+
+    :catch_hw_icon
+    move-exception v0
+
+    :cond_hw_icon_done
     new-instance v6, Lcom/android/settings/OneROMHelper$19;
 
     invoke-direct {v6, v1}, Lcom/android/settings/OneROMHelper$19;-><init>(Landroid/content/Context;)V
@@ -2797,13 +3436,13 @@
 
     invoke-direct {v0, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
 
-    const-string p0, "Known Beta Bugs (9.5.0.4)"
+    const-string p0, "Known Beta Bugs (9.5.0.4-r7)"
 
     invoke-virtual {v0, p0}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
     move-result-object p0
 
-    const-string v0, "The following issues are known in OneROM Zeta 9.5.0.4 (Public Beta):\n\n\u2022 Bluetooth A2DP media audio: media still routes through the phone speaker (waiting on S24 FE One UI 9.5 donor base for cleaner audio offload handoff).\n\n\u2022 Eye Comfort Shield: still does not tint the display on Exynos 9820.\n\n\u2022 Built-in Screen Recording: crashes after ~4s and saves a corrupted video (under 4s reports no data). scrcpy mirroring works.\n\n\u2022 Customization Service: fails Runestone authentication (empty certificate chain on unlocked bootloader).\n\nNotes:\n\u2022 Mobile Hotspot over Wi-Fi sharing: fixed on Galaxy S10 (beyond1lte), untested on Galaxy S10+ (beyond2lte)."
+    const-string v0, "The following issues are known in OneROM Zeta 9.5.0.4-r7 (Public Beta):\n\n\u2022 0.5x Ultrawide camera capture: taking a 0.5x photo fails after capture with Camera failed (CAM(4) buffer size mismatch with JPEG_R).\n\n\u2022 Bluetooth A2DP media audio: media still routes through the phone speaker (waiting on S24 FE One UI 9.5 donor base for cleaner audio offload handoff).\n\n\u2022 Built-in Screen Recording: crashes after ~4s and saves a corrupted video (under 4s reports no data). scrcpy mirroring works.\n\n\u2022 Customization Service: fails Runestone authentication (empty certificate chain on unlocked bootloader).\n\nNotes:\n\u2022 OTA update overlay: custom TWRP flashing screen is still WiP."
 
     invoke-virtual {p0, v0}, Landroid/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
@@ -2823,46 +3462,8 @@
 .end method
 
 .method public static showChangelog(Landroid/content/Context;)V
-    .registers 3
+    .registers 1
 
-    .line 652
-    if-nez p0, :cond_3
-
-    return-void
-
-    .line 653
-    :cond_3
-    new-instance v0, Landroid/app/AlertDialog$Builder;
-
-    invoke-direct {v0, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
-
-    .line 654
-    const-string p0, "OneROM Zeta 9.5 Changelog"
-
-    invoke-virtual {v0, p0}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
-
-    move-result-object p0
-
-    .line 655
-    const-string v0, "OneROM Zeta 9.5.0.4 (Android 17 QPR2)\nBuild: S948BXXU7ZZLF \u2022 Exynos 9820\nKernel: OneKERNEL+-9.5 (Linux 4.14.357, MGLRU v13, perf gov)\nKernelSU-Next: 3.4.2 (uapi 5)\n\nChanges in Zeta 9.5.0.4 (Beta 4):\n\u2022 Rebased onto S26 Ultra Beta 4 (S948BXXU7ZZLF)\n\u2022 Fixed CSC version reporting (S948BOXM7ZZLF)\n\u2022 Upgraded OneKERNEL+-9.5 to Linux 4.14.357 LTS + MGLRU v13 + ocfs2/ima/inet_defrag security fixes\n\u2022 Set default CPU governor to performance + deadline/fq_codel/f2fs_unfair_rwsem tuning\n\u2022 Fixed Mobile Hotspot over Wi-Fi sharing on beyond1lte (untested on beyond2lte)\n\u2022 Disabled uffd GC to fix random HeapTaskDaemon crashes\n\u2022 Disabled HWC VDS (fixes scrcpy & screenshot crashes)\n\u2022 Applied skiaglthreaded, FUSE passthrough & traced=0\n\u2022 Switched pm.dexopt to speed-profile / shared=speed\n\u2022 Allowlisted MotionPhoto.apk in S10AppCodeOverrides\n\u2022 Expanded Bixby key actions: Trigger mode, Mute/Vibrate/Sound, Mute/Sound toggle, Modes & Routines, and Custom app picker\n\u2022 Fixed Quick Reboot crash (ctl.restart zygote)\n\u2022 Upgraded bootanimation to 1080p calm ArtisanROM-style waves\n\u2022 Clickable Beta build warning opens Known Beta Bugs popup\n\u2022 Adjusted status bar cutout padding & animated OneROM banners\n\u2022 Added Smart Build & updated FotaAgent popup"
-
-    invoke-virtual {p0, v0}, Landroid/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
-
-    move-result-object p0
-
-    .line 674
-    const-string v0, "Close"
-
-    const/4 v1, 0x0
-
-    invoke-virtual {p0, v0, v1}, Landroid/app/AlertDialog$Builder;->setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
-
-    move-result-object p0
-
-    .line 675
-    invoke-virtual {p0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
-
-    .line 676
     return-void
 .end method
 

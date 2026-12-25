@@ -471,3 +471,17 @@ if [[ -f "$APKTOOL_DIR/system/framework/services.jar/smali_classes2/com/android/
     sed -i 's/const-string\/jumbo v0, "service\.bootanim\.exit"/const-string\/jumbo v0, "sys.onerom.bootanim.ready"/' \
         "$APKTOOL_DIR/system/framework/services.jar/smali_classes2/com/android/server/wm/WindowManagerService.smali"
 fi
+
+# Bridge Eye Comfort Shield & Screen Mode settings to DDI mDNIe in SemMdnieManagerService
+if [[ -f "$APKTOOL_DIR/system/framework/services.jar/smali/com/samsung/android/hardware/display/SemMdnieManagerService.smali" ]]; then
+    python3 - "$SRC_DIR/platform/exynos9820/patches/miscs" "$APKTOOL_DIR/system/framework/services.jar/smali/com/samsung/android/hardware/display" <<'MDNIE_EOF'
+import sys
+from pathlib import Path
+sys.path.insert(0, sys.argv[1])
+import patch_mdnie
+base = Path(sys.argv[2])
+c1 = patch_mdnie.patch_service_init(base / "SemMdnieManagerService.smali")
+c2 = patch_mdnie.patch_settings_observer(base / "SemMdnieManagerService$SettingsObserver.smali")
+print(f"  + Patched SemMdnieManagerService in apktool tree (init={c1}, observer={c2})")
+MDNIE_EOF
+fi

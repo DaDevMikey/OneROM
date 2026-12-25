@@ -21,6 +21,9 @@ rm -rf /data/tombstones/*
 rm -rf /data/system/dropbox/*
 rm -rf /data/log/*
 
+rm -rf /data/media/0/Android/data/com.monsterrom.updater/files/Download/OneROMUpdater/OneROM_*.zip*
+rm -rf /sdcard/Android/data/com.monsterrom.updater/files/Download/OneROMUpdater/OneROM_*.zip*
+
 rm -rf /cache/*
 
 rm -rf /tmp/scripts

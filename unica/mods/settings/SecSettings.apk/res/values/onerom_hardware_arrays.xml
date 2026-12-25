@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="onerom_led_mode_entries">
+        <item>Rainbow cycle</item>
+        <item>Breathing</item>
+        <item>Strobe / disco</item>
+    </string-array>
+    <string-array name="onerom_led_mode_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    <string-array name="onerom_led_brightness_entries">
+        <item>Low (32)</item>
+        <item>Medium (64)</item>
+        <item>Default (96)</item>
+        <item>High (128)</item>
+        <item>Very high (192)</item>
+        <item>Maximum (255)</item>
+    </string-array>
+    <string-array name="onerom_led_brightness_values">
+        <item>32</item>
+        <item>64</item>
+        <item>96</item>
+        <item>128</item>
+        <item>192</item>
+        <item>255</item>
+    </string-array>
+    <string-array name="onerom_led_speed_entries">
+        <item>Fast</item>
+        <item>Normal</item>
+        <item>Slow</item>
+        <item>Very slow</item>
+    </string-array>
+    <string-array name="onerom_led_speed_values">
+        <item>5</item>
+        <item>10</item>
+        <item>20</item>
+        <item>40</item>
+    </string-array>
+    <string-array name="onerom_led_saturation_entries">
+        <item>Soft (128)</item>
+        <item>Balanced (192)</item>
+        <item>Vivid (255)</item>
+    </string-array>
+    <string-array name="onerom_led_saturation_values">
+        <item>128</item>
+        <item>192</item>
+        <item>255</item>
+    </string-array>
+</resources>
