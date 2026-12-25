@@ -3,6 +3,22 @@
   "rom_device": "beyond1lte",
   "updates": [
     {
+      "rom_name": "OneROM Zeta 9.5.0.4-r7 (Staging)",
+      "rom_device": "beyond1lte",
+      "rom_version": "9.5.0.4-r7",
+      "target_version": "9.5.0.4-r7",
+      "rom_latest": 20261225,
+      "channel": "staging",
+      "min_app_version_code": 78,
+      "banner_img": "",
+      "changelog_md": "- All changes since 9.5.0.3:\n- Rebased onto Galaxy S26 Ultra One UI 9.5 Beta 4 (SM-S948B / S948BXXU7ZZLF, Android 17 QPR2) and fixed CSC reporting\n- Backported SoftwareInfoBannerPreferenceController fix from OneROM_next\n- Fixed Eye Comfort Shield and Screen Mode (Vivid, Natural, Basic, AMOLED Photo/Cinema) by bridging blue_light_filter, blue_light_filter_opacity, and screen_mode_setting directly to DDI mDNIe inside SemMdnieManagerService (services.jar)\n- Restored Fullscreen AOD (AOD_FULLSCREEN=1) while keeping AOD_REFRESH_RATE=1, AOD_ITEM=activeclock=6,aodversion=7, and DOZE_AP_SLEEP=TRUE\n- Fixed One UI Home rapid app open/close choppiness and crashes: defaulted debug.hwui.renderer=skiagl and ro.hwui.use_vulkan=false (matching skiaglthreaded), disabled ADPF hint manager in product build.prop, and set debug.sf.latch_unsignaled=0 and debug.sf.disable_backpressure=0\n- Fixed foreground CPU tuning init script (split onerom-updater-su.sh so s10-user-defaults.rc executes cleanly with foreground-boost cpuset, ADPF disabled on 4.14, GPU clock ownership, and EMS/devfreq tuning)\n- Integrated OneROM Software update (1.0.80) as a preinstalled privileged system app using getonerom.dev with automatic root and WRITE_SETTINGS, Release default channel, Staging channel rename, persistent build/patch cache, min ROM/app version gating, live speed/ETA, Pause/Resume/Cancel, offline auto-check, Redownload last update, and in-app self-updates\n- Added 30 FPS animated OTA-only TWRP update overlay (WiP): OneROM logo + Galaxy AI animation + ocean wave footer, sleek One UI 9.5 progress bar with shimmer, live 1-line status console, screen-awake mode, Rebooting... transition, and automatic Entering recovery... TWRP splash patching\n- Added BOOT_COMPLETED post-update receiver checking and deleting /cache/onerom_status.flag with View changelog notification\n- Fixed TWRP 4 GiB system.new.dat.br hang (brotli-rs q9 with hard build guard), updater-script capacity check, and stray progress reset\n- Upgraded OneKERNEL+-9.5 to Linux 4.14.357 LTS with MGLRU v13, KernelSU-Next v3.4.2, security fixes, performance default governor, and deadline/fq_codel/f2fs_unfair_rwsem tuning (credit: AaronB / aaronthetechie1)\n- Fixed Mobile Hotspot over Wi-Fi sharing on S10 and S10+, power-off auto-reboot (exynos-acme.c), S10+ snap-service crash, Quick Reboot crash, and MotionPhoto.apk allowlist\n- Disabled uffd GC and HWC VDS (fixes random HeapTaskDaemon and screenshot/scrcpy crashes); enabled skiaglthreaded, FUSE passthrough, traced=0, and speed-profile dexopt\n- Added Hardware category in OneROM Settings (Bixby key actions + MAX86915 Rear RGB LED controls), integrated knoxpatch (Samsung Health), PlayIntegrityHooks, and KeyboxImitationHooks\n- Updated Known Beta Bugs popup for 9.5.0.4-r7 (removed Hotspot/Eye Comfort notes, moved OTA overlay WiP to Notes); removed duplicate in-ROM changelog links\n- Upgraded bootanimation to 1080p silk waves, adjusted status bar cutout padding, animated OneROM banners, and dynamic ro.unica.version display\n- Kept UN1CA boot sound (PowerOn.ogg)\n- Known issue: 0.5x ultrawide camera capture still fails after capture (CAM(4) buffer size mismatch with JPEG_R)",
+      "download_url": "",
+      "file_size": "5.1 GB",
+      "sha256": "6cbb52e22766001b477f5ce297272b53ed9a28ddb951c5b8721eb5f5567119de",
+      "rom_date": "December 25, 2026",
+      "zip_name": "OneROM_Zeta_9.5.0.4-r7_20261225_beyond1lte-sign.zip"
+    },
+    {
       "rom_name": "OneROM Zeta 9.5.0.4-r6 (Staging)",
       "rom_device": "beyond1lte",
       "rom_version": "9.5.0.4-r6",
