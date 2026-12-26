@@ -1,7 +1,7 @@
 {
-  "versionCode": 82,
-  "versionName": "1.0.81",
-  "downloadUrl": "https://raw.githubusercontent.com/DaDevMikey/OneROM/seventeenqpr2/ota/test/OneROMUpdater-1.0.81.apk",
-  "sha256": "93b41e60138bc1f0f77d34e2e9c4bd757dd898a09d8a949f3ebce7f7abcb4265",
-  "changelog": "- Added remote banner_img loading with memory and disk caching so Staging and Release banners display properly\n- Fallback to stock One UI artwork when no banner URL is provided or offline"
+  "versionCode": 83,
+  "versionName": "1.0.82",
+  "downloadUrl": "https://raw.githubusercontent.com/DaDevMikey/OneROM/seventeenqpr2/ota/test/OneROMUpdater-1.0.82.apk",
+  "sha256": "07cec6d27c92ca2d8c14f204d027cbd65cf861c2c56773c0a8c41c3b6954164e",
+  "changelog": "- Added remote banner_img loading with memory and disk caching for Staging and Release banners\n- Fixed banner disappearing after closing and reopening Software update\n- Fixed brief default-image flash by caching and prefetching banners before rendering"
 }
