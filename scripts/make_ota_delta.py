@@ -129,8 +129,16 @@ def scan_tree(root: Path, parts: tuple[str, ...] = PARTITIONS) -> dict[str, dict
     return files
 
 
-def build_update_binary(from_ver: str, to_ver: str, device: str, deleted: list[str], changed_count: int) -> str:
+def build_update_binary(
+    from_ver: str,
+    to_ver: str,
+    device: str,
+    deleted: list[str],
+    changed_count: int,
+    exec_files: list[str] | None = None,
+) -> str:
     del_lines = "\n".join(f'rm -f "/mnt_{p}"' for p in deleted)
+    exec_lines = "\n".join(f'chmod 0755 "/mnt_{p}" 2>/dev/null || true' for p in (exec_files or []))
     return f"""#!/sbin/sh
 OUTFD="$2"
 ZIPFILE="$3"
@@ -198,6 +206,7 @@ done
 set_progress 0.80
 ui_print "Cleaning removed files..."
 {del_lines}
+{exec_lines}
 
 rm -rf "$WORK_TMP"
 rm -rf /data/dalvik-cache/arm64/*SecSettings* /data/dalvik-cache/arm64/*SystemUI* 2>/dev/null || true
@@ -274,7 +283,8 @@ def main() -> int:
 
         unsigned_zip = tmp / "unsigned.zip"
         with zipfile.ZipFile(unsigned_zip, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as z:
-            ub = build_update_binary(args.from_version, args.to_version, args.device, deleted, len(changed))
+            exec_files = [rel for rel in changed if (int(new_files[rel]["mode"], 8) & 0o111) != 0]
+            ub = build_update_binary(args.from_version, args.to_version, args.device, deleted, len(changed), exec_files)
             info = zipfile.ZipInfo("META-INF/com/google/android/update-binary")
             info.external_attr = 0o755 << 16
             z.writestr(info, ub.encode("utf-8"))
