@@ -401,6 +401,11 @@ class MainActivity : AppCompatActivity() {
                 0
             }
             show(offsetX, offsetY)
+            runCatching {
+                val popupObj = javaClass.getMethod("getPopup").invoke(this)
+                val listView = popupObj?.javaClass?.getMethod("getListView")?.invoke(popupObj) as? View
+                listView?.rootView?.let(SeslSurfaceHighlight::observeWindow)
+            }
         }
     }
 
