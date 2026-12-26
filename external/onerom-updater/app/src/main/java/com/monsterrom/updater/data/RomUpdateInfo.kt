@@ -221,9 +221,12 @@ data class RomUpdateInfo(
             return base.split(".").map { it.trim().toIntOrNull() ?: 0 }
         }
 
-        private fun parseRevision(version: String): Long {
-            val m = Regex("""-r(\d+)""", RegexOption.IGNORE_CASE).find(version.trim())
-            return m?.groupValues?.get(1)?.toLongOrNull() ?: 0L
+        private fun parseRevisionAndStage(version: String): Pair<Long, Long> {
+            val m = Regex("""-r(\d+)(?:s(\d+))?""", RegexOption.IGNORE_CASE).find(version.trim())
+                ?: return 0L to Long.MAX_VALUE
+            val rev = m.groupValues[1].toLongOrNull() ?: 0L
+            val stage = m.groupValues.getOrNull(2)?.takeIf { it.isNotBlank() }?.toLongOrNull() ?: Long.MAX_VALUE
+            return rev to stage
         }
 
         private fun compareVersionLists(a: List<Int>, b: List<Int>): Int {
@@ -239,7 +242,11 @@ data class RomUpdateInfo(
         fun compareFullVersions(a: String, b: String): Int {
             val baseCmp = compareVersionLists(parseNumericVersion(a), parseNumericVersion(b))
             if (baseCmp != 0) return baseCmp
-            return parseRevision(a).compareTo(parseRevision(b))
+            val (revA, stageA) = parseRevisionAndStage(a)
+            val (revB, stageB) = parseRevisionAndStage(b)
+            val revCmp = revA.compareTo(revB)
+            if (revCmp != 0) return revCmp
+            return stageA.compareTo(stageB)
         }
 
         private fun parseRomDateMillis(dateStr: String): Long {

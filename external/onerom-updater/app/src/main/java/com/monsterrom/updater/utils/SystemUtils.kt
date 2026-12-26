@@ -35,14 +35,15 @@ object SystemUtils {
     }
 
     fun getInstalledVersion(): String {
-        return getSystemProperty("ro.unica.version")
+        return getSystemProperty("ro.onerom.version")
+            .ifEmpty { getSystemProperty("ro.unica.version") }
             .ifEmpty { getSystemProperty("ro.build.display.id") }
             .ifEmpty { Build.DISPLAY ?: Build.VERSION.INCREMENTAL ?: "1.0" }
     }
 
     fun getShortVersion(): String {
         val raw = getInstalledVersion()
-        val m = Regex("""(\d+\.\d+\.\d+(?:\.\d+)?(?:-r\d+)?)""", RegexOption.IGNORE_CASE).find(raw)
+        val m = Regex("""(\d+\.\d+\.\d+(?:\.\d+)?(?:-r\d+(?:s\d+)?)?)""", RegexOption.IGNORE_CASE).find(raw)
         return m?.groupValues?.get(1) ?: raw.substringBefore(" ").trim()
     }
 

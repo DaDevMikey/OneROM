@@ -340,7 +340,7 @@ class UpdateActivity : AppCompatActivity() {
         binding.tvMainBody.setText(R.string.update_confirm_mobile_warning)
         setChangelogWithFooter(info.changelogMd.ifBlank { "-" })
         updateMetaSection(info, exactTotalBytes)
-        val deltaChain = info.findDeltaChain(SystemUtils.getInstalledVersion(), info.romVersion)
+        val deltaChain = info.findDeltaChain(SystemUtils.getShortVersion(), info.romVersion)
         if (!isUiTest && deltaChain.isEmpty() && info.downloadUrl.isNotBlank() && exactTotalBytes <= 0L) {
             fetchExactFileSize(info)
         }
@@ -619,7 +619,7 @@ class UpdateActivity : AppCompatActivity() {
     }
 
     private fun updateMetaSection(info: RomUpdateInfo, totalBytes: Long) {
-        val chain = info.findDeltaChain(SystemUtils.getInstalledVersion(), info.romVersion)
+        val chain = info.findDeltaChain(SystemUtils.getShortVersion(), info.romVersion)
         setBulletedText(binding.updateMeta, buildList {
             add("${getString(R.string.label_installed_version)}: ${info.romVersion}")
             add(getString(R.string.sw_info_android, info.androidVersion.ifBlank { Build.VERSION.RELEASE }))
