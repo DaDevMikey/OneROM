@@ -286,9 +286,11 @@ class InstallConfirmActivity : AppCompatActivity() {
             info?.changelogMd?.ifBlank { getString(R.string.last_update_no_info) }
                 ?: getString(R.string.last_update_no_info)
         )
-        val fileBytes = File(filePath).takeIf { it.exists() }?.length() ?: 0L
+        val zipPaths = prefs.downloadedZipPaths.takeIf { it.isNotEmpty() } ?: listOf(filePath)
+        val fileBytes = zipPaths.sumOf { File(it).takeIf { f -> f.exists() }?.length() ?: 0L }
         val fileSizeText = if (fileBytes > 0L) {
-            RomUpdateInfo.formatSizeInMb(fileBytes)
+            val base = RomUpdateInfo.formatSizeInMb(fileBytes)
+            if (zipPaths.size > 1) "$base (${zipPaths.size} deltas)" else base
         } else {
             info?.fileSize?.takeIf { it.isNotBlank() }?.let { RomUpdateInfo.normalizeSizeToMb(it) }.orEmpty()
         }
@@ -312,8 +314,9 @@ class InstallConfirmActivity : AppCompatActivity() {
 
         binding.btnLater.setText(R.string.btn_delete)
         binding.btnLater.setOnClickListener {
+            zipPaths.forEach { File(it).delete() }
             File(filePath).delete()
-            prefs.downloadedZipPath = null
+            prefs.downloadedZipPaths = emptyList()
             prefs.downloadedVersion = null
             prefs.downloadedFromBuild = null
             OtaDownloadService.resetState()
@@ -322,7 +325,7 @@ class InstallConfirmActivity : AppCompatActivity() {
 
         binding.btnDownloadNow.isEnabled = true
         binding.btnDownloadNow.setText(R.string.btn_install)
-        binding.btnDownloadNow.setOnClickListener { confirmAndInstall(filePath) }
+        binding.btnDownloadNow.setOnClickListener { confirmAndInstall(zipPaths) }
     }
 
     private fun setChangelogWithFooter(body: String) {
@@ -387,7 +390,7 @@ class InstallConfirmActivity : AppCompatActivity() {
         target.text = spannable
     }
 
-    private fun confirmAndInstall(zipPath: String) {
+    private fun confirmAndInstall(zipPaths: List<String>) {
         if (!hasRoot) {
             AlertDialog.Builder(this)
                 .setTitle(R.string.install_confirm_title)
@@ -396,14 +399,15 @@ class InstallConfirmActivity : AppCompatActivity() {
                 .show()
             return
         }
+        val displayPaths = if (zipPaths.size == 1) zipPaths.first() else zipPaths.joinToString("\n")
         AlertDialog.Builder(this)
             .setTitle(R.string.install_confirm_title)
-            .setMessage(getString(R.string.install_confirm_msg, zipPath))
+            .setMessage(getString(R.string.install_confirm_msg, displayPaths))
             .setNegativeButton(R.string.btn_cancel, null)
             .setPositiveButton(R.string.btn_install) { _, _ ->
                 prefs.lastInstallTriggerTimeMs = System.currentTimeMillis()
                 prefs.lastInstallTriggerFromVersion = SystemUtils.getInstalledVersion()
-                prefs.downloadedZipPath = null
+                prefs.downloadedZipPaths = emptyList()
                 prefs.downloadedVersion = null
                 prefs.downloadedFromBuild = null
                 SystemUtils.syncOtaBadge(this, "none", "")
@@ -416,7 +420,7 @@ class InstallConfirmActivity : AppCompatActivity() {
                         }
                         out.absolutePath
                     }.getOrNull()
-                    RootUtils.installOtaViaRecovery(zipPath, themePath)
+                    RootUtils.installOtasViaRecovery(zipPaths, themePath)
                 }
             }
             .show()

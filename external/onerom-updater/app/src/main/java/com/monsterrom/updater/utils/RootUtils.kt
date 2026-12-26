@@ -73,7 +73,12 @@ object RootUtils {
     }
 
     fun installOtaViaRecovery(zipPath: String, themeZipPath: String? = null): Boolean {
-        val escaped = zipPath.replace("\"", "\\\"")
+        return installOtasViaRecovery(listOf(zipPath), themeZipPath)
+    }
+
+    fun installOtasViaRecovery(zipPaths: List<String>, themeZipPath: String? = null): Boolean {
+        val cleaned = zipPaths.map { it.trim() }.filter { it.isNotBlank() }
+        if (cleaned.isEmpty()) return false
         val cmds = mutableListOf<String>()
         if (!themeZipPath.isNullOrBlank()) {
             val escapedTheme = themeZipPath.replace("\"", "\\\"")
@@ -86,10 +91,18 @@ object RootUtils {
                 "mkdir -p /cache/recovery",
                 "echo \"set tw_screen_timeout_secs 0\" > /cache/recovery/openrecoveryscript",
                 "echo \"set tw_no_screen_timeout 1\" >> /cache/recovery/openrecoveryscript",
-                "echo \"install $escaped\" >> /cache/recovery/openrecoveryscript",
+            )
+        )
+        for (path in cleaned) {
+            val escaped = path.replace("\"", "\\\"")
+            cmds.add("echo \"install $escaped\" >> /cache/recovery/openrecoveryscript")
+        }
+        val firstEscaped = cleaned.first().replace("\"", "\\\"")
+        cmds.addAll(
+            listOf(
                 "echo \"reboot\" >> /cache/recovery/openrecoveryscript",
                 "chmod 0777 /cache/recovery/openrecoveryscript",
-                "echo \"--update_package=$escaped\" > /cache/recovery/command",
+                "echo \"--update_package=$firstEscaped\" > /cache/recovery/command",
                 "chmod 0777 /cache/recovery/command",
                 "sync",
                 "svc power reboot recovery || reboot recovery",

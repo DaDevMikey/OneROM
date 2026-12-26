@@ -340,7 +340,8 @@ class UpdateActivity : AppCompatActivity() {
         binding.tvMainBody.setText(R.string.update_confirm_mobile_warning)
         setChangelogWithFooter(info.changelogMd.ifBlank { "-" })
         updateMetaSection(info, exactTotalBytes)
-        if (!isUiTest && info.downloadUrl.isNotBlank() && exactTotalBytes <= 0L) {
+        val deltaChain = info.findDeltaChain(SystemUtils.getInstalledVersion(), info.romVersion)
+        if (!isUiTest && deltaChain.isEmpty() && info.downloadUrl.isNotBlank() && exactTotalBytes <= 0L) {
             fetchExactFileSize(info)
         }
 
@@ -352,7 +353,7 @@ class UpdateActivity : AppCompatActivity() {
                 OtaDownloadService.startSimulated(this, info.romVersion)
                 return@setOnClickListener
             }
-            if (info.downloadUrl.isBlank()) {
+            if (deltaChain.isEmpty() && info.downloadUrl.isBlank()) {
                 Toast.makeText(this, "Missing download_url in update JSON", Toast.LENGTH_LONG).show()
                 return@setOnClickListener
             }
@@ -362,7 +363,11 @@ class UpdateActivity : AppCompatActivity() {
             }
             binding.btnDownloadNow.isEnabled = false
             showPreparingState(info)
-            OtaDownloadService.start(this, info.downloadUrl, info.romVersion, info.sha256)
+            if (deltaChain.isNotEmpty()) {
+                OtaDownloadService.startChain(this, deltaChain, info.romVersion)
+            } else {
+                OtaDownloadService.start(this, info.downloadUrl, info.romVersion, info.sha256)
+            }
         }
     }
 
@@ -614,10 +619,14 @@ class UpdateActivity : AppCompatActivity() {
     }
 
     private fun updateMetaSection(info: RomUpdateInfo, totalBytes: Long) {
+        val chain = info.findDeltaChain(SystemUtils.getInstalledVersion(), info.romVersion)
         setBulletedText(binding.updateMeta, buildList {
             add("${getString(R.string.label_installed_version)}: ${info.romVersion}")
             add(getString(R.string.sw_info_android, info.androidVersion.ifBlank { Build.VERSION.RELEASE }))
-            val sz = if (totalBytes > 0L) {
+            val sz = if (chain.isNotEmpty()) {
+                val sumLabel = chain.joinToString(" + ") { it.fileSize.ifBlank { "delta" } }
+                if (chain.size == 1) "$sumLabel (delta)" else "$sumLabel (${chain.size} deltas)"
+            } else if (totalBytes > 0L) {
                 RomUpdateInfo.formatSizeInMb(totalBytes)
             } else {
                 RomUpdateInfo.normalizeSizeToMb(info.fileSize)

@@ -15,7 +15,9 @@ import android.os.PowerManager
 import android.os.SystemClock
 import androidx.core.app.NotificationCompat
 import com.monsterrom.updater.R
+import com.monsterrom.updater.data.DeltaStep
 import com.monsterrom.updater.data.PrefManager
+import com.monsterrom.updater.data.RomUpdateInfo
 import com.monsterrom.updater.ui.MainActivity
 import com.monsterrom.updater.utils.RootUtils
 import com.monsterrom.updater.utils.SystemUtils
@@ -79,6 +81,14 @@ class OtaDownloadService : Service() {
                 val expectedSha = intent.getStringExtra(EXTRA_SHA256).orEmpty()
                 startForeground(NOTIF_ID, buildNotification(0, getString(R.string.status_downloading)))
                 startDownload(url, version, expectedSha)
+            }
+            ACTION_START_CHAIN -> {
+                val raw = intent.getStringExtra(EXTRA_DELTA_CHAIN).orEmpty()
+                val version = intent.getStringExtra(EXTRA_VERSION) ?: "update"
+                val steps = RomUpdateInfo.parseDeltasJson(raw)
+                if (steps.isEmpty()) return START_NOT_STICKY
+                startForeground(NOTIF_ID, buildNotification(0, getString(R.string.status_downloading)))
+                startDeltaChain(steps, version)
             }
             ACTION_START_SIMULATED -> {
                 val version = intent.getStringExtra(EXTRA_VERSION) ?: "9.5.3"
@@ -381,7 +391,7 @@ class OtaDownloadService : Service() {
 
                 clearActiveTracking()
                 val prefs = PrefManager(applicationContext)
-                prefs.downloadedZipPath = outFile.absolutePath
+                prefs.downloadedZipPaths = listOf(outFile.absolutePath)
                 prefs.downloadedVersion = version
                 prefs.downloadedFromBuild = "${SystemUtils.getInstalledVersion()}|${Build.FINGERPRINT}"
                 _state.value = DownloadState.Completed(outFile.absolutePath, version)
@@ -393,6 +403,107 @@ class OtaDownloadService : Service() {
                         clearActiveTracking()
                     }
                     _state.value = DownloadState.Error(e.message ?: "Download error")
+                }
+            } finally {
+                runCatching { if (wakeLock?.isHeld == true) wakeLock.release() }
+                runCatching { if (wifiLock?.isHeld == true) wifiLock.release() }
+                if (!paused && gen == downloadGeneration) {
+                    stopForeground(STOP_FOREGROUND_REMOVE)
+                    stopSelf()
+                }
+            }
+        }
+    }
+
+    private fun startDeltaChain(steps: List<DeltaStep>, targetVersion: String) {
+        cancelled = false
+        paused = false
+        isSimulatedRun = false
+        val gen = ++downloadGeneration
+        downloadJob?.cancel()
+        downloadJob = serviceScope.launch {
+            val outDir = SystemUtils.getDownloadDir(applicationContext)
+            val powerManager = getSystemService(PowerManager::class.java)
+            val wakeLock = powerManager?.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "OneROMUpdater::OtaDownload")?.apply {
+                setReferenceCounted(false)
+                acquire(60L * 60L * 1000L)
+            }
+            val wifiManager = applicationContext.getSystemService(WifiManager::class.java)
+            @Suppress("DEPRECATION")
+            val wifiLock = wifiManager?.createWifiLock(WifiManager.WIFI_MODE_FULL_HIGH_PERF, "OneROMUpdater::OtaWifi")?.apply {
+                setReferenceCounted(false)
+                acquire()
+            }
+
+            val completedPaths = ArrayList<String>(steps.size)
+            try {
+                for ((idx, step) in steps.withIndex()) {
+                    if (cancelled || paused || gen != downloadGeneration) return@launch
+                    val fileName = step.zipName.ifBlank {
+                        "OneROM_Delta_${step.fromVersion}_to_${step.toVersion}.zip"
+                    }
+                    val outFile = File(outDir, fileName)
+                    val tempFile = File(outDir, "$fileName.part")
+                    val stateFile = File(outDir, "$fileName.part.state")
+                    activeTempFile = tempFile
+                    activeStateFile = stateFile
+
+                    // Reuse already downloaded and verified delta zip if present
+                    if (outFile.exists() && step.sha256.isNotBlank()) {
+                        val existingSha = RootUtils.sha256(outFile)
+                        if (existingSha.equals(step.sha256, ignoreCase = true)) {
+                            completedPaths.add(outFile.absolutePath)
+                            val pct = (((idx + 1) * 100) / steps.size).coerceIn(0, 100)
+                            updateNotification(pct, "$pct%")
+                            continue
+                        } else {
+                            outFile.delete()
+                        }
+                    }
+
+                    tempFile.delete()
+                    stateFile.delete()
+                    downloadSingleStream(step.downloadUrl, tempFile, gen)
+                    if (gen != downloadGeneration || paused) return@launch
+                    if (cancelled) {
+                        tempFile.delete()
+                        stateFile.delete()
+                        clearActiveTracking()
+                        _state.value = DownloadState.Idle
+                        return@launch
+                    }
+
+                    if (outFile.exists()) outFile.delete()
+                    if (!tempFile.renameTo(outFile)) {
+                        throw IllegalStateException("Failed to finalize $fileName")
+                    }
+
+                    if (step.sha256.isNotBlank()) {
+                        _state.value = DownloadState.Verifying
+                        updateNotification(100, getString(R.string.status_verifying))
+                        val actual = RootUtils.sha256(outFile)
+                        if (!actual.equals(step.sha256, ignoreCase = true)) {
+                            outFile.delete()
+                            clearActiveTracking()
+                            _state.value = DownloadState.Error(getString(R.string.sha_mismatch))
+                            return@launch
+                        }
+                    }
+                    completedPaths.add(outFile.absolutePath)
+                }
+
+                clearActiveTracking()
+                val prefs = PrefManager(applicationContext)
+                prefs.downloadedZipPaths = completedPaths
+                prefs.downloadedVersion = targetVersion
+                prefs.downloadedFromBuild = "${SystemUtils.getInstalledVersion()}|${Build.FINGERPRINT}"
+                _state.value = DownloadState.Completed(completedPaths.first(), targetVersion)
+            } catch (e: Exception) {
+                if (!cancelled && !paused && gen == downloadGeneration) {
+                    activeTempFile?.delete()
+                    activeStateFile?.delete()
+                    clearActiveTracking()
+                    _state.value = DownloadState.Error(e.message ?: "Delta download error")
                 }
             } finally {
                 runCatching { if (wakeLock?.isHeld == true) wakeLock.release() }
@@ -759,12 +870,14 @@ class OtaDownloadService : Service() {
         private const val CHANNEL_ID = "monster_ota_download"
         private const val NOTIF_ID = 1001
         const val ACTION_START = "com.monsterrom.updater.START_DOWNLOAD"
+        const val ACTION_START_CHAIN = "com.monsterrom.updater.START_DELTA_CHAIN"
         const val ACTION_START_SIMULATED = "com.monsterrom.updater.START_SIMULATED_DOWNLOAD"
         const val ACTION_PAUSE = "com.monsterrom.updater.PAUSE_DOWNLOAD"
         const val ACTION_CANCEL = "com.monsterrom.updater.CANCEL_DOWNLOAD"
         const val EXTRA_URL = "url"
         const val EXTRA_VERSION = "version"
         const val EXTRA_SHA256 = "sha256"
+        const val EXTRA_DELTA_CHAIN = "delta_chain"
 
         @Volatile
         private var activeTempFile: File? = null
@@ -800,6 +913,15 @@ class OtaDownloadService : Service() {
                 putExtra(EXTRA_URL, url)
                 putExtra(EXTRA_VERSION, version)
                 putExtra(EXTRA_SHA256, sha256)
+            }
+            context.startForegroundService(intent)
+        }
+
+        fun startChain(context: Context, steps: List<DeltaStep>, targetVersion: String) {
+            val intent = Intent(context, OtaDownloadService::class.java).apply {
+                action = ACTION_START_CHAIN
+                putExtra(EXTRA_DELTA_CHAIN, RomUpdateInfo.deltasToJsonString(steps))
+                putExtra(EXTRA_VERSION, targetVersion)
             }
             context.startForegroundService(intent)
         }

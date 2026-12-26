@@ -5,7 +5,48 @@ import com.monsterrom.updater.BuildConfig
 import java.text.SimpleDateFormat
 import java.util.Locale
 import java.util.TimeZone
+import org.json.JSONArray
 import org.json.JSONObject
+
+data class DeltaStep(
+    val fromVersion: String,
+    val toVersion: String,
+    val downloadUrl: String,
+    val zipName: String = "",
+    val fileSize: String = "",
+    val sha256: String = "",
+) {
+    fun toJson(): JSONObject = JSONObject().apply {
+        put("from_version", fromVersion)
+        put("to_version", toVersion)
+        put("download_url", downloadUrl)
+        put("zip_name", zipName)
+        put("file_size", fileSize)
+        put("sha256", sha256)
+    }
+
+    companion object {
+        fun fromJson(obj: JSONObject): DeltaStep? {
+            val from = obj.optString("from_version", "").trim()
+            val to = obj.optString("to_version", "").trim()
+            val url = obj.optString("download_url", "").trim()
+            if (from.isBlank() || to.isBlank() || url.isBlank()) return null
+            val explicitZip = obj.optString("zip_name", "").trim()
+            val zip = if (explicitZip.isNotBlank()) explicitZip else {
+                val segs = runCatching { Uri.parse(url).pathSegments }.getOrNull().orEmpty()
+                segs.lastOrNull { it.endsWith(".zip", ignoreCase = true) }.orEmpty()
+            }
+            return DeltaStep(
+                fromVersion = from,
+                toVersion = to,
+                downloadUrl = url,
+                zipName = zip,
+                fileSize = obj.optString("file_size", "").trim(),
+                sha256 = obj.optString("sha256", "").trim(),
+            )
+        }
+    }
+}
 
 data class RomUpdateInfo(
     val romName: String,
@@ -25,7 +66,28 @@ data class RomUpdateInfo(
     val minRomVersion: String = "",
     val minAppVersionCode: Int = 0,
     val androidVersion: String = "",
+    val deltas: List<DeltaStep> = emptyList(),
 ) {
+    fun findDeltaChain(fromVersion: String, toVersion: String = targetVersion.ifBlank { romVersion }): List<DeltaStep> {
+        val start = fromVersion.trim()
+        val goal = toVersion.trim()
+        if (start.isBlank() || goal.isBlank() || start == goal || deltas.isEmpty()) return emptyList()
+        val byFrom = deltas.groupBy { it.fromVersion.trim() }
+        val queue = ArrayDeque<Pair<String, List<DeltaStep>>>()
+        val visited = mutableSetOf(start)
+        queue.add(start to emptyList())
+        while (queue.isNotEmpty()) {
+            val (cur, path) = queue.removeFirst()
+            for (step in byFrom[cur].orEmpty()) {
+                val next = step.toVersion.trim()
+                if (next == goal) return path + step
+                if (visited.add(next)) {
+                    queue.add(next to (path + step))
+                }
+            }
+        }
+        return emptyList()
+    }
     fun detectedChannelLabel(): String {
         val ch = channel.trim().lowercase(Locale.US)
         val ver = (targetVersion.ifBlank { romVersion }).lowercase(Locale.US)
@@ -71,7 +133,30 @@ data class RomUpdateInfo(
                 minRomVersion = obj.optString("min_rom_version", "").trim(),
                 minAppVersionCode = obj.optInt("min_app_version_code", 0),
                 androidVersion = obj.optString("android_version", root.optString("android_version", "")).trim(),
+                deltas = parseDeltasArray(obj.optJSONArray("deltas")),
             )
+        }
+
+        fun parseDeltasArray(arr: JSONArray?): List<DeltaStep> {
+            if (arr == null || arr.length() == 0) return emptyList()
+            val out = ArrayList<DeltaStep>(arr.length())
+            for (i in 0 until arr.length()) {
+                val item = arr.optJSONObject(i) ?: continue
+                DeltaStep.fromJson(item)?.let { out.add(it) }
+            }
+            return out
+        }
+
+        fun parseDeltasJson(raw: String): List<DeltaStep> {
+            if (raw.isBlank()) return emptyList()
+            return runCatching { parseDeltasArray(JSONArray(raw)) }.getOrDefault(emptyList())
+        }
+
+        fun deltasToJsonString(deltas: List<DeltaStep>): String {
+            if (deltas.isEmpty()) return ""
+            val arr = JSONArray()
+            deltas.forEach { arr.put(it.toJson()) }
+            return arr.toString()
         }
 
         fun parseAll(raw: String): List<RomUpdateInfo> {

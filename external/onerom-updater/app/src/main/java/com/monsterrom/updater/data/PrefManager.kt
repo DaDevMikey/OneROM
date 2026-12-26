@@ -39,6 +39,21 @@ class PrefManager(context: Context) {
         get() = prefs.getString(KEY_DOWNLOADED_PATH, null)
         set(value) { prefs.edit().putString(KEY_DOWNLOADED_PATH, value).apply() }
 
+    var downloadedZipPaths: List<String>
+        get() {
+            val raw = prefs.getString(KEY_DOWNLOADED_PATHS, null).orEmpty()
+            val list = raw.split('\n').map { it.trim() }.filter { it.isNotBlank() }
+            if (list.isNotEmpty()) return list
+            return listOfNotNull(downloadedZipPath?.takeIf { it.isNotBlank() })
+        }
+        set(value) {
+            val cleaned = value.map { it.trim() }.filter { it.isNotBlank() }
+            prefs.edit()
+                .putString(KEY_DOWNLOADED_PATHS, if (cleaned.isEmpty()) null else cleaned.joinToString("\n"))
+                .putString(KEY_DOWNLOADED_PATH, cleaned.firstOrNull())
+                .apply()
+        }
+
     var downloadedVersion: String?
         get() = prefs.getString(KEY_DOWNLOADED_VERSION, null)
         set(value) { prefs.edit().putString(KEY_DOWNLOADED_VERSION, value).apply() }
@@ -96,6 +111,7 @@ class PrefManager(context: Context) {
             .putString(KEY_PENDING_SHA256, info.sha256)
             .putString(KEY_PENDING_DATE, info.romDate)
             .putString(KEY_PENDING_ZIP_NAME, info.zipName)
+            .putString(KEY_PENDING_DELTAS, RomUpdateInfo.deltasToJsonString(info.deltas))
             .apply()
     }
 
@@ -114,6 +130,7 @@ class PrefManager(context: Context) {
             sha256 = prefs.getString(KEY_PENDING_SHA256, "").orEmpty(),
             romDate = prefs.getString(KEY_PENDING_DATE, "").orEmpty(),
             zipName = prefs.getString(KEY_PENDING_ZIP_NAME, "").orEmpty(),
+            deltas = RomUpdateInfo.parseDeltasJson(prefs.getString(KEY_PENDING_DELTAS, "").orEmpty()),
         )
     }
 
@@ -210,6 +227,7 @@ class PrefManager(context: Context) {
         const val KEY_SIM_DEVICE = "sim_device"
         const val KEY_SIM_LATEST = "sim_latest"
         private const val KEY_DOWNLOADED_PATH = "downloaded_zip_path"
+        private const val KEY_DOWNLOADED_PATHS = "downloaded_zip_paths"
         private const val KEY_DOWNLOADED_VERSION = "downloaded_rom_version"
         private const val KEY_DOWNLOADED_FROM_BUILD = "downloaded_from_build"
         private const val KEY_LAST_INSTALLED_LATEST = "last_installed_latest"
@@ -226,6 +244,7 @@ class PrefManager(context: Context) {
         private const val KEY_PENDING_SHA256 = "pending_update_sha256"
         private const val KEY_PENDING_DATE = "pending_update_date"
         private const val KEY_PENDING_ZIP_NAME = "pending_update_zip_name"
+        private const val KEY_PENDING_DELTAS = "pending_update_deltas"
 
         private const val LEGACY_JSON_URL =
             "https://raw.githubusercontent.com/DaDevMikey/OneROM/seventeenqpr2/ota/update_{device}.json"
