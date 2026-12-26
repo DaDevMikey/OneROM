@@ -115,7 +115,7 @@ internal object SeslSurfaceHighlight {
                 view.resources.getDimension(androidx.appcompat.R.dimen.sesl_dialog_background_corner_radius)
             view is BottomNavigationView && view.background != null ->
                 view.resources.getDimension(com.google.android.material.R.dimen.sesl_bottom_navigation_icon_only_mode_background_radius)
-            view is DividerButtonLayout || view is ResponsiveDrawerLayout ||
+            view is ResponsiveDrawerLayout ||
                 view.id == com.google.android.material.R.id.responsive_pane_drawer ->
                 view.resources.getDimension(com.google.android.material.R.dimen.sesl_divider_button_layout_background_radius)
             view is FloatingPaneView ->
@@ -124,8 +124,7 @@ internal object SeslSurfaceHighlight {
                 view.resources.getDimension(com.google.android.material.R.dimen.sesl_design_snackbar_suggest_background_radius)
             view is TabLayout && view.background != null ->
                 view.resources.getDimension(com.google.android.material.R.dimen.sesl_tablayout_item_radius)
-            view.id == androidx.appcompat.R.id.search_plate_frame ||
-                (view.id == androidx.appcompat.R.id.search_button && view.background != null) ->
+            view.id == androidx.appcompat.R.id.search_plate_frame ->
                 view.resources.getDimension(androidx.appcompat.R.dimen.sesl_search_plate_radius_size)
             view.id == com.google.android.material.R.id.design_bottom_sheet ->
                 28f * view.resources.displayMetrics.density
