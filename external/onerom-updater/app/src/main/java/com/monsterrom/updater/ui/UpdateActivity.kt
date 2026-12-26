@@ -441,12 +441,17 @@ class UpdateActivity : AppCompatActivity() {
                     }
                 }
                 val dlMb = state.downloadedBytes / (1024f * 1024f)
-                val dlText = String.format(java.util.Locale.getDefault(), "%.1f MB", dlMb)
+                val sizeText = if (state.totalBytes > 0L) {
+                    val totalMb = state.totalBytes / (1024f * 1024f)
+                    String.format(java.util.Locale.getDefault(), "%.1f MB / %.1f MB", dlMb, totalMb)
+                } else {
+                    String.format(java.util.Locale.getDefault(), "%.1f MB", dlMb)
+                }
                 binding.progressLabel.text = if (state.speedBytesPerSec > 0L) {
                     val speedText = formatSpeed(state.speedBytesPerSec)
-                    "$dlText \u00B7 $speedText"
+                    "$sizeText \u00B7 $speedText"
                 } else {
-                    dlText
+                    sizeText
                 }
                 binding.progressPercent.text = "${state.progress}%"
             }
@@ -478,7 +483,12 @@ class UpdateActivity : AppCompatActivity() {
                     binding.downloadProgress.progress = permille
                 }
                 val dlMb = state.downloadedBytes / (1024f * 1024f)
-                binding.progressLabel.text = String.format(java.util.Locale.getDefault(), "%.1f MB", dlMb)
+                binding.progressLabel.text = if (state.totalBytes > 0L) {
+                    val totalMb = state.totalBytes / (1024f * 1024f)
+                    String.format(java.util.Locale.getDefault(), "%.1f MB / %.1f MB", dlMb, totalMb)
+                } else {
+                    String.format(java.util.Locale.getDefault(), "%.1f MB", dlMb)
+                }
                 binding.progressPercent.text = "${state.progress}%"
                 binding.btnCancelSingle.visibility = View.GONE
                 binding.buttonsTwoRow.visibility = View.VISIBLE
@@ -519,6 +529,10 @@ class UpdateActivity : AppCompatActivity() {
                 binding.updateTitle.setText(R.string.status_verifying)
                 binding.progressContainer.visibility = View.VISIBLE
                 binding.downloadProgress.isIndeterminate = true
+                binding.progressLabel.text = "Checking file integrity…"
+                binding.progressPercent.text = ""
+                binding.buttonsTwoRow.visibility = View.GONE
+                binding.btnCancelSingle.visibility = View.GONE
             }
             is DownloadState.Completed -> {
                 stopDownloadingDotsAnimation()
