@@ -89,6 +89,7 @@ class PrefManager(context: Context) {
             .putString(KEY_PENDING_DEVICE, info.romDevice)
             .putString(KEY_PENDING_VERSION, info.romVersion)
             .putLong(KEY_PENDING_LATEST, info.romLatest)
+            .putString(KEY_PENDING_BANNER, info.bannerImg)
             .putString(KEY_PENDING_CHANGELOG, info.changelogMd)
             .putString(KEY_PENDING_URL, info.downloadUrl)
             .putString(KEY_PENDING_SIZE, info.fileSize)
@@ -106,7 +107,7 @@ class PrefManager(context: Context) {
             romDevice = prefs.getString(KEY_PENDING_DEVICE, "").orEmpty(),
             romVersion = version,
             romLatest = prefs.getLong(KEY_PENDING_LATEST, 0L),
-            bannerImg = "",
+            bannerImg = prefs.getString(KEY_PENDING_BANNER, "").orEmpty(),
             changelogMd = prefs.getString(KEY_PENDING_CHANGELOG, "").orEmpty(),
             downloadUrl = prefs.getString(KEY_PENDING_URL, "").orEmpty(),
             fileSize = prefs.getString(KEY_PENDING_SIZE, "").orEmpty(),
@@ -218,6 +219,7 @@ class PrefManager(context: Context) {
         private const val KEY_PENDING_DEVICE = "pending_update_device"
         private const val KEY_PENDING_VERSION = "pending_update_version"
         private const val KEY_PENDING_LATEST = "pending_update_latest"
+        private const val KEY_PENDING_BANNER = "pending_update_banner"
         private const val KEY_PENDING_CHANGELOG = "pending_update_changelog"
         private const val KEY_PENDING_URL = "pending_update_url"
         private const val KEY_PENDING_SIZE = "pending_update_size"

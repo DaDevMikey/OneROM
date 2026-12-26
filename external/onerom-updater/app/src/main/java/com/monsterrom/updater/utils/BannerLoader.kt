@@ -22,6 +22,22 @@ object BannerLoader {
         return digest.joinToString("") { "%02x".format(it) }
     }
 
+    fun getCached(context: Context, rawUrl: String): Bitmap? {
+        val url = rawUrl.trim()
+        if (url.isEmpty() || (!url.startsWith("https://") && !url.startsWith("http://"))) {
+            return null
+        }
+        val key = cacheKey(url)
+        memoryCache.get(key)?.let { return it }
+        val file = File(File(context.cacheDir, "banners"), "$key.img")
+        if (file.exists() && file.length() > 0L) {
+            return BitmapFactory.decodeFile(file.absolutePath)?.also { bmp ->
+                memoryCache.put(key, bmp)
+            }
+        }
+        return null
+    }
+
     suspend fun loadBitmap(context: Context, rawUrl: String): Bitmap? = withContext(Dispatchers.IO) {
         val url = rawUrl.trim()
         if (url.isEmpty() || (!url.startsWith("https://") && !url.startsWith("http://"))) {

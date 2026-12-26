@@ -226,14 +226,6 @@ class MainActivity : AppCompatActivity() {
         } else {
             R.drawable.software_update_image_square_minor
         }
-        binding.heroImageTop.setImageResource(heroTopRes)
-        binding.heroImageLeft.setImageResource(R.drawable.software_update_image_square_minor)
-        val isNight = (cfg.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
-        if (isNight) {
-            binding.heroImageTop.setColorFilter(0x26000000)
-        } else {
-            binding.heroImageTop.clearColorFilter()
-        }
         binding.heroCardLeft.visibility = if (isLand) View.VISIBLE else View.GONE
         binding.heroImageTopContainer.visibility = if (isLand) View.GONE else View.VISIBLE
         val lp = binding.updateScroll.layoutParams as android.widget.LinearLayout.LayoutParams
@@ -242,6 +234,23 @@ class MainActivity : AppCompatActivity() {
 
         bannerLoadJob?.cancel()
         val bannerUrl = activeUpdateInfo?.bannerImg?.trim().orEmpty()
+        if (bannerUrl.isNotEmpty()) {
+            val cached = BannerLoader.getCached(this, bannerUrl)
+            if (cached != null) {
+                BannerLoader.applyBitmap(cached, binding.heroImageTop, binding.heroImageLeft)
+                return
+            }
+        }
+
+        binding.heroImageTop.setImageResource(heroTopRes)
+        binding.heroImageLeft.setImageResource(R.drawable.software_update_image_square_minor)
+        val isNight = (cfg.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
+        if (isNight) {
+            binding.heroImageTop.setColorFilter(0x26000000)
+        } else {
+            binding.heroImageTop.clearColorFilter()
+        }
+
         if (bannerUrl.isNotEmpty()) {
             bannerLoadJob = lifecycleScope.launch {
                 val bmp = BannerLoader.loadBitmap(this@MainActivity, bannerUrl)
@@ -1209,6 +1218,7 @@ class MainActivity : AppCompatActivity() {
         SystemUtils.syncOtaBadge(this, "ready", version)
         setToolbarCircleBackground(true)
         uiTestJob?.cancel()
+        val info = activeUpdateInfo ?: prefs.getPendingUpdateInfo()?.also { activeUpdateInfo = it }
         applyUpdateHeroOrientation()
         binding.heroContainer.animate().cancel()
         binding.updateContainer.animate().cancel()
@@ -1224,7 +1234,6 @@ class MainActivity : AppCompatActivity() {
         binding.buttonsTwoRow.visibility = View.VISIBLE
 
         val isLocalZip = File(filePath).name == "local_update.zip"
-        val info = activeUpdateInfo ?: prefs.getPendingUpdateInfo()?.also { activeUpdateInfo = it }
         val displayTitle = info?.romName?.ifBlank { null }
             ?: if (version.startsWith("OneROM", ignoreCase = true)) version else "OneROM $version"
         binding.tvMainOneui.text = displayTitle
@@ -1458,6 +1467,9 @@ class MainActivity : AppCompatActivity() {
                 if (matched != null) {
                     activeUpdateInfo = matched
                     prefs.savePendingUpdateInfo(matched)
+                    if (matched.bannerImg.isNotBlank()) {
+                        BannerLoader.loadBitmap(this@MainActivity, matched.bannerImg)
+                    }
                 } else {
                     activeUpdateInfo = null
                 }
