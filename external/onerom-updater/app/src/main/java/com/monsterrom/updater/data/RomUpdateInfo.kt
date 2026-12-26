@@ -24,6 +24,7 @@ data class RomUpdateInfo(
     val channel: String = "",
     val minRomVersion: String = "",
     val minAppVersionCode: Int = 0,
+    val androidVersion: String = "",
 ) {
     fun detectedChannelLabel(): String {
         val ch = channel.trim().lowercase(Locale.US)
@@ -69,6 +70,7 @@ data class RomUpdateInfo(
                 channel = obj.optString("channel", "").trim(),
                 minRomVersion = obj.optString("min_rom_version", "").trim(),
                 minAppVersionCode = obj.optInt("min_app_version_code", 0),
+                androidVersion = obj.optString("android_version", root.optString("android_version", "")).trim(),
             )
         }
 
