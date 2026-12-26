@@ -24,7 +24,7 @@
           "download_url": "https://sourceforge.net/projects/onerom/files/beyond1lte/staging/OneROM_Delta_9.5.0.4-r7_to_9.5.0.4-r8s1_beyond1lte-sign.zip/download",
           "zip_name": "OneROM_Delta_9.5.0.4-r7_to_9.5.0.4-r8s1_beyond1lte-sign.zip",
           "file_size": "129 MB",
-          "sha256": "90a2113295c696b928692351d185b749f8c88acbc3a91934182b76be6d9c3b59"
+          "sha256": "6bec52fcde95877723723a240b7094499f55d56f4077ac0dbc09e5b42e06c6e4"
         },
         {
           "from_version": "9.5.0.4-r8s1",
@@ -32,7 +32,7 @@
           "download_url": "https://sourceforge.net/projects/onerom/files/beyond1lte/staging/OneROM_Delta_9.5.0.4-r8s1_to_9.5.0.4-r8s2_beyond1lte-sign.zip/download",
           "zip_name": "OneROM_Delta_9.5.0.4-r8s1_to_9.5.0.4-r8s2_beyond1lte-sign.zip",
           "file_size": "109 MB",
-          "sha256": "b031448ebdf1277e9e83f3b79c3a94f421fd66c487207b25883a26b3603286da"
+          "sha256": "906efb18fa1db0ab7d045050fc41fb873b8ccd8c4900cfaf686523387de1391e"
         }
       ]
     }
