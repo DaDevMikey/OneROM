@@ -23,7 +23,7 @@ import zipfile
 from pathlib import Path
 
 PARTITIONS = ("system", "product", "vendor", "odm", "prism", "optics")
-SKIP_PREFIXES = ("system/priv-app/OneROMUpdater/",)
+SKIP_PREFIXES = ("system/priv-app/OneROMUpdater/", "system/system/priv-app/OneROMUpdater/")
 
 
 def sha256_file(path: Path) -> str:

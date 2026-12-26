@@ -3456,13 +3456,13 @@
 
     invoke-direct {v0, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
 
-    const-string p0, "Known Beta Bugs (9.5.0.4-r8s1)"
+    const-string p0, "Known Beta Bugs (9.5.0.4-r8s2)"
 
     invoke-virtual {v0, p0}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
     move-result-object p0
 
-    const-string v0, "The following issues are known in OneROM Zeta 9.5.0.4-r8s1 (Staging Beta):\n\n\u2022 0.5x Ultrawide camera capture: taking a 0.5x photo fails after capture with Camera failed (CAM(4) buffer size mismatch with JPEG_R).\n\n\u2022 Bluetooth A2DP media audio: media still routes through the phone speaker (waiting on S24 FE One UI 9.5 donor base for cleaner audio offload handoff).\n\n\u2022 Built-in Screen Recording: crashes after ~4s and saves a corrupted video (under 4s reports no data). scrcpy mirroring works.\n\n\u2022 Customization Service: fails Runestone authentication (empty certificate chain on unlocked bootloader).\n\nNotes:\n\u2022 OTA update overlay: custom TWRP flashing screen is still WiP."
+    const-string v0, "The following issues are known in OneROM Zeta 9.5.0.4-r8s2 (Staging Beta):\n\n\u2022 0.5x Ultrawide camera capture: taking a 0.5x photo fails after capture with Camera failed (CAM(4) buffer size mismatch with JPEG_R).\n\n\u2022 Bluetooth A2DP media audio: media still routes through the phone speaker (waiting on S24 FE One UI 9.5 donor base for cleaner audio offload handoff).\n\n\u2022 Built-in Screen Recording: crashes after ~4s and saves a corrupted video (under 4s reports no data). scrcpy mirroring works.\n\n\u2022 Customization Service: fails Runestone authentication (empty certificate chain on unlocked bootloader).\n\nNotes:\n\u2022 OTA update overlay: custom TWRP flashing screen is still WiP."
 
     invoke-virtual {p0, v0}, Landroid/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 

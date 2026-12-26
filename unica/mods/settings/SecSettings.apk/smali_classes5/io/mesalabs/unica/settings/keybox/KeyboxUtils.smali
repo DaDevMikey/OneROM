@@ -462,38 +462,32 @@
     return-void
 
     :cond_0
-    const-string p1, "unica_keybox_toast_not_gak"
+    const-string p1, "Keybox is not signed by Google."
 
     goto :goto_0
 
     :cond_1
-    const-string p1, "unica_keybox_toast_not_valid"
+    const-string p1, "Keybox file not valid."
 
     goto :goto_0
 
     :cond_2
-    const-string p1, "unica_keybox_toast_error_xml"
+    const-string p1, "Could not parse XML file."
 
     goto :goto_0
 
     :cond_3
-    const-string p1, "unica_keybox_toast_error"
+    const-string p1, "An error occurred."
 
     goto :goto_0
 
     :cond_4
-    const-string p1, "unica_keybox_toast_loaded"
+    const-string p1, "Keybox file loaded."
 
     :goto_0
-    const-string v0, "string"
-
-    invoke-static {v0, p1}, Lio/mesalabs/unica/utils/Utils;->getResourceId(Ljava/lang/String;Ljava/lang/String;)I
-
-    move-result p1
-
     const/4 v0, 0x0
 
-    invoke-static {p0, p1, v0}, Landroid/widget/Toast;->makeText(Landroid/content/Context;II)Landroid/widget/Toast;
+    invoke-static {p0, p1, v0}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
 
     move-result-object p0
 

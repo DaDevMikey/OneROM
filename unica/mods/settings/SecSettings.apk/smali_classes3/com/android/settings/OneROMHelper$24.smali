@@ -41,12 +41,31 @@
 
 # virtual methods
 .method public onPreferenceClick(Landroidx/preference/Preference;)Z
-    .registers 4
+    .registers 5
 
-    .line 564
     iget-object p1, p0, Lcom/android/settings/OneROMHelper$24;->val$context:Landroid/content/Context;
 
-    const-string v0, "Keybox cleared"
+    :try_start_0
+    invoke-virtual {p1}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
+
+    move-result-object v0
+
+    const-string v1, "unica_keybox_data"
+
+    const/4 v2, 0x0
+
+    invoke-static {v0, v1, v2}, Landroid/provider/Settings$Secure;->putString(Landroid/content/ContentResolver;Ljava/lang/String;Ljava/lang/String;)Z
+
+    const-string v0, "persist.sys.unica.keybox"
+
+    const-string v1, "false"
+
+    invoke-static {v0, v1}, Landroid/os/SemSystemProperties;->set(Ljava/lang/String;Ljava/lang/String;)V
+    :try_end_0
+    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
+
+    :catch_0
+    const-string v0, "Keybox data cleared."
 
     const/4 v1, 0x0
 
@@ -56,7 +75,6 @@
 
     invoke-virtual {p1}, Landroid/widget/Toast;->show()V
 
-    .line 565
     const/4 p1, 0x1
 
     return p1
