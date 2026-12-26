@@ -98,7 +98,9 @@ def extract_zip_partition_tree(zip_path: Path, tmp_dir: Path, parts: tuple[str, 
             dat_path.unlink(missing_ok=True)
             dest = tree / part
             dest.mkdir(parents=True, exist_ok=True)
-            subprocess.run(["7z", "x", "-y", "-snld", f"-o{dest}", str(img_path)], check=True, stdout=subprocess.DEVNULL)
+            res = subprocess.run(["7z", "x", "-y", "-snld20", f"-o{dest}", str(img_path)], stdout=subprocess.DEVNULL)
+            if res.returncode not in (0, 2) or not any(dest.iterdir()):
+                raise RuntimeError(f"7z failed extracting {img_path} (rc={res.returncode})")
             img_path.unlink(missing_ok=True)
     return tree
 
@@ -287,7 +289,7 @@ def main() -> int:
         cert = repo_root / "security" / "extremerom_platform.x509.pem"
         key = repo_root / "security" / "extremerom_platform.pk8"
         if signapk.is_file() and cert.is_file() and key.is_file():
-            subprocess.run([str(signapk), str(cert), str(key), str(unsigned_zip), str(args.out_zip)], check=True)
+            subprocess.run([str(signapk), "-w", str(cert), str(key), str(unsigned_zip), str(args.out_zip)], check=True)
         else:
             shutil.move(str(unsigned_zip), str(args.out_zip))
 
