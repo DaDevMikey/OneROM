@@ -168,6 +168,41 @@ data class RomUpdateInfo(
             }.getOrDefault(0L)
         }
 
+        fun formatRomDateLocalized(dateStr: String): String {
+            val millis = parseRomDateMillis(dateStr)
+            if (millis <= 0L) return dateStr.trim()
+            val out = java.text.DateFormat.getDateInstance(java.text.DateFormat.LONG, Locale.getDefault()).apply {
+                timeZone = TimeZone.getTimeZone("UTC")
+            }
+            return out.format(java.util.Date(millis))
+        }
+
+        fun formatSizeInMb(bytes: Long): String {
+            if (bytes <= 0L) return ""
+            val mb = bytes / (1024.0 * 1024.0)
+            return String.format(Locale.getDefault(), "%.2f MB", mb)
+        }
+
+        fun normalizeSizeToMb(sizeStr: String): String {
+            val trimmed = sizeStr.trim()
+            if (trimmed.isBlank()) return ""
+            val m = Regex("""^([0-9]+(?:[.,][0-9]+)?)\s*(GB|GiB|MB|MiB|KB|KiB|B)$""", RegexOption.IGNORE_CASE)
+                .matchEntire(trimmed) ?: return trimmed
+            val num = m.groupValues[1].replace(',', '.').toDoubleOrNull() ?: return trimmed
+            val unit = m.groupValues[2].uppercase(Locale.US)
+            val mb = when (unit) {
+                "GB" -> num * 1000.0
+                "GIB" -> num * 1024.0
+                "MB" -> num
+                "MIB" -> num * (1024.0 * 1024.0 / 1_000_000.0)
+                "KB" -> num / 1000.0
+                "KIB" -> num * 1024.0 / 1_000_000.0
+                "B" -> num / 1_000_000.0
+                else -> return trimmed
+            }
+            return String.format(Locale.getDefault(), "%.2f MB", mb)
+        }
+
         fun pickNewerUpdate(release: RomUpdateInfo?, preRelease: RomUpdateInfo?): RomUpdateInfo? {
             if (release == null) return preRelease
             if (preRelease == null) return release

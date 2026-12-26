@@ -946,104 +946,16 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun renderUpdateAvailable(info: RomUpdateInfo, isUiTest: Boolean = false) {
-        val shouldAnimateTransition = !isUiTest && binding.heroContainer.visibility == View.VISIBLE
-        setToolbarCircleBackground(true)
         activeUpdateInfo = info
         if (!isUiTest) {
             prefs.savePendingUpdateInfo(info)
             SystemUtils.syncOtaBadge(this, "available", info.romVersion)
         }
-        applyUpdateHeroOrientation()
-        binding.heroContainer.animate().cancel()
-        binding.updateContainer.animate().cancel()
-        binding.buttonsTwoRow.animate().cancel()
-        binding.cautionSection.visibility = View.GONE
-        binding.progressContainer.visibility = View.GONE
-        binding.btnSecondary.visibility = View.GONE
-        binding.singleButtonFrame.visibility = View.GONE
-
-        if (shouldAnimateTransition) {
-            val slideDist = (binding.rootContainer.width.takeIf { it > 0 } ?: resources.displayMetrics.widthPixels) * 0.14f
-            val oneUiInterp = android.view.animation.PathInterpolator(0.22f, 0.25f, 0f, 1f)
-            binding.heroContainer.animate()
-                .alpha(0f)
-                .translationX(-slideDist * 0.5f)
-                .setDuration(200L)
-                .setInterpolator(oneUiInterp)
-                .withEndAction {
-                    binding.heroContainer.visibility = View.GONE
-                    binding.heroContainer.alpha = 1f
-                    binding.heroContainer.translationX = 0f
-                }
-                .start()
-
-            binding.updateContainer.alpha = 0f
-            binding.updateContainer.translationX = slideDist
-            binding.updateContainer.visibility = View.VISIBLE
-            binding.updateContainer.animate()
-                .alpha(1f)
-                .translationX(0f)
-                .setDuration(380L)
-                .setInterpolator(oneUiInterp)
-                .start()
-
-            binding.buttonsTwoRow.alpha = 0f
-            binding.buttonsTwoRow.visibility = View.VISIBLE
-            binding.buttonsTwoRow.animate()
-                .alpha(1f)
-                .setDuration(280L)
-                .setStartDelay(80L)
-                .setInterpolator(oneUiInterp)
-                .start()
-        } else {
-            binding.heroContainer.visibility = View.GONE
-            binding.heroContainer.alpha = 1f
-            binding.heroContainer.translationX = 0f
-            binding.updateContainer.alpha = 1f
-            binding.updateContainer.translationX = 0f
-            binding.updateContainer.visibility = View.VISIBLE
-            binding.buttonsTwoRow.alpha = 1f
-            binding.buttonsTwoRow.visibility = View.VISIBLE
+        val intent = Intent(this, UpdateActivity::class.java).apply {
+            putExtra(UpdateActivity.EXTRA_MODE, if (isUiTest) "ui_test" else "available")
+            putExtra(UpdateActivity.EXTRA_VERSION, info.romVersion)
         }
-
-        binding.tvMainOneui.text = info.romName.ifBlank { "OneROM" }
-        binding.updateTitle.setText(R.string.update_confirm_title)
-        binding.tvMainBody.setText(R.string.update_confirm_mobile_warning)
-        binding.changelogBody.text = info.changelogMd.ifBlank { "-" }
-        binding.updateMeta.text = buildString {
-            append("${getString(R.string.label_installed_version)}: ${info.romVersion}")
-            if (info.fileSize.isNotBlank()) append("\nSize: ${info.fileSize}")
-            if (info.romDate.isNotBlank()) append("\n${getString(R.string.label_build_date)}: ${info.romDate}")
-        }
-
-        binding.btnLater.setText(R.string.btn_later)
-        binding.btnLater.setOnClickListener {
-            uiTestJob?.cancel()
-            setupStartScreen()
-        }
-        binding.btnDownloadNow.isEnabled = true
-        binding.btnDownloadNow.setText(R.string.btn_download)
-        binding.btnDownloadNow.setOnClickListener {
-            if (isUiTest) {
-                OtaDownloadService.startSimulated(this, info.romVersion)
-                return@setOnClickListener
-            }
-            if (info.downloadUrl.isBlank()) {
-                Toast.makeText(this, "Missing download_url in update JSON", Toast.LENGTH_LONG).show()
-                return@setOnClickListener
-            }
-            if (prefs.wifiOnly && !SystemUtils.isWifiConnected(this)) {
-                Toast.makeText(this, R.string.wifi_blocked_msg, Toast.LENGTH_LONG).show()
-                return@setOnClickListener
-            }
-            binding.btnDownloadNow.isEnabled = false
-            binding.btnDownloadNow.text = "Connecting…"
-            binding.progressContainer.visibility = View.VISIBLE
-            binding.downloadProgress.isIndeterminate = true
-            binding.progressLabel.text = "Connecting to server…"
-            binding.progressPercent.text = ""
-            OtaDownloadService.start(this, info.downloadUrl, info.romVersion, info.sha256)
-        }
+        startActivity(intent)
     }
 
     private fun startDownloadUiTest() {
@@ -1153,9 +1065,10 @@ class MainActivity : AppCompatActivity() {
                 } else {
                     String.format("%.1f MB", dlMb)
                 }
-                val speedPart = if (state.speedBps > 0L) " • ${OtaDownloadService.formatSpeed(state.speedBps)}" else ""
-                val etaPart = if (state.etaSeconds >= 0L) " • ${OtaDownloadService.formatEta(state.etaSeconds)}" else ""
-                binding.progressLabel.text = "$baseText$speedPart$etaPart"
+                val speedPart = if (state.speedBytesPerSec > 0L) {
+                    " • ${String.format("%.1f MB/s", state.speedBytesPerSec / (1024f * 1024f))}"
+                } else ""
+                binding.progressLabel.text = "$baseText$speedPart"
                 binding.progressPercent.text = "${state.progress}%"
             }
             is DownloadState.Paused -> {
@@ -1187,9 +1100,10 @@ class MainActivity : AppCompatActivity() {
                 binding.btnDownloadNow.isEnabled = true
                 binding.btnDownloadNow.text = "Resume"
                 binding.btnDownloadNow.setOnClickListener {
+                    val info = activeUpdateInfo ?: prefs.getPendingUpdateInfo() ?: return@setOnClickListener
                     binding.btnDownloadNow.isEnabled = false
                     binding.btnDownloadNow.text = "Resuming…"
-                    OtaDownloadService.start(this, state.url, state.version, state.sha256)
+                    OtaDownloadService.start(this, info.downloadUrl, info.romVersion, info.sha256)
                 }
             }
             is DownloadState.Verifying -> {
@@ -1220,6 +1134,17 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun renderReadyToInstall(filePath: String, version: String) {
+        SystemUtils.syncOtaBadge(this, "ready", version)
+        uiTestJob?.cancel()
+        val intent = Intent(this, InstallConfirmActivity::class.java).apply {
+            putExtra(InstallConfirmActivity.EXTRA_FILE_PATH, filePath)
+            putExtra(InstallConfirmActivity.EXTRA_VERSION, version)
+        }
+        startActivity(intent)
+    }
+
+    @Suppress("unused")
+    private fun renderReadyToInstallLegacy(filePath: String, version: String) {
         SystemUtils.syncOtaBadge(this, "ready", version)
         setToolbarCircleBackground(true)
         uiTestJob?.cancel()
@@ -1662,5 +1587,6 @@ class MainActivity : AppCompatActivity() {
     companion object {
         const val EXTRA_DEBUG_DOWNLOAD_UI_TEST = "extra_debug_download_ui_test"
         const val EXTRA_SHOW_PENDING_UPDATE = "extra_show_pending_update"
+        const val EXTRA_CHECK_AFTER_CHANNEL_SWITCH = "extra_check_after_channel_switch"
     }
 }

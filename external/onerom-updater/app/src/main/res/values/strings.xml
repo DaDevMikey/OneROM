@@ -113,5 +113,13 @@
     <string name="channel_switched_pre_release">Switched to Staging channel</string>
     <string name="channel_switched_release">Switched to Release channel</string>
     <string name="channel_switched_internal">Switched to Internal Test channel</string>
+    <string name="status_download_paused">Download paused</string>
+    <string name="status_preparing">Preparing to update…</string>
+    <string name="btn_pause">Pause</string>
+    <string name="btn_resume_download">Resume download</string>
+    <string name="update_downloading_body_phone">Feel free to use your phone while the update is being downloaded. You\'ll be able to restart to install when it finishes.</string>
+    <string name="changelog_changes_disclaimer">These changes may vary depending on the model, region or carrier. To get the best performance from your device, keep your device up to date and regularly check for software updates.</string>
+    <string name="changelog_learn_more_label">Learn more at:</string>
+    <string name="changelog_learn_more_url" translatable="false">https://github.com/DaDevMikey/OneROM/commits/seventeenqpr2</string>
 </resources>
 

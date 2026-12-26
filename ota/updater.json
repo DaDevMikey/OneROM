@@ -1,7 +1,7 @@
 {
-  "versionCode": 87,
-  "versionName": "1.1.20",
-  "downloadUrl": "https://raw.githubusercontent.com/DaDevMikey/OneROM/seventeenqpr2/ota/test/OneROMUpdater-1.1.20.apk",
-  "sha256": "a141a9475d38485f7a41fb5034d0c7d0fd23dbfda1ba7c081a1dc8e0c408fb58",
-  "changelog": "- Removed custom white gloss/stroke overlay from Check for updates and Download pill buttons\n- Added SESL 9.5 surface highlight glow to the server/channel selection popup menu\n- Includes R8 shrink (15 MB), banner_img caching, and TWRP console & scrollbar fixes"
+  "versionCode": 88,
+  "versionName": "1.2.0",
+  "downloadUrl": "https://raw.githubusercontent.com/DaDevMikey/OneROM/seventeenqpr2/ota/test/OneROMUpdater-1.2.0.apk",
+  "sha256": "c5d44c8446683b3d037a8c3b6b06fb6325eefeb6f406d88c42a698fff852bcb0",
+  "changelog": "- Ported multi-connection 4-segment parallel downloader with per-segment Pause/Resume and automatic single-stream fallback\n- Ported multi-activity split (dedicated UpdateActivity and InstallConfirmActivity) while preserving all OneROM features:\n  - Remote banner_img loading with frame-0 caching\n  - Patched 30 FPS TWRP OTA overlay (console & scrollbar fixes)\n  - Staging/Release channels with SESL 9.5 popup highlight\n  - Offline auto-check popup, local zip changelog preservation, and aggressive cancel cleanup\n- Clean flat pill buttons (no extra glow) and R8 shrink (15 MB)"
 }
