@@ -1,7 +1,7 @@
 {
-  "versionCode": 90,
-  "versionName": "1.2.2",
-  "downloadUrl": "https://raw.githubusercontent.com/DaDevMikey/OneROM/seventeenqpr2/ota/test/OneROMUpdater-1.2.2.apk",
-  "sha256": "5d0292350ed1b436bf3122990e30868aa6b80db7e2a203324beb0829fe7d6381",
-  "changelog": "- Restored total ZIP size display during download and paused states (downloaded / total)\n- Cleaned up SHA-256 verifying state (hides download speed and percent, shows Checking file integrity...)"
+  "versionCode": 91,
+  "versionName": "1.2.3",
+  "downloadUrl": "https://raw.githubusercontent.com/DaDevMikey/OneROM/seventeenqpr2/ota/test/OneROMUpdater-1.2.3.apk",
+  "sha256": "b8272370bac533d821119f782f097d4869f8fc07832ae7c434e6eb53362455ff",
+  "changelog": "- Added chained delta OTA support (downloads and verifies multiple delta patches and queues them in one recovery reboot)\n- Displays combined delta patch size during update confirmation and install screens"
 }

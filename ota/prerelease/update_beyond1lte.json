@@ -3,20 +3,38 @@
   "rom_device": "beyond1lte",
   "updates": [
     {
-      "rom_name": "OneROM Zeta 9.5.0.4-r8s1 (Staging)",
+      "rom_name": "OneROM Zeta 9.5.0.4-r8s2 (Staging)",
       "rom_device": "beyond1lte",
-      "rom_version": "9.5.0.4-r8s1",
-      "target_version": "9.5.0.4-r8s1",
+      "rom_version": "9.5.0.4-r8s2",
+      "target_version": "9.5.0.4-r8s2",
       "rom_latest": 20261226,
       "channel": "staging",
-      "min_app_version_code": 78,
+      "min_app_version_code": 91,
       "banner_img": "https://getonerom.dev/ota/prerelease/staging_banner.jpg",
-      "changelog_md": "- Staging test build (r8s1) changes since 9.5.0.4-r7:\n- Enabled S26 Ultra software feature parity flags in floating_feature.xml:\n  - Galaxy AI & Photo Editor: AI_VERSION=20263, COMMON_SUPPORT_AI_AGENT, OBJECT_ERASER, REFLECTION_ERASER, SHADOW_ERASER, SMART_LASSO, SPOT_FIXER, STYLE_TRANSFER\n  - System/UI/Audio: TOUCH_FAST_RESPONSE, LOW_HEAT_MODE, SoundAlive voice_boost + dvfs_20_percent/dvfs_max_45_percent, VOIP_VIA_SMART_MONITOR\n  - Gallery & Camera: GALLERY_CONFIG_AI_EXPANSION (full S26U string), CAMERA_SUPPORT_GALLERY_LR, HYPERLAPSE_VDISONOFF, VDIS_ON_MOTIONPHOTO\n  - Bixby: BARGEIN_FUNCTION=2, BARGEIN_PARAM_MODE=2, SUPPORT_CUSTOM_WAKEUP=3\n- Added 'Bixby' action to OneROM Settings -> Hardware -> Bixby key remapping (single press, double press, and hold); launches Bixby Voice if installed or shows a toast if missing\n- Fixed broken Play Integrity Fix update URL in OneROM Settings -> Spoofing (was returning HTTP 404 from OneROM/static_resources; restored to UN1CA/static_resources HTTP 200) and synced fallback PIF version to 20261016\n- Cleaned up conflicting build properties across system/product/vendor (aligned debug.sf.latch_unsignaled=0, disable_backpressure=0, enable_gl_backpressure=0, ro.hwui.use_vulkan=false, fuse.passthrough=true, traced=0; removed duplicate dex2oat-threads and reduceopstasksplitting entries)\n- Debloated unrunnable donor packages on Exynos 9820: AIOSKernelService (38 MB Gauss runtime for SM8850/S5E9965 only), AirReadingGlass (S Pen magnifier), and SmartEpdgTestApp\n- Updated Known Beta Bugs dialog for 9.5.0.4-r8s1 (Staging Beta)\n- Known issues: 0.5x ultrawide camera capture (Camera failed / JPEG_R buffer mismatch), Screen Mode advanced sliders (Vivid \u2014 S10 DDI has no vividness sysfs node), Bluetooth A2DP media audio, Built-in Screen Recording, and Customization Service Runestone auth\n- Note: OTA update overlay is still WiP",
-      "download_url": "https://sourceforge.net/projects/onerom/files/beyond1lte/staging/OneROM_Zeta_9.5.0.4-r8s1_20261226_beyond1lte-sign.zip/download",
-      "file_size": "5.1 GB",
-      "sha256": "fcc2fe6fc1bf84966dd6f4ed749c98b870bf86723e0097db0025b8f8b231b28b",
+      "changelog_md": "- Staging test build (r8s2) changes since 9.5.0.4-r7:\n- Fixed Clear keybox action in OneROM Settings -> Spoofing (now deletes Settings.Secure unica_keybox_data and sets persist.sys.unica.keybox=false)\n- Fixed KeyboxUtils crash when showing status toasts (replaced missing resource ID lookups with direct English strings)\n- Includes all r8s1 changes: S26 Ultra floating_feature.xml parity, Bixby key action remapping, fixed PIF update URL, build.prop cleanup, and debloat (AIOSKernelService, AirReadingGlass, SmartEpdgTestApp)\n- Chained delta OTA test: r7 -> r8s1 -> r8s2\n- Known issues: 0.5x ultrawide camera capture (Camera failed / JPEG_R buffer mismatch), Screen Mode advanced sliders (Vivid \u2014 S10 DDI has no vividness sysfs node), Bluetooth A2DP media audio, Built-in Screen Recording, and Customization Service Runestone auth\n- Note: OTA update overlay is still WiP",
+      "download_url": "https://sourceforge.net/projects/onerom/files/beyond1lte/staging/OneROM_Zeta_9.5.0.4-r8s2_20261226_beyond1lte-sign.zip/download",
+      "file_size": "238 MB (delta chain)",
+      "sha256": "b5342bcd0e4eb0cf27d2328977bb63e9707b85653e2cbca2c6f61da168dd1dc3",
       "rom_date": "December 26, 2026",
-      "zip_name": "OneROM_Zeta_9.5.0.4-r8s1_20261226_beyond1lte-sign.zip"
+      "zip_name": "OneROM_Zeta_9.5.0.4-r8s2_20261226_beyond1lte-sign.zip",
+      "deltas": [
+        {
+          "from_version": "9.5.0.4-r7",
+          "to_version": "9.5.0.4-r8s1",
+          "download_url": "https://sourceforge.net/projects/onerom/files/beyond1lte/staging/OneROM_Delta_9.5.0.4-r7_to_9.5.0.4-r8s1_beyond1lte-sign.zip/download",
+          "zip_name": "OneROM_Delta_9.5.0.4-r7_to_9.5.0.4-r8s1_beyond1lte-sign.zip",
+          "file_size": "129 MB",
+          "sha256": "90a2113295c696b928692351d185b749f8c88acbc3a91934182b76be6d9c3b59"
+        },
+        {
+          "from_version": "9.5.0.4-r8s1",
+          "to_version": "9.5.0.4-r8s2",
+          "download_url": "https://sourceforge.net/projects/onerom/files/beyond1lte/staging/OneROM_Delta_9.5.0.4-r8s1_to_9.5.0.4-r8s2_beyond1lte-sign.zip/download",
+          "zip_name": "OneROM_Delta_9.5.0.4-r8s1_to_9.5.0.4-r8s2_beyond1lte-sign.zip",
+          "file_size": "109 MB",
+          "sha256": "b031448ebdf1277e9e83f3b79c3a94f421fd66c487207b25883a26b3603286da"
+        }
+      ]
     }
   ]
 }
