@@ -1,7 +1,7 @@
 {
-  "versionCode": 81,
-  "versionName": "1.0.80",
-  "downloadUrl": "https://raw.githubusercontent.com/DaDevMikey/OneROM/seventeenqpr2/ota/test/OneROMUpdater-1.0.80.apk",
-  "sha256": "41bf5cf2a884d06ca6244aee7926d2509b8535e51468eebda3a1e899d12721b8",
-  "changelog": "- Switched OTA manifest endpoints to https://getonerom.dev/ota/ for faster CDN updates\n- Bumped Software update client to 1.0.80"
+  "versionCode": 82,
+  "versionName": "1.0.81",
+  "downloadUrl": "https://raw.githubusercontent.com/DaDevMikey/OneROM/seventeenqpr2/ota/test/OneROMUpdater-1.0.81.apk",
+  "sha256": "93b41e60138bc1f0f77d34e2e9c4bd757dd898a09d8a949f3ebce7f7abcb4265",
+  "changelog": "- Added remote banner_img loading with memory and disk caching so Staging and Release banners display properly\n- Fallback to stock One UI artwork when no banner URL is provided or offline"
 }
