@@ -50,6 +50,7 @@ import com.monsterrom.updater.databinding.ActivityMainBinding
 import com.monsterrom.updater.service.DownloadState
 import com.monsterrom.updater.service.OtaDownloadService
 import com.monsterrom.updater.service.UpdateCheckWorker
+import com.monsterrom.updater.utils.BannerLoader
 import com.monsterrom.updater.utils.RootUtils
 import com.monsterrom.updater.utils.SystemUtils
 import kotlinx.coroutines.Dispatchers
@@ -215,6 +216,8 @@ class MainActivity : AppCompatActivity() {
         ViewCompat.requestApplyInsets(binding.rootContainer)
     }
 
+    private var bannerLoadJob: Job? = null
+
     private fun applyUpdateHeroOrientation() {
         val cfg = resources.configuration
         val isLand = cfg.orientation == Configuration.ORIENTATION_LANDSCAPE
@@ -224,6 +227,7 @@ class MainActivity : AppCompatActivity() {
             R.drawable.software_update_image_square_minor
         }
         binding.heroImageTop.setImageResource(heroTopRes)
+        binding.heroImageLeft.setImageResource(R.drawable.software_update_image_square_minor)
         val isNight = (cfg.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
         if (isNight) {
             binding.heroImageTop.setColorFilter(0x26000000)
@@ -235,6 +239,17 @@ class MainActivity : AppCompatActivity() {
         val lp = binding.updateScroll.layoutParams as android.widget.LinearLayout.LayoutParams
         lp.weight = if (isLand) 0.7f else 1.0f
         binding.updateScroll.layoutParams = lp
+
+        bannerLoadJob?.cancel()
+        val bannerUrl = activeUpdateInfo?.bannerImg?.trim().orEmpty()
+        if (bannerUrl.isNotEmpty()) {
+            bannerLoadJob = lifecycleScope.launch {
+                val bmp = BannerLoader.loadBitmap(this@MainActivity, bannerUrl)
+                if (bmp != null && !isFinishing && !isDestroyed && activeUpdateInfo?.bannerImg?.trim() == bannerUrl) {
+                    BannerLoader.applyBitmap(bmp, binding.heroImageTop, binding.heroImageLeft)
+                }
+            }
+        }
     }
 
     private fun applyFullscreenIfNeeded() {

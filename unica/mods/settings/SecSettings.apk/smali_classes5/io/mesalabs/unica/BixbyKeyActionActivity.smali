@@ -279,6 +279,14 @@
     return-void
 
     :cond_check_none
+    const-string v0, "bixby"
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v0
+    if-eqz v0, :cond_check_none_real
+    invoke-static {p0}, Lio/mesalabs/unica/BixbyKeyActionActivity;->launchBixby(Landroid/content/Context;)V
+    return-void
+
+    :cond_check_none_real
     const-string v0, "none"
     invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
     move-result v0
@@ -290,6 +298,43 @@
     const-string v1, "android.intent.action.VOICE_COMMAND"
     invoke-direct {v0, v1}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
     invoke-static {p0, v0}, Lio/mesalabs/unica/BixbyKeyActionActivity;->launch(Landroid/content/Context;Landroid/content/Intent;)V
+    return-void
+.end method
+
+.method private static launchBixby(Landroid/content/Context;)V
+    .locals 2
+
+    invoke-virtual {p0}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
+
+    move-result-object v0
+
+    const-string v1, "com.samsung.android.bixby.agent"
+
+    invoke-virtual {v0, v1}, Landroid/content/pm/PackageManager;->getLaunchIntentForPackage(Ljava/lang/String;)Landroid/content/Intent;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_missing
+
+    invoke-static {p0, v0}, Lio/mesalabs/unica/BixbyKeyActionActivity;->launch(Landroid/content/Context;Landroid/content/Intent;)V
+
+    return-void
+
+    :cond_missing
+    const-string v0, "OneROMBixbyKey"
+
+    const-string v1, "Bixby is not installed"
+
+    invoke-static {v0, v1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
+
+    const/4 v0, 0x0
+
+    invoke-static {p0, v1, v0}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/widget/Toast;->show()V
+
     return-void
 .end method
 

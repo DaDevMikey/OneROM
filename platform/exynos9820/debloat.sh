@@ -153,6 +153,13 @@ system/app/AASAservice
 system/app/HMT
 "
 
+# Unrunnable S26U / S Pen / test-only donor packages on Exynos 9820
+SYSTEM_DEBLOAT+="
+system/priv-app/AIOSKernelService
+system/priv-app/AirReadingGlass
+system/priv-app/SmartEpdgTestApp
+"
+
 # Google Messages
 PRODUCT_DEBLOAT+="
 priv-app/Messages

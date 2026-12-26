@@ -144,7 +144,7 @@
 
     iput-object v0, p0, Lio/mesalabs/unica/settings/extra/BixbyKeyActionPreferenceController;->mPreference:Landroidx/preference/SecDropDownPreference;
 
-    const/4 v1, 0x6
+    const/4 v1, 0x7
 
     new-array v2, v1, [Ljava/lang/CharSequence;
 
@@ -184,7 +184,15 @@
 
     aput-object v3, v2, v9
 
+    const-string v3, "Bixby"
+
+    const/4 v1, 0x6
+
+    aput-object v3, v2, v1
+
     invoke-virtual {v0, v2}, Landroidx/preference/DropDownPreference;->setEntries([Ljava/lang/CharSequence;)V
+
+    const/4 v1, 0x7
 
     new-array v2, v1, [Ljava/lang/CharSequence;
 
@@ -211,6 +219,12 @@
     const-string v3, "media"
 
     aput-object v3, v2, v9
+
+    const-string v3, "bixby"
+
+    const/4 v1, 0x6
+
+    aput-object v3, v2, v1
 
     iput-object v2, v0, Landroidx/preference/ListPreference;->mEntryValues:[Ljava/lang/CharSequence;
 
@@ -285,6 +299,19 @@
     goto :goto_95
 
     :cond_8c
+    const-string v2, "bixby"
+
+    invoke-virtual {v2, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_bixby_none
+
+    const/4 v4, 0x6
+
+    goto :goto_95
+
+    :cond_bixby_none
     const-string v2, "none"
 
     invoke-virtual {v2, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
