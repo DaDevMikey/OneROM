@@ -516,7 +516,7 @@
     move-result-object v0
 
     .line 597
-    const/16 v2, 0xa
+    const/16 v2, 0xb
 
     new-array v2, v2, [Ljava/lang/String;
 
@@ -526,57 +526,63 @@
 
     aput-object v3, v2, v4
 
-    const-string v3, "Camera"
+    const-string v3, "Bixby"
 
     const/4 v4, 0x1
 
     aput-object v3, v2, v4
 
-    const-string v3, "Flashlight"
+    const-string v3, "Camera"
 
     const/4 v4, 0x2
 
     aput-object v3, v2, v4
 
-    const-string v3, "Screenshot"
+    const-string v3, "Flashlight"
 
     const/4 v4, 0x3
 
     aput-object v3, v2, v4
 
-    const-string v3, "Power menu"
+    const-string v3, "Screenshot"
 
     const/4 v4, 0x4
 
     aput-object v3, v2, v4
 
-    const-string v3, "Mute / Vibrate / Sound"
+    const-string v3, "Power menu"
 
     const/4 v4, 0x5
 
     aput-object v3, v2, v4
 
-    const-string v3, "Mute / Sound toggle"
+    const-string v3, "Mute / Vibrate / Sound"
 
     const/4 v4, 0x6
 
     aput-object v3, v2, v4
 
-    const-string v3, "Modes and Routines"
+    const-string v3, "Mute / Sound toggle"
 
     const/4 v4, 0x7
 
     aput-object v3, v2, v4
 
-    const-string v3, "Custom app"
+    const-string v3, "Modes and Routines"
 
     const/16 v4, 0x8
 
     aput-object v3, v2, v4
 
-    const-string v3, "Do nothing"
+    const-string v3, "Custom app"
 
     const/16 v4, 0x9
+
+    aput-object v3, v2, v4
+
+    const-string v3, "Do nothing"
+
+    const/16 v4, 0xa
 
     aput-object v3, v2, v4
 
@@ -1826,6 +1832,20 @@
     const-string v3, "Play Integrity fix (PIF)"
 
     invoke-static/range {v0 .. v5}, Lcom/android/settings/OneROMHelper;->addSwitch(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)Landroidx/preference/SecSwitchPreference;
+
+    move-result-object v4
+
+    new-instance v5, Lcom/android/settings/OneROMHelper$PifUpdateClickListener;
+
+    invoke-direct {v5, v1, v4}, Lcom/android/settings/OneROMHelper$PifUpdateClickListener;-><init>(Landroid/content/Context;Landroidx/preference/Preference;)V
+
+    const-string v2, "unica_pif_update"
+
+    const-string v3, "Update Play Integrity Fix"
+
+    const-string v4, "Download latest fingerprint props from UN1CA"
+
+    invoke-static/range {v0 .. v5}, Lcom/android/settings/OneROMHelper;->addPreference(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroidx/preference/Preference$OnPreferenceClickListener;)Landroidx/preference/Preference;
 
     .line 569
     const-string v4, "Hide developer options and USB debugging from apps"
@@ -3677,8 +3697,16 @@
     const-string v1, "Voice assistant"
     invoke-virtual {v1, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
     move-result v1
-    if-eqz v1, :cond_c_cam
+    if-eqz v1, :cond_c_bixby
     const-string v1, "voice"
+    goto :goto_action_done
+
+    :cond_c_bixby
+    const-string v1, "Bixby"
+    invoke-virtual {v1, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v1
+    if-eqz v1, :cond_c_cam
+    const-string v1, "bixby"
     goto :goto_action_done
 
     :cond_c_cam
