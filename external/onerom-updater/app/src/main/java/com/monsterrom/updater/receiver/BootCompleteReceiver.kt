@@ -119,7 +119,7 @@ class BootCompleteReceiver : BroadcastReceiver() {
         )
 
         val notification = NotificationCompat.Builder(context, CHANNEL_ID)
-            .setSmallIcon(R.drawable.ic_launcher_monster)
+            .setSmallIcon(R.drawable.ic_update_status)
             .setContentTitle("OneROM Zeta 9.5 updated")
             .setContentText("Successfully updated to $version. Tap to view the changelog.")
             .setPriority(NotificationCompat.PRIORITY_HIGH)
