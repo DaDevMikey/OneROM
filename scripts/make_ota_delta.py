@@ -180,11 +180,18 @@ set_progress 0.55
 for part in system product vendor odm; do
     if [ -d "$WORK_TMP/payload/$part" ]; then
         ui_print "Patching $part..."
-        cp -af "$WORK_TMP/payload/$part/." "/mnt_$part/" || {{
+        find "$WORK_TMP/payload/$part" -type d -exec chmod 0755 {{}} + 2>/dev/null || true
+        find "$WORK_TMP/payload/$part" -type f -exec chmod 0644 {{}} + 2>/dev/null || true
+        cp -rf "$WORK_TMP/payload/$part/." "/mnt_$part/" || {{
             ui_print "ERROR: Failed to apply $part delta"
             rm -rf "$WORK_TMP"
             exit 1
         }}
+        (cd "$WORK_TMP/payload/$part" && find . -type f) | while read -r rel; do
+            target="/mnt_$part/$rel"
+            chown root:root "$target" 2>/dev/null || true
+            chmod 0644 "$target" 2>/dev/null || true
+        done
     fi
 done
 
