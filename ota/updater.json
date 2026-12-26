@@ -1,7 +1,7 @@
 {
-  "versionCode": 89,
-  "versionName": "1.2.1",
-  "downloadUrl": "https://raw.githubusercontent.com/DaDevMikey/OneROM/seventeenqpr2/ota/test/OneROMUpdater-1.2.1.apk",
-  "sha256": "565c3aec30b60ea7e70a7dff142cbcc3b9ba60148cff0eddb94f0a3cdc8e4d62",
-  "changelog": "- Switched live download and post-update notification icons to the stock Software update icon (ic_update_status)\n- Includes multi-activity split, 4-connection parallel downloader, banner_img caching, and TWRP overlay fixes"
+  "versionCode": 90,
+  "versionName": "1.2.2",
+  "downloadUrl": "https://raw.githubusercontent.com/DaDevMikey/OneROM/seventeenqpr2/ota/test/OneROMUpdater-1.2.2.apk",
+  "sha256": "5d0292350ed1b436bf3122990e30868aa6b80db7e2a203324beb0829fe7d6381",
+  "changelog": "- Restored total ZIP size display during download and paused states (downloaded / total)\n- Cleaned up SHA-256 verifying state (hides download speed and percent, shows Checking file integrity...)"
 }
