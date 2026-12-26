@@ -261,7 +261,7 @@ def main() -> int:
             )
 
         changed = sorted(p for p, meta in new_files.items() if p not in old_files or old_files[p]["sha256"] != meta["sha256"])
-        deleted = sorted(p for p in old_files if p not in new_files)
+        deleted = sorted(p for p in old_files if p not in new_files and not any(p.startswith(sp) for sp in SKIP_PREFIXES))
         changed_bytes = sum(new_files[p]["size"] for p in changed)
         print(f"[+] Diff result: {len(changed)} changed/added ({changed_bytes / (1024*1024):.1f} MB raw), {len(deleted)} deleted")
 
