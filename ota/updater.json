@@ -1,7 +1,7 @@
 {
-  "versionCode": 86,
-  "versionName": "1.1.19",
-  "downloadUrl": "https://raw.githubusercontent.com/DaDevMikey/OneROM/seventeenqpr2/ota/test/OneROMUpdater-1.1.19.apk",
-  "sha256": "6248f6dc2429886abc41c58d59480fa56be3dc90ec04317c4258bbf1a830c29b",
-  "changelog": "- Removed SESL highlight glow from buttons while keeping highlights on dialogs, popup menus, floating toolbars, and cards\n- Includes R8 shrink (15 MB), banner_img caching, and TWRP console & scrollbar fixes"
+  "versionCode": 87,
+  "versionName": "1.1.20",
+  "downloadUrl": "https://raw.githubusercontent.com/DaDevMikey/OneROM/seventeenqpr2/ota/test/OneROMUpdater-1.1.20.apk",
+  "sha256": "a141a9475d38485f7a41fb5034d0c7d0fd23dbfda1ba7c081a1dc8e0c408fb58",
+  "changelog": "- Removed custom white gloss/stroke overlay from Check for updates and Download pill buttons\n- Added SESL 9.5 surface highlight glow to the server/channel selection popup menu\n- Includes R8 shrink (15 MB), banner_img caching, and TWRP console & scrollbar fixes"
 }
