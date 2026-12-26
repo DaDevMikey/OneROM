@@ -1,7 +1,7 @@
 {
-  "versionCode": 83,
-  "versionName": "1.0.82",
-  "downloadUrl": "https://raw.githubusercontent.com/DaDevMikey/OneROM/seventeenqpr2/ota/test/OneROMUpdater-1.0.82.apk",
-  "sha256": "07cec6d27c92ca2d8c14f204d027cbd65cf861c2c56773c0a8c41c3b6954164e",
-  "changelog": "- Added remote banner_img loading with memory and disk caching for Staging and Release banners\n- Fixed banner disappearing after closing and reopening Software update\n- Fixed brief default-image flash by caching and prefetching banners before rendering"
+  "versionCode": 84,
+  "versionName": "1.0.83",
+  "downloadUrl": "https://raw.githubusercontent.com/DaDevMikey/OneROM/seventeenqpr2/ota/test/OneROMUpdater-1.0.83.apk",
+  "sha256": "eb119d05b1a929d18512cb30366a035842239ff1828b0dd77670cd5f5b84d1f1",
+  "changelog": "- Fixed TWRP OTA overlay single-line status console height (no longer shows letters from the line above)\n- Hidden TWRP scrollbar on the OTA update screen\n- Includes banner_img loading, persistence, and instant cached display"
 }
