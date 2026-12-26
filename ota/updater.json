@@ -1,7 +1,7 @@
 {
-  "versionCode": 84,
-  "versionName": "1.0.83",
-  "downloadUrl": "https://raw.githubusercontent.com/DaDevMikey/OneROM/seventeenqpr2/ota/test/OneROMUpdater-1.0.83.apk",
-  "sha256": "eb119d05b1a929d18512cb30366a035842239ff1828b0dd77670cd5f5b84d1f1",
-  "changelog": "- Fixed TWRP OTA overlay single-line status console height (no longer shows letters from the line above)\n- Hidden TWRP scrollbar on the OTA update screen\n- Includes banner_img loading, persistence, and instant cached display"
+  "versionCode": 85,
+  "versionName": "1.1.18",
+  "downloadUrl": "https://raw.githubusercontent.com/DaDevMikey/OneROM/seventeenqpr2/ota/test/OneROMUpdater-1.1.18.apk",
+  "sha256": "d68bc21b2a199776d4dc9f22215e583df4f76fd27ba17f10fc0c9cc84765c701",
+  "changelog": "- Ported MonsterUpdater v1.1.18 updates while preserving all OneROM features:\n- Added One UI 9.5 SESL surface highlights on dialogs, popup menus, buttons, and cards\n- Enabled R8 minification and resource shrinking (reduced APK size from 24 MB to 15 MB)\n- Added android_version metadata support in RomUpdateInfo\n- Includes banner_img loading/caching and verified TWRP console & scrollbar fixes"
 }
