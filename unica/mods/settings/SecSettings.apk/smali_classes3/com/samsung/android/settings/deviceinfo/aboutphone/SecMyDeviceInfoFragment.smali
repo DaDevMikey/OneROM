@@ -502,7 +502,7 @@
 
     iput-object v1, v3, Lcom/samsung/android/settings/SettingsPreferenceFragmentLinkData;->topLevelKey:Ljava/lang/String;
 
-    const v1, 0x7f15349d
+    const v1, 0x7f1534a3
 
     iput v1, v3, Lcom/samsung/android/settings/SettingsPreferenceFragmentLinkData;->titleRes:I
 
