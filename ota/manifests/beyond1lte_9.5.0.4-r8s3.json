@@ -18,79 +18,79 @@
 "mode": "0750"
 },
 "system/system/build.prop": {
-"sha256": "07838e90c1b0d5ae20a308a8d3ac44faf67fd2726f2cab2132f8387c7097571b",
+"sha256": "3da0e75611eb8372c22f9eaa56b145046d3ac04eca3e75b4e79e38fc3e857e05",
 "size": 13917,
 "mode": "0600"
 },
 "system/system/lib/libremotedisplay.so": {
 "sha256": "fe433dfded46fe700d11a78ba3d026c33e2ecc2112dfce798ea63a8c60cf0b7e",
 "size": 111496,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/lib/librepeater.so": {
 "sha256": "637bd0af55758227a0bac6f5a404dab4af41a55351627da153bf07f94f07425d",
 "size": 12212,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/lib/vendor.samsung_slsi.hardware.graphics.extension.composer3-V4-ndk.so": {
 "sha256": "014886aef90411819f5bb7726de58d8b5c09095c341af4feac7c6c4c6d9efe94",
 "size": 34204,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/lib/vendor.samsung_slsi.hardware.ExynosHWCServiceTW@1.0.so": {
 "sha256": "306b32fb385c3621ffaf4899f490cc772c3e76ff59e35b9db0a302cb5953fe2e",
 "size": 83716,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/lib/libsecuibc.so": {
 "sha256": "5ffdf4e61965e75f10ef1bc9df51a9c2bff0893b8d86ff532091c22868e06711",
 "size": 182096,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/lib/vendor.samsung.hardware.security.hdcp.wifidisplay-V2-ndk.so": {
 "sha256": "69b926d0455ccb9ddaa125d35a6ebdbd5ed4d7b7cdbb2c5bdc0e628a2f476f60",
 "size": 25024,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/lib/libhdcp_client_aidl.so": {
 "sha256": "eed9159ab34737a635ac8de4b426af8bab2f5e664d00f7a7fe081e8980898d15",
 "size": 11312,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/lib/libhdcp2.so": {
 "sha256": "364115fa195ad000f5ff2ee8b3cc6a0bcd7e326057cd55410a91881609217346",
 "size": 48632,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/lib/libtsmux.so": {
 "sha256": "953ab778930f783b1d121ea80461a721f6c0ee82f58bc904da6b221bae66f8d0",
 "size": 22900,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/lib/wfd_log.so": {
 "sha256": "8fb9c389ed50bd18dd3cf0d75cfd6a55157219e888ffac273ebb8417ab30dd96",
 "size": 11640,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/lib/libremotedisplayservice.so": {
 "sha256": "0fc389307f4dcfb286d5dd7646b031534f16a33afa6d634fa11a05ebd651a0f0",
 "size": 86336,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/lib/libremotedisplay_wfd.so": {
 "sha256": "e501a016fb7b7654c8e45e9bcdcbba10870b0fbd1103a86896de39cf75b9dbba",
 "size": 1566720,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/lib/android.hardware.graphics.extension.composer3-V1-ndk.so": {
 "sha256": "f5e3736562ac0a2a72cd89af10b167e7e4d392e715504fcbd8ffa4e871b972bc",
 "size": 27204,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/lib/libstagefright_hdcp.so": {
 "sha256": "4dbf6b357dbfe6303d19ea8c31419dd10eda3fc94b0fa2345249014918b4bc17",
 "size": 7276,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/usr/keylayout/Vendor_1bad_Product_f900.kl": {
 "sha256": "91422b76493bc996b2c3c4a9d8f2d64933cba9fbb73a1bba390a8a896e6c6789",
@@ -1755,7 +1755,7 @@
 "system/system/usr/idc/hall.idc": {
 "sha256": "dd927009a80cd864be798ec8232989f87682f24912419dcbe9eec6056d789c44",
 "size": 25,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/usr/idc/hall_logical.idc": {
 "sha256": "0ed6c84018ca6b4e2f7de36c8e6f9d78fb6e847082d6ae9b949ef5c44b61be0d",
@@ -1918,8 +1918,8 @@
 "mode": "0644"
 },
 "system/system/etc/public.libraries-arcsoft.txt": {
-"sha256": "c4c765ddc6c0ca24bb04b0fc7e767477b367210c5f61dfb4ba8bd10a4a7a9d75",
-"size": 374,
+"sha256": "e237a5a43428977b2c3de4b1c7c1300a8b182fabe2aad4712733f1635381d9ae",
+"size": 334,
 "mode": "0644"
 },
 "system/system/etc/nfc_rule_configs.xml": {
@@ -2070,12 +2070,12 @@
 "system/system/etc/public.libraries-polarr.txt": {
 "sha256": "f54c3394ef9f1b268ae502e282946a2e43f49b1d190d0f158fcc8d34550dfdbc",
 "size": 72,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/etc/vpl_apks_count_list.txt": {
 "sha256": "764a11182ad2b323896c7f006342e1f7941ee902cb2719b9e15c2e9f283e835d",
 "size": 151,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/etc/public.libraries-camera.samsung.txt": {
 "sha256": "64ad16b876aa50e663909b2eb725aa1b7915b01a3f9b8d0bc168f6e347baaf00",
@@ -2410,7 +2410,7 @@
 "system/system/etc/s10-user-defaults.sh": {
 "sha256": "741d84a193889d8bfc71e85a0c4bd64b8dd586b1d551b1d8f385cac989763488",
 "size": 68,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/etc/ASKS_SAFE_INSTALL.crt": {
 "sha256": "abbc87a7e3b0ea70c0c9208986ef731872734175077796f4c236b5a471735f10",
@@ -2545,7 +2545,7 @@
 "system/system/etc/libnfc-nci.conf": {
 "sha256": "e28d63a3c30c9a2b41554df5cd38cf90e67d8aa39e6d027f3529805624beb40f",
 "size": 7416,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/etc/xgb_l1.model": {
 "sha256": "a5f6d8d6b3d81c98b74b0ecd8d207ed8311f175f683b4daa5ab76cd118604185",
@@ -3480,7 +3480,7 @@
 "system/system/etc/init/init.ksu.rc": {
 "sha256": "e8bafe5a297d7bdc91894dcc1654f78f1f9cc2d444ef0b0ad6219b40b46b3558",
 "size": 352,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/etc/init/ssu_m3qxxx.rc": {
 "sha256": "3e58a7472ad9d20b610ce218a9912efd261ce0235402788bf4ef66c0fc6dabbf",
@@ -3505,7 +3505,7 @@
 "system/system/etc/init/init.s10-soundtrigger.rc": {
 "sha256": "43d138d7c976738095b4b43732a004ed6260c32bc797254b45f1dbaac9825b96",
 "size": 357,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/etc/init/lpdumpd.rc": {
 "sha256": "8bc75276337f68cbf977e1bb732e95cde28d5a928f4d3a96155c52c3f5b73b5a",
@@ -3570,7 +3570,7 @@
 "system/system/etc/init/faced.rc": {
 "sha256": "792ea00ab331eafdaaa3269e0c41e32fe41a15425a019886516e719e09dab2cb",
 "size": 93,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/etc/init/aconfigd.rc": {
 "sha256": "a60b3ed71da6c23be12451430024fae57c322436a3393e1ef8cfbae428467099",
@@ -3610,7 +3610,7 @@
 "system/system/etc/init/vulkan.rc": {
 "sha256": "89bf0d7e5e7dd22fef480ca42e43b5b30c112ea8892206de04e63ff3886d57b6",
 "size": 322,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/etc/init/ztd.rc": {
 "sha256": "91febf2ca4b8bb8b1bd2b171633e324b0ecca32ce78c0276c64ce7b6efebccf3",
@@ -3690,7 +3690,7 @@
 "system/system/etc/init/powersnd.rc": {
 "sha256": "406e20d1dec5dc6add7198782e26a41fe38cea37c5dd72cbca5683553aaca2d6",
 "size": 340,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/etc/init/lmkd.rc": {
 "sha256": "e817da5cd6d317a94c1a6c63d5d69856475c1f74bec27a48474efc28d220a5c2",
@@ -3740,7 +3740,7 @@
 "system/system/etc/init/s10-user-defaults.rc": {
 "sha256": "5afa06cac1c8c787c7ebc3bc01aad10543ad79e63ca754aa09ef92bd91e4002f",
 "size": 6074,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/etc/init/usbd.rc": {
 "sha256": "772b27f3affb6e67d1a6bc83a2b201cbdc053854789326ac9833ab84277ff995",
@@ -3800,7 +3800,7 @@
 "system/system/etc/init/init.s10-bluetooth-audio.rc": {
 "sha256": "8ee54647b42ae29e7bc8346a54e390b8b41c8e72817eb035a3a48a696b1e61f4",
 "size": 738,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/etc/init/uncrypt.rc": {
 "sha256": "cacaac6a0f729bf4af2b2db6120174f443c945a5daeb29f9d9af12e36c731d57",
@@ -3980,7 +3980,7 @@
 "system/system/etc/init/init.s10-connectivity-overlay.rc": {
 "sha256": "4bc0efb337d41aea8f06f3a5ae9c04578aa4faf619595b6d056b114516c004aa",
 "size": 552,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/etc/init/tombstoned.rc": {
 "sha256": "fc4a4486332af51be3fa98e77ab4cd6cb4e13d738c061e3e6ad47aafdf4490d4",
@@ -4750,7 +4750,7 @@
 "system/system/etc/sysconfig/biofaceservice.xml": {
 "sha256": "727eb0943382ee897d1fa432853055d954ad7a9a2c5f471a5e759638835735ce",
 "size": 1252,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/etc/sysconfig/preinstalled-packages-com.samsung.android.gru.xml": {
 "sha256": "27dd1d84f2b8b12f0da1c2851eaeee947cb758481732c90ab766155929aacba3",
@@ -4930,7 +4930,7 @@
 "system/system/etc/sysconfig/onerom-camera-api.xml": {
 "sha256": "c9bd0a8989967fb18e63bf1d6d039a162f812d4f4b25da107e7e2b2c2874878e",
 "size": 129,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/etc/sysconfig/preinstalled-packages-com.samsung.app.newtrim.xml": {
 "sha256": "455323020315c58d27841750ba55d5daa368989d81749fe7c0d7306ba04d61fb",
@@ -6273,19 +6273,19 @@
 "mode": "0644"
 },
 "system/system/etc/s10-sdhms/siop_default": {
-"sha256": "1cc34e7bc6b63e78392b7c6b8ea1cbfc2dff834d38cf1cc7fa762a689f4b0f33",
+"sha256": "3f6b454b6b5e5b7753049395732a0139a71fe6ec0f7c808374b359872e60441d",
 "size": 10784,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/etc/s10-sdhms/ssrm_default": {
-"sha256": "6e87cb218e94023d40c7a56322b77cb798beb046c9f68f261b2c4d8ec6a22e8c",
+"sha256": "e8e9bcef91cf28c1634ce3c4fd814792433a4f01782518371a3ebfff3b3d0104",
 "size": 7216,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/etc/s10-sdhms/siop_model": {
-"sha256": "ad719a28be05d2a68b65561a2327146a1fabf606e0e08f682b1c92e3f1ff2b3b",
+"sha256": "24a4e7506fb3c5e68da5101b3fd3058f0e511f6f8d44296ba7ef41f4ae7ca875",
 "size": 15248,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/etc/advanced-protection-config/advanced-protection-config.xml": {
 "sha256": "0aba2cf4c1f9ae34ea53c0817a281ca4f553682e0f6a9f5a079d3eae538a0027",
@@ -6890,7 +6890,7 @@
 "system/system/etc/permissions/privapp-permissions-com.android.settings.intelligence.xml": {
 "sha256": "de96b695dc5de81d6ab78b963014f100366aa5fff05edc2176b718e99fdaccd9",
 "size": 1683,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/etc/permissions/privapp-permissions-com.samsung.android.app.omcagent.xml": {
 "sha256": "f23cc21f66bc3ed36650a8223fe728073fe3a9de89bcaf6591ac4e0d38d3eb80",
@@ -7420,7 +7420,7 @@
 "system/system/etc/permissions/privapp-permissions-com.samsung.android.bio.face.service.xml": {
 "sha256": "ce056c211240f0ac7b944121c2891f28c201b57d7061d23fd8dc802ad120f0f6",
 "size": 497,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/etc/permissions/privapp-permissions-com.sec.hearingadjust_C.xml": {
 "sha256": "236e7589a55ef3b3fcd9fc1de39177964ac828e80d70baac31812e283ac273af",
@@ -8355,7 +8355,7 @@
 "system/system/media/bootsamsungloop.webp": {
 "sha256": "cd269a25ce00908adaa9fc12cc19c3d2fb0c6db73bd7fcd362219c463efe4220",
 "size": 352006,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/media/new_vi_level_0_3.spi": {
 "sha256": "01a66a83b5a692552cbd622f03220319b0ea0927c27d16d38e08ee7d74583db5",
@@ -8450,17 +8450,17 @@
 "system/system/media/bootsamsung.webp": {
 "sha256": "27aa2d1649998ea4540dc2d447f8249164e6f3fab0d7f2f79992e425add7464e",
 "size": 199912,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/media/rom_logo_anim.webp": {
 "sha256": "2dfa63dc08b997de0f1d348d5626cc4e573e0d9f4b75368df6ad73dc762d3fb4",
 "size": 445480,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/media/unica_logo.webp": {
 "sha256": "4efad1a2caf219d93e67b26d41624b4218ab555340d662810e28736f40346a9d",
 "size": 18072,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/media/bootsamsungloop.qmg": {
 "sha256": "0827bb4504260ad8bdf5bc641964252f075279f44fde2a8f8046d8d2eec62045",
@@ -8510,7 +8510,7 @@
 "system/system/media/rom_logo.png": {
 "sha256": "603b54120a0a4877967d17fc635738892e2b3a1b2dcffa1b7b184573b4b07885",
 "size": 322015,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/media/battery_temperature_error.spi": {
 "sha256": "360eecf9ebb08d25314f9cef08d43118c7b894040a076ea6a7e79761dccf64c6",
@@ -9240,7 +9240,7 @@
 "system/system/media/audio/ui/PowerOn.ogg": {
 "sha256": "281c6d6e3e3ec76db8d9b0c96e9c361ba1f4a0bb6f004ee81dc0d7f67759af36",
 "size": 188475,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/media/audio/ui/Dial_Calm.ogg": {
 "sha256": "8d70081974d169bdcf5f1117e0d231c6bb95d61844ee0e3e1b5210694eb95a68",
@@ -12835,7 +12835,7 @@
 "system/system/system_ext/apex/com.android.vndk.v31.apex": {
 "sha256": "f428c431923efde9cfdaabb387ef5bcd3efe1adf1f9515bcf4c6c66bba931bca",
 "size": 41926656,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/system_ext/overlay/smartfaceservice_overlay.apk": {
 "sha256": "deebb366468b30c7bbe27433815508653f230e44499d6720ad96ebf2ce22c56f",
@@ -14453,9 +14453,9 @@
 "mode": "0644"
 },
 "system/system/framework/services.jar": {
-"sha256": "8d04b6f9c53dcde07fe744b77ccd0ee2248091777a31b71e5474b8d44243ebc1",
+"sha256": "094e5e6fde480c7800727dd96b25b0a302c9c131be8ce605af0afd3f9f1f1f3a",
 "size": 31778642,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/framework/boot-framework-adservices.vdex.fsv_meta": {
 "sha256": "74b98dd44bcfb1df479d0df078e660884c53b98c28c3b55f3713fe3cc0956e21",
@@ -14613,9 +14613,9 @@
 "mode": "0644"
 },
 "system/system/framework/samsungkeystoreutils.jar": {
-"sha256": "18bde2b6f66efe1bbb39bffa6f90e11ea06b67d283edf5c5d81caa64968259db",
+"sha256": "3b2c89a7688d0fb15084a1c6f8402d204f82f2df10b657503b407b20c981e093",
 "size": 23509,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/framework/boot-QPerformance.vdex.fsv_meta": {
 "sha256": "8584a6c316858800cfac581a34b5a574a0d0351787c8211d8a043c34ac2cb719",
@@ -14878,9 +14878,9 @@
 "mode": "0644"
 },
 "system/system/framework/knoxsdk.jar": {
-"sha256": "05b9ec27ff6d55de290d97bd04cd56a4fdc7eece39da5673f0f5e6cb779b27d3",
+"sha256": "157079eac62351534714fad975e70e4126018bb864f04bb347f75f776c32e5e9",
 "size": 2099429,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/framework/SecureKeyBlob.jar.fsv_meta": {
 "sha256": "2c7e29011f2f58bcdab71f2c23c67cfc1f586830f8906b0e8bdab1d37e4e9371",
@@ -15198,7 +15198,7 @@
 "mode": "0644"
 },
 "system/system/framework/semwifi-service.jar": {
-"sha256": "259c0e1732d524d94893c51fb10831d68d77e3a8e3dd1d592fe268cd05ca8820",
+"sha256": "323508fcfaa5439e58f4466bf6530120075cc33b6bbf941c9b45f13c822bcf3f",
 "size": 7091200,
 "mode": "0644"
 },
@@ -15418,9 +15418,9 @@
 "mode": "0644"
 },
 "system/system/framework/framework.jar": {
-"sha256": "8f2bce1e4107db0ffbe6b84d29e1e026523bc5b3b1ac3e8256b8c4867f684e2f",
-"size": 25656928,
-"mode": "0664"
+"sha256": "79aac13302ff2d0e828687a7cfb2f79c2484354e874a1629d47f4102a32bf041",
+"size": 25656937,
+"mode": "0644"
 },
 "system/system/framework/android.test.mock.jar": {
 "sha256": "7005f2ab38b5e0efdd69c91e5f30025e8fab896f2d816f5671e270ef1e9282a5",
@@ -17965,112 +17965,112 @@
 "system/system/framework/s10-app-overrides/BioFaceService.apk/apk.sha256": {
 "sha256": "21989a1cef7e42bdec88af8e48ca3e77de16047a28211a20646ff1c26341bbb7",
 "size": 65,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/framework/s10-app-overrides/BioFaceService.apk/classes.jar": {
 "sha256": "4112af2004688d29b84554dc15926643e98ba4c7682f3aaef6baf9e62f19b964",
 "size": 772732,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/framework/s10-app-overrides/SecSettings.apk/apk.sha256": {
 "sha256": "e210dfa689745b6bc020807bb9f0038dff72310cd316322dcc7104933275869d",
 "size": 65,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/framework/s10-app-overrides/SecSettings.apk/classes.jar": {
-"sha256": "80853ea99fba966029ff9d24fd14f8159c4504682dab733e8bb316512f096b57",
-"size": 12983926,
-"mode": "0664"
+"sha256": "54667f6d8ad3f5d136414aa291f63c0bea1ba19e5573f55e5164151fea748e87",
+"size": 12983629,
+"mode": "0644"
 },
 "system/system/framework/s10-app-overrides/SystemUI.apk/apk.sha256": {
 "sha256": "782fc5cf6ccb4fba6a5c5b31e8296b7f7c1bc45d35e99c844860ecbc3c668f0c",
 "size": 65,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/framework/s10-app-overrides/SystemUI.apk/classes.jar": {
-"sha256": "9bd05bcf2a2d563e0076b52edb807aa01a8aac6732728af409b5b1a81b351930",
-"size": 22191211,
-"mode": "0664"
+"sha256": "ab1aad31f37def5e534b2a0ed5648af6580a59232adb6c044d734f4d6e1fa777",
+"size": 22191216,
+"mode": "0644"
 },
 "system/system/framework/s10-app-overrides/SystemUI.apk/assets/punch_hole_ic_b1_whitebg.json": {
 "sha256": "9d5a3be002c93e19932bd7d90e334aba7e73009da7ec99884bc97f48fd7bae80",
 "size": 3438,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/framework/s10-app-overrides/SystemUI.apk/assets/punch_hole_ic_b2_whitebg.json": {
 "sha256": "f57e587befce697c3b7c732c73cb0d6338088154a794560431deb01ff7d0566e",
 "size": 3562,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/framework/s10-app-overrides/SystemUI.apk/assets/punch_hole_ic_b2.json": {
 "sha256": "225ceec3ecc6b8fe16fafbbd8dcd78740f434559fb57697bedf98cd00f8b74e3",
 "size": 3555,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/framework/s10-app-overrides/SystemUI.apk/assets/punch_hole_ic_b1.json": {
 "sha256": "2c02f7c279de9be297686491a70c353f5f4c81e4fd22cd30a2139ae68f24369e",
 "size": 3431,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/framework/s10-app-overrides/SamsungDeviceHealthManagerService.apk/apk.sha256": {
 "sha256": "c7f803ec73f0a0dbe13b6974784f201991e2756f72a6eff65948bcde2c3e13ef",
 "size": 65,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/framework/s10-app-overrides/SamsungDeviceHealthManagerService.apk/classes.jar": {
-"sha256": "cfb184972f219459d116e77b002484f5b0ef2d32dee9ba72b65f88b29d2f2fe5",
+"sha256": "4bf44d63e5c5e26fd6046970cd777c779976ea2f53b770ce01ecd541027e0d5e",
 "size": 990174,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/framework/s10-app-overrides/SamsungCamera.apk/apk.sha256": {
 "sha256": "e24a1bd072802382cd5bb35aeea5af398ec0ffd7a403901e212034ebb8d3e54c",
 "size": 65,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/framework/s10-app-overrides/SamsungCamera.apk/classes.jar": {
-"sha256": "a51ecfa48e98972d74d66b0dbb3730e55dd2adbd9e15cf8c9b480db57989e6ba",
-"size": 11576352,
-"mode": "0664"
+"sha256": "7a8592f64d197122907ae7a7b71309404720219f591d0160cf47f02a98bc29ce",
+"size": 11576414,
+"mode": "0644"
 },
 "system/system/framework/s10-app-overrides/BiometricSetting.apk/apk.sha256": {
 "sha256": "b02fa548d947fa2eb3530376aef6c18a1c5101c28d3d2e1a707b82aa0d39bb8c",
 "size": 65,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/framework/s10-app-overrides/BiometricSetting.apk/classes.jar": {
-"sha256": "41942ba3e199146e122d17376a56176c0b2926e30decd881b74dafb6d7902e2d",
-"size": 996879,
-"mode": "0664"
+"sha256": "38b7de2db6c71c76f4e8c4234f42e488b3355f65641573599cf0bc3ba0d5dd06",
+"size": 996877,
+"mode": "0644"
 },
 "system/system/framework/s10-app-overrides/BiometricSetting.apk/assets/punch_hole_ic_b1_whitebg.json": {
 "sha256": "9d5a3be002c93e19932bd7d90e334aba7e73009da7ec99884bc97f48fd7bae80",
 "size": 3438,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/framework/s10-app-overrides/BiometricSetting.apk/assets/punch_hole_ic_b2_whitebg.json": {
 "sha256": "f57e587befce697c3b7c732c73cb0d6338088154a794560431deb01ff7d0566e",
 "size": 3562,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/framework/s10-app-overrides/BiometricSetting.apk/assets/punch_hole_ic_b2.json": {
 "sha256": "225ceec3ecc6b8fe16fafbbd8dcd78740f434559fb57697bedf98cd00f8b74e3",
 "size": 3555,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/framework/s10-app-overrides/BiometricSetting.apk/assets/punch_hole_ic_b1.json": {
 "sha256": "2c02f7c279de9be297686491a70c353f5f4c81e4fd22cd30a2139ae68f24369e",
 "size": 3431,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/framework/s10-app-overrides/FotaAgent.apk/apk.sha256": {
 "sha256": "3f8852f6b7f5f8c8de3b1953629edddf359463773b2ed68838f5cb9ba2ca08de",
 "size": 65,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/framework/s10-app-overrides/FotaAgent.apk/classes.jar": {
-"sha256": "b89ea03b87db6138f17ddee28a96c60bcfd7cb78435e42e2c9367e7f5628fa2f",
-"size": 5014543,
-"mode": "0664"
+"sha256": "2371ff474838865629128f0bc420bc6f407f1cb0b9b266b32f9b3dfa4425e7b6",
+"size": 5014497,
+"mode": "0644"
 },
 "system/system/framework/arm64/boot-UxPerformance.oat": {
 "sha256": "adfb7921445ff5ef4ea761c1cf8ae22ccb8602ab9c3498832ff15e8725cacc8a",
@@ -18750,17 +18750,17 @@
 "system/system/preload/ContactKeys/ContactKeys.apk": {
 "sha256": "bd684fd0b7c146d98ec8b8b53c28d561ceda51558d3af4d1732bbd194f0e902f",
 "size": 21105,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/preload/KernelSU-Next/com.rifsxd.ksunext-mesa==/base.apk": {
 "sha256": "774a5511f7034a4930e881114e202319cbdc34c5aaaa5c7c6b6d2902364e4c58",
 "size": 16682167,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/preload/SafetyCore/SafetyCore.apk": {
 "sha256": "3efa1f3891b0969ab938264dba702ff38358126811ec897c85f00e00574efa49",
 "size": 21105,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/cameradata/livestickers-feature.xml": {
 "sha256": "1abf7d61a92d6bce0f975c8b0057b40a96e0a26f29a0ca40af9c6b1c797684d3",
@@ -18770,7 +18770,7 @@
 "system/system/cameradata/camera-feature.xml": {
 "sha256": "9594b248ed741b74f42496698edd373e1297412e3cff7abd8fbcb85b44ac7636",
 "size": 21735,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/cameradata/masking_roundrect_shape.png": {
 "sha256": "96fe78960bf2d25b34a849e8522e63fa2dc5e8459f15f6f756ec82cc809e7557",
@@ -18925,7 +18925,7 @@
 "system/system/cameradata/singletake/service-feature.xml": {
 "sha256": "fe8cbddac4dd182653a99e3b3bf4dd5e0f77001bf478a2d575984027eb6864fe",
 "size": 2821,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/cameradata/myfilter/MyFilterDetector.tflite": {
 "sha256": "4bb68895ae5d2b10409ecd21930edae37212a82199e227cb331cff1a3000367b",
@@ -22195,7 +22195,7 @@
 "system/system/priv-app/YourPhone_Stub/YourPhone_Stub.apk": {
 "sha256": "bf54137fae2cbc635b4189f49ac91fde1e39ca9ec54c20af335aa29035c2cb48",
 "size": 1045965,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/priv-app/Routines/Routines.apk": {
 "sha256": "27aab2bfa268d5d32296bc7b7e678b6d0172bce9ac0baf703130225988735022",
@@ -22250,7 +22250,7 @@
 "system/system/priv-app/HealthServicePAR/HealthServicePAR.apk": {
 "sha256": "7d72a0cf9ab8ffa63224966c887826bdaeb31a15b626c4476f9e70cb066cb295",
 "size": 111225,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/priv-app/SendHelpMessage/SendHelpMessage.apk": {
 "sha256": "c280ca2a8e5a7f1f6a6eccafae1686a5fa6578049bccd02de1ef83a8e1e7eb3d",
@@ -22420,7 +22420,7 @@
 "system/system/priv-app/BioFaceService/BioFaceService.apk": {
 "sha256": "34cc44d4f87258006881fd7e6907eb83764ab579f9101f76e43b167c253bfb4c",
 "size": 1811620,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/priv-app/KnoxMposAgent/KnoxMposAgent.apk": {
 "sha256": "fcfb374b2d356403dd361ce467b935f76e7f63ae914234f334c87397a2408325",
@@ -22735,7 +22735,7 @@
 "system/system/priv-app/SingleTakeService/SingleTakeService.apk": {
 "sha256": "0a74c793c6de4d7f0334830eeca5e651a59e27616ff864896843a4f3eafdf0f2",
 "size": 34391484,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/priv-app/SmartSwitchAssistant/SmartSwitchAssistant.apk": {
 "sha256": "782f80108d77be9f3ab84fc32787f1c92cf3bed22a5c4edca40901228cb8ba4e",
@@ -22848,9 +22848,9 @@
 "mode": "0644"
 },
 "system/system/priv-app/SamsungDeviceHealthManagerService/SamsungDeviceHealthManagerService.apk": {
-"sha256": "9b95d0ae5d3af73297bc70ab4ad5ae98f359e764ee10ebdd3b05600e9d0cf463",
+"sha256": "e960a8a5fc781ddcc7eed8c12d6c9cda71915b56f715b796004880c6449ce59a",
 "size": 12271021,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/priv-app/SamsungDeviceHealthManagerService/oat/arm64/SamsungDeviceHealthManagerService.odex": {
 "sha256": "24b98ecf929ebc1fc80593f23df15b814211b8dbd80e85514c712e12f57f0110",
@@ -22863,9 +22863,9 @@
 "mode": "0644"
 },
 "system/system/priv-app/KmxService/KmxService.apk": {
-"sha256": "e9c6fd71f93b09010aa1451a01be218a133265472471bff16090b8d9d20764ac",
+"sha256": "e1c7fd90572566e9a59482d5a25d80e1da5b889bee61225a8f4389d8782ca492",
 "size": 30070926,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/priv-app/SecureFolder/SecureFolder.apk": {
 "sha256": "d84669fbbd9875660f5cd473781805e6cd459e75f65b2c1396f24052514142c8",
@@ -23260,7 +23260,7 @@
 "system/system/lib64/libTracking.polarr.so": {
 "sha256": "d95bd59bb3f11b154bb74fc36f69a4b44849b7032984d5afa1ce169fdb981c55",
 "size": 1222584,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/lib64/lib_SoundBooster_ver2090.so": {
 "sha256": "df4408a2717a6620ba333312530808f2f6de14afb26f8267dacc5adeb241d47a",
@@ -23405,7 +23405,7 @@
 "system/system/lib64/libsnap_aidl.snap.samsung.so": {
 "sha256": "1efde71b17b98b30a4f78d3ae555ede6954962bbd5d0d910e63588704f76ef7d",
 "size": 148024,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/lib64/libvolumemonitor_score.so": {
 "sha256": "159fb92ea848233f0fbb27107d9fb2c514e8e4283a9469bc65b71855cd190353",
@@ -23480,7 +23480,7 @@
 "system/system/lib64/libstagefright_foundation_face.so": {
 "sha256": "b9435d3e8bf076e1d3c2478edd624be959feb4c871d8e78d46316c494bbd96d2",
 "size": 219952,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/lib64/libnix.dylib.so": {
 "sha256": "f5663f6d9a6e5500c60dbe152597c6a904ca68b0382996daa79e3d0ca3d1a865",
@@ -23505,7 +23505,7 @@
 "system/system/lib64/liblow_light_hdr.arcsoft.so": {
 "sha256": "90ad0c013698eaebccac5412ecaf9abea0c485f08a033aa002b51219c068cd37",
 "size": 17783192,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/lib64/libsamsungpowersound.so": {
 "sha256": "49c1e505c09e0b24cf6d8024fd4af42ca62d2af58c6f39ee491dc6ab3b45d51e",
@@ -23975,7 +23975,7 @@
 "system/system/lib64/libeden_wrapper_system.so": {
 "sha256": "806a22801bb5c3bd73ded4c34e8ef9d2c9bb690cc231388b70cfc5fbb9b3a9b5",
 "size": 1159928,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/lib64/process_info_service_aidl-cpp.so": {
 "sha256": "2a09c68b2027ce371fa679dfe23dec7bd2fb1e6524d784664d1bd5469c05a8a1",
@@ -24175,7 +24175,7 @@
 "system/system/lib64/libhigh_dynamic_range.arcsoft.so": {
 "sha256": "7539b67def801b1c41db02c731690079c1a54de03d244f97ade7939685572572",
 "size": 9878896,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/lib64/libDeepDocRectify.camera.samsung.so": {
 "sha256": "41dcaa1483cfb23997eca28dcf2853da5e49743749f346a0d05be38a36f65034",
@@ -24345,7 +24345,7 @@
 "system/system/lib64/libSmartScan.camera.samsung.so": {
 "sha256": "26f720251452af4ffba0312bf1744c220ac084dddb6b27b3ade3991d3694fe43",
 "size": 7097912,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/lib64/libbrillo-stream.so": {
 "sha256": "fbabc7b7ed552fefe309fd094124d84844fd88a5f7292ac95f7814149504ba5b",
@@ -24555,7 +24555,7 @@
 "system/system/lib64/libteecl.so": {
 "sha256": "d08c56f34148ea6f8b9cc4745f571bfbf2ba3d2281d0faf0b995ab650ffdce69",
 "size": 42456,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/lib64/com.android.media.aaudio-aconfig-cc.so": {
 "sha256": "cdbe63fa4e37ade08c565ed28ab0a8c6c6439d34f824ada84085c20bb01420da",
@@ -24735,7 +24735,7 @@
 "system/system/lib64/libobjectcapture.arcsoft.so": {
 "sha256": "08599656e59061fe97b7d9bc3f25962f7df537153d0cf530cf4ec7879e858beb",
 "size": 49090176,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/lib64/android.hardware.radio@1.3.so": {
 "sha256": "f6404e3c198620304a071187a41a6cadbfe0006c3b36341395554b3d4dc33d11",
@@ -25500,7 +25500,7 @@
 "system/system/lib64/vendor.samsung.hardware.biometrics.face@2.0.so": {
 "sha256": "943347c8dccc456bcabe9fd91bb17327cfab00aa1f1ce9cd970b03faa2b38de2",
 "size": 233232,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/lib64/libdualcam_refocus_gallery_beyond.so": {
 "sha256": "ff3129762fdcad70a0a8a74ae7b5dbf1720422273a4a233dce3dd37694991713",
@@ -26345,7 +26345,7 @@
 "system/system/lib64/libutils_face.so": {
 "sha256": "92cf07021fc0f4320343bda53646b71fbe9a3412687b72e47a7a649c07233b2c",
 "size": 159737,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/lib64/vendor.samsung.hardware.tlc.blockchain-V1-ndk.so": {
 "sha256": "b4d07e7e7ad24924a82ffbde419d11d81ff9de250e6d38319215e02ddf41a1d9",
@@ -26395,7 +26395,7 @@
 "system/system/lib64/libvkmanager.so": {
 "sha256": "647a7d9f376bb5420f6d9554073df5a0ef4dc8bf58fb9ba4d68da8f3fd7defe2",
 "size": 69505,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/lib64/libmedia_helper.so": {
 "sha256": "3fa0e014ea7ae24242ae8688bdc4936945f9741bf6dba7ad6bc22d17bcf3f72b",
@@ -26845,7 +26845,7 @@
 "system/system/lib64/libsecfr_engine.so": {
 "sha256": "6c16f86cf3a7a4f2e4293c99a9792405bf859ed2116fcb53f89c6c18aa05833b",
 "size": 48496,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/lib64/libaconfig_storage_read_api_cc.so": {
 "sha256": "b0c98da2a2c4d88158236f6ca482c48dfc4c699fb5c6d8a0ee055ce7efa522ba",
@@ -26980,7 +26980,7 @@
 "system/system/lib64/vendor.samsung.hardware.security.engmode@1.0.so": {
 "sha256": "18b21356eaac5725942d344386985186ca64c4712ff72317cea8f1b232bad439",
 "size": 156536,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/lib64/android.media.audiopolicy-aconfig-cc.so": {
 "sha256": "2931e2f633445375b7138df38b11d82dc35f1b054ccf87f337de3b0828adf13f",
@@ -27220,7 +27220,7 @@
 "system/system/lib64/libnfc_sec_jni.so": {
 "sha256": "34828878efb2683043fe7d9c79596714ff157a4106746a1ea29baf3eacfff53c",
 "size": 2817472,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/lib64/libsnapshot.so": {
 "sha256": "e7f2021a4213d07eabebcbd8176d418fca4661c29f1ca32aa55ada96375138c6",
@@ -27370,7 +27370,7 @@
 "system/system/lib64/libmidas_core.camera.samsung.so": {
 "sha256": "1d81eb7457f2b2c937a582c62a83f4691caaa64bd4eb059d1e37e4ccf537094f",
 "size": 104832,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/lib64/libsecaudiohal@1.0.so": {
 "sha256": "7a6ba50d7ef97fb4fee5e18ce7d8950f445a93135766ab127f2e5a38c8c734fd",
@@ -27550,7 +27550,7 @@
 "system/system/lib64/libFaceService.so": {
 "sha256": "6e2a7dc93ae7ab069f59439e68c8f130ecd8352fba1f9ddd5c3861873dae9e56",
 "size": 353209,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/lib64/libsvejni.so": {
 "sha256": "01173494b9e722bb46a5f018685abd7b257829262de4acde0d5cce7ba9da6c94",
@@ -27730,7 +27730,7 @@
 "system/system/lib64/libui_shim.so": {
 "sha256": "e89859cdeb9ddda0a53503a2ea4d376d59fab9c5fde612350db14794405baa30",
 "size": 2808,
-"mode": "0775"
+"mode": "0644"
 },
 "system/system/lib64/libbufferstats.so": {
 "sha256": "9e371228c94cd243eee4a380fb2194f85fb014aecbadfbb04ff1a906b05b9fa3",
@@ -27835,7 +27835,7 @@
 "system/system/lib64/libMultiFrameProcessing30.snapwrapper.camera.samsung.so": {
 "sha256": "808bb2720682d7604c1b7d65d54f5cbaf67211b71dfe8a98678a2685ae83b170",
 "size": 23196,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/lib64/libsysutils.so": {
 "sha256": "96bcb147804b3d60eeae693a5afcb4126f9f56673fa7fa3b551be3feb64a0bfb",
@@ -27950,7 +27950,7 @@
 "system/system/lib64/lib.engmode.samsung.so": {
 "sha256": "731bf7200537a874f55cdf6bb1bbad14b5c9443a04f325ecce18dd584c9698e7",
 "size": 70984,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/lib64/libcppcose_rkp.so": {
 "sha256": "11c6239d2ad0becf5f69e93aa1ca9123d3138e41631c26e35d4eb90f437476d9",
@@ -28035,7 +28035,7 @@
 "system/system/lib64/libSwIsp_core.camera.samsung.so": {
 "sha256": "e62db1d6d65c0131b88f1f328c4ec1a08b4bc48f49f88f5d3076dea939c9c136",
 "size": 849984,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/lib64/libsharded_slab.dylib.so": {
 "sha256": "d19e59eddd7d3ca6652e58da206e4bfee9b9e02422ea0faa5dc70a8d478e9a03",
@@ -28220,7 +28220,7 @@
 "system/system/lib64/libVideoClassifier.camera.samsung.so": {
 "sha256": "034c7e1b769ba36159998860291eb9bcd801ae07e1c07b2b986c82d4bcf6fac9",
 "size": 2864192,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/lib64/libtracing_perfetto.so": {
 "sha256": "7c4354ecbc4a2dc7c5fced17f9af39905feceddf9cb7ac723e8217b3e2dfda1c",
@@ -28295,7 +28295,7 @@
 "system/system/lib64/libSwIsp_wrapper_v1.camera.samsung.so": {
 "sha256": "8ab32d6873783d96abebc5296b39da22740f05cdefff2e65aef1a5dfe73260e5",
 "size": 34640,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/lib64/adb_jni_pairing_server_flags_cc_lib.so": {
 "sha256": "148df633123e896554e8e25399acbfec8d43d531b43c5e307ba983b20eebf4ef",
@@ -28310,7 +28310,7 @@
 "system/system/lib64/lib.engmodejni.samsung.so": {
 "sha256": "01b2db1f65d1dbee4f3b159ff8bef84c12e894e4f6bf70a1ede09a8d09a9300e",
 "size": 36000,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/lib64/libsnamrnb.so": {
 "sha256": "79ff24a522e073abc5c0d11ba2497e9c11ec481aae5c572e18c615449c41935a",
@@ -28365,7 +28365,7 @@
 "system/system/lib64/libobjectcapture_jni.arcsoft.so": {
 "sha256": "4c9b83a562e761325335095cf27ac7bff70715ea843f7c853ccfa9d6bbc83b8f",
 "size": 227624,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/lib64/libjnigraphics_preapex.so": {
 "sha256": "4b5d95a4b92c07a6be38b2ee84f52deaf15470f2f1ab6a11dda46cbb68568fd5",
@@ -28980,7 +28980,7 @@
 "system/system/lib64/vendor.samsung.hardware.security.vaultkeeper@2.0.so": {
 "sha256": "d13537814b4d0a8ff4088bcd518031932981b968aea4e6f7d3540178e38551bd",
 "size": 115088,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/lib64/libarcsoft_photoeditor.arcsoft.so": {
 "sha256": "3b0d4fac09d96bd6c0c7302dba9a946424d54b401c2b96c5f1a295183202a794",
@@ -29155,7 +29155,7 @@
 "system/system/lib64/libImageTagger.camera.samsung.so": {
 "sha256": "730258394acab3dd27b23e5105452f34460148cbf2ebb8429735aeb4214e9177",
 "size": 3322456,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/lib64/libsum.so": {
 "sha256": "9829da182b33b61b1595fd5919226940516ec886c84b38075f0258da82519b00",
@@ -29300,7 +29300,7 @@
 "system/system/lib64/libmidas_DNNInterface.camera.samsung.so": {
 "sha256": "44a65d4270b857cd1d274e26a475c26c99e80ed63b9bf3aa9a058d16c9ee8ac1",
 "size": 590712,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/lib64/libheifcodec_jni.so": {
 "sha256": "f44b3436f2ef2f8ed82688c3e6e4cab64b3cc861d8013b7ff00d577a1e0e747e",
@@ -29530,12 +29530,12 @@
 "system/system/lib64/libsecfr_model.so": {
 "sha256": "9a84ded7b06cbcbc509da106dca37df764e6476764cf809dfbd6c2c76941642e",
 "size": 19264,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/lib64/libui.so": {
 "sha256": "7aa0136cb27e647546509f8abaf7af6426edd4b09cc815d0ba17dd0eae637200",
 "size": 526777,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/lib64/libstagefright_bufferpool@2.0.1.so": {
 "sha256": "7a7c303c1deffabc3d85f0f416d92a1aa940143d125c453b4c9a09f1b036f8a2",
@@ -29560,7 +29560,7 @@
 "system/system/lib64/libBestComposition.polarr.so": {
 "sha256": "cf019330e2ea8bce816cf00e3e519a0dfad8056874b7ff75169509ab53047b7e",
 "size": 280424,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/lib64/libsec_semTlc.so": {
 "sha256": "c45690c6ef0ea382ad7dd45af13d550f3ccace5c48e862f6baa41eaf571c1e5f",
@@ -29845,7 +29845,7 @@
 "system/system/lib64/libvkjni.so": {
 "sha256": "e1f46e80726a76cb8d66a273167f4c03f008f1d9bbedc9d419d92090a9483b20",
 "size": 43400,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/lib64/android.hardware.vibrator-V5-ndk.so": {
 "sha256": "f2550c3c8ee138bcab27697578488304ddc232def44cb3adf96ac41d28cccc7d",
@@ -29860,7 +29860,7 @@
 "system/system/lib64/android.hardware.biometrics.face@1.0.so": {
 "sha256": "aa667ceb02450ece47640067539959af8e430444c799c4775c86c34a488b0e86",
 "size": 174272,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/lib64/libsemmediapostprocessor_jni.so": {
 "sha256": "354a6567d6b44ac6a2381fa8f3c3a862106288d43fcd5c9841cc4e106b63c751",
@@ -30110,7 +30110,7 @@
 "system/system/lib64/libFeature.polarr.so": {
 "sha256": "33138f5da9313255d42d381ebe93fdbf551e96dc36b2aae969e18b44c6628e1d",
 "size": 1451968,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/lib64/lib_pet_detection.arcsoft.so": {
 "sha256": "4049ab0265a6004c826e9e7f474e97b0621edbdea4affe2c4a3bbbb928263bbc",
@@ -30180,7 +30180,7 @@
 "system/system/lib64/hw/face.default.so": {
 "sha256": "d587548534a7063fe4fb7ffc5f2b5066c396c56819e43408cc5bde8878b5aa0f",
 "size": 15400,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/lib64/bootstrap/libm.so": {
 "sha256": "3e89299c8079785626e6180fb75539d630a1a1562e7a4c527a444a2ae913ccba",
@@ -30615,7 +30615,7 @@
 "system/system/bin/dnsmasq": {
 "sha256": "503dc3392c2b255c5915f0c8701ebcb51b841a2188644ac3910673f73f958390",
 "size": 187784,
-"mode": "0664"
+"mode": "0755"
 },
 "system/system/bin/ewlogd": {
 "sha256": "18acd973fc7e0b7e8476155da0b618c40fd6c37dd11b8bdb14f816763dc9bb87",
@@ -30750,7 +30750,7 @@
 "system/system/bin/faced": {
 "sha256": "7ce329241c9428653436984a62139e2611f8d374f95e7ce37906b883c9c6f732",
 "size": 50048,
-"mode": "0664"
+"mode": "0755"
 },
 "system/system/bin/logwrapper": {
 "sha256": "d08c8e1d8e8b9535a416cd2ddb8c35babda39b0f89dd69b507ee48b744c9d1de",
@@ -30895,7 +30895,7 @@
 "system/system/bin/rezetprop": {
 "sha256": "2efa883d5b4519b17850d6c36b06e0cb26493b171732ca6eb4aeb6269ba00416",
 "size": 3486459,
-"mode": "0775"
+"mode": "0755"
 },
 "system/system/bin/misctrl": {
 "sha256": "a258014a28102c7f0f4b14b1b1c4bf6188c17223e974efc624c225b98c390167",
@@ -31160,7 +31160,7 @@
 "system/system/bin/netd": {
 "sha256": "204e15444e1385864a3ff4a360e0e4d7c25eeef350ba6e8a820826fa152dd1c0",
 "size": 1225528,
-"mode": "0664"
+"mode": "0755"
 },
 "system/system/bin/scs": {
 "sha256": "0ac141464f81289ce6731d7f81a5b6550b28bb999f4a15993f04dc5ebd0b1c3a",
@@ -31405,7 +31405,7 @@
 "system/system/bin/remotedisplay": {
 "sha256": "cba70740738e33d61b246e9f88805b9f5eb97db26adfe1a2d2899bdf51feec1b",
 "size": 4676,
-"mode": "0664"
+"mode": "0755"
 },
 "system/system/bin/tune2fs": {
 "sha256": "d3f98bc5c3d59aa96e29d041fefdf8a01aceb80b8374a14e49ff94f425f64cb9",
@@ -31585,7 +31585,7 @@
 "system/system/bin/netbpfload_s10": {
 "sha256": "228f6e947c55b3e151c505a8371d2ffa0d2b6abe687dcae9a28f83542383a11d",
 "size": 85744,
-"mode": "0664"
+"mode": "0750"
 },
 "system/system/bin/preopt2cachename": {
 "sha256": "ca00ec05c29864e19cd4eb4fa73e9da7762810e5013dfbf94bdba2a8072a0ddd",
@@ -32555,7 +32555,7 @@
 "system/system/app/FilterProvider/FilterProvider.apk": {
 "sha256": "bce394ffad6e4f87df5b871e97a116f7a18e0b77a6dfd443899d944b51331a35",
 "size": 353297,
-"mode": "0664"
+"mode": "0644"
 },
 "system/system/app/BluetoothAgent/BluetoothAgent.apk": {
 "sha256": "e8659b1d838a1c5bf6c665b755a0a05a7b0ecb1f415e07ae91bc2c19604fb6fd",
@@ -34220,7 +34220,7 @@
 "product/overlay/framework-res__m3qxxx__auto_generated_rro_product.apk": {
 "sha256": "221aae8232e56d51e3bb58bcffcdf41ab5d49136880c30da229d4eb6984353c1",
 "size": 41447,
-"mode": "0664"
+"mode": "0644"
 },
 "product/overlay/WifiRROverlayApp.apk": {
 "sha256": "365b8e232286fee2347e6947d4f2680991abc7bb5ddf73dfecdabdd62c50900b",
@@ -35080,7 +35080,7 @@
 "vendor/lib/libbluetooth_a2dpsink_session.so": {
 "sha256": "abc5bbd3e2139216bf526da01696cfd91d942221bf659f87d241148e3843e929",
 "size": 32184,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib/libexynosscaler.so": {
 "sha256": "0b91b3c438f568d82faf51c0cc76ff5ab2ce7a4b014d3fc1f566d1e80e2510a2",
@@ -35195,17 +35195,17 @@
 "vendor/lib/libaudioproxy2.so": {
 "sha256": "ed675fe4d5ef60b001f928ed073360ec063a45f47be0626c8c01ec5038416eed",
 "size": 161136,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib/vendor.samsung.hardware.bluetooth.a2dpsink@1.0.so": {
 "sha256": "bce527ca496fab041bbdaf4059fa0b6985c827afb0fb2d3437304a9248b6de51",
 "size": 93312,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib/android.hardware.audio.common-util.so": {
 "sha256": "6b0b491a6e15c71bff172684a6d7fab1669caae88772753ab520192b3347a0fd",
 "size": 7208,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib/camera.device@3.2-impl.so": {
 "sha256": "6169729edbf4b0402f3304c643ee90235f0f175823b9c1722d388a8e1ca23e08",
@@ -35260,7 +35260,7 @@
 "vendor/lib/vendor.samsung_slsi.hardware.ExynosA2DPOffload@3.0.so": {
 "sha256": "383b8425db90ba587c6eed5b18402cf6a361b11816660b38e5d34d71ad0bd1f2",
 "size": 85380,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib/libscaler_hw.unifunc.so": {
 "sha256": "a256d959399ff0ba47d5e4f3edf2136ce777159c2fcfabe43adef3941a9b7b24",
@@ -35285,7 +35285,7 @@
 "vendor/lib/libexynosutils.so": {
 "sha256": "ab327dfe5c3fa49b9b93ad022225d0d46094d3a4adabf1bedf59f3c958f514f3",
 "size": 9532,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib/libGrallocWrapper.so": {
 "sha256": "19dc386a6dec3b2283e9bf7dab7fbd545241a828ba4eddc5669126e21e34a9b0",
@@ -35295,7 +35295,7 @@
 "vendor/lib/vendor.samsung.hardware.bluetooth.audio@2.0.so": {
 "sha256": "0fac24835b28bffdd70be49fba4fc5abb5272da28d7ca18bcdef0de12921847d",
 "size": 162540,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib/libvorbisidec.so": {
 "sha256": "1c916b840d24a2537d177b297b9b78e6dde6ae0bd85e1701964c02f7a82b7314",
@@ -35375,12 +35375,12 @@
 "vendor/lib/android.hardware.graphics.common-V3-ndk.so": {
 "sha256": "51fe8faf1e1dddbe0194c89b29b593dc9e0931f28fbae898101a1e32fbadf6cb",
 "size": 15204,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib/libexynosdisplay.so": {
 "sha256": "6fe3e06a5bccdf28c6942625011402cdbd8e3e99e907d95b073b54506e640909",
 "size": 789228,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib/libstagefright_soft_rawdec.so": {
 "sha256": "a594a6b0cf2a8c9d3686cca1eb4f8c92803433b1e5b6aa05eb68735fceeb88a3",
@@ -35430,7 +35430,7 @@
 "vendor/lib/android.hardware.common-V2-ndk.so": {
 "sha256": "2cced08962491eebc78688bbe16348c042a80928bbf77c0c6366028be22c28be",
 "size": 8276,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib/libgrallocusage.so": {
 "sha256": "3e4d2584765912375435bf495daee41d5464d17ecc2f53a8fb4e7da58ccbc21c",
@@ -35505,7 +35505,7 @@
 "vendor/lib/android.hardware.graphics.allocator-V1-ndk.so": {
 "sha256": "bea2ad7ae21c4df808420e65aca9f61c2067408563ce5df3a6165e0d8a518760",
 "size": 23576,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib/android.hardware.drm@1.1.so": {
 "sha256": "7df3645258a382761b901516572c465038b525348ae2dea3033bf7cc472455cf",
@@ -35530,7 +35530,7 @@
 "vendor/lib/libspatializerparamstorage.so": {
 "sha256": "5f7e9a1e69d2c604dde2b329cd4d376370c969cc339369c158490a97c71383db",
 "size": 18476,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib/lib_SoundAlive_AlbumArt_ver105.so": {
 "sha256": "1a7ce2578db3ba6af22d6dba0e30e807bcec0679d28b4f0aefee309350d6d50d",
@@ -35595,7 +35595,7 @@
 "vendor/lib/android.hardware.audio@6.0.so": {
 "sha256": "1f336b8025d87ff702d489d35c4fac1468263530b90102af74e3c713c35656c5",
 "size": 527860,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib/libExynosOMX_Core.so": {
 "sha256": "348da7f3903a97dbcaf921238027a2837353785719666ed33c24a466c275cc9e",
@@ -35605,12 +35605,12 @@
 "vendor/lib/vintf-codecsolution-V2-ndk.so": {
 "sha256": "d8bd56efe37904eefbae558d44036ad9c71867cf1ef81d5f9a72c22d5f26644b",
 "size": 34328,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib/android.hardware.audio@6.0-util.so": {
 "sha256": "53a08a73458bfc64a0612f8e4fcd4cf63d91121872da1238c8ceb9b726ddf4d5",
 "size": 14296,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib/libarcsoft_aieffectpk_video_plight.so": {
 "sha256": "220c0616acaa537a42ba67fdcf38c69ee460007f523bc316b8530ff33636bca4",
@@ -35650,7 +35650,7 @@
 "vendor/lib/libExynosHWCService.so": {
 "sha256": "f3aeefbbe6bd5b4f7e2a7f5b6ce6f47496daa283a80ba8137af5e12a1dbc5388",
 "size": 62508,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib/android.hardware.camera.common@1.0.so": {
 "sha256": "1cd583dee918cc584e914c2310d67b59cd2e86e9a259dee164b1db42509b252e",
@@ -35660,7 +35660,7 @@
 "vendor/lib/libdatamod.so": {
 "sha256": "33d1b72b4145549561bd5a8633ebc4a4d1b79df08680848e1706aad8fe98cb84",
 "size": 2460,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib/android.hardware.audio.effect@5.0.so": {
 "sha256": "84a209096ae854a020593e8678f23494c95c7218e444da903484c38acb6b6c67",
@@ -35700,7 +35700,7 @@
 "vendor/lib/libsehbluetooth_audio_session.so": {
 "sha256": "2bd0a5a4df23623948da2282b033299d7f43bb28c3a8dcd960f9fb89e4fef182",
 "size": 105276,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib/camera.device@3.5-impl.so": {
 "sha256": "c69f00e8ea4d7107c1ddd12d2a98a1e95f8c2fb8e7282952407dd40f9b6ec34d",
@@ -35795,7 +35795,7 @@
 "vendor/lib/libsecril-client.so": {
 "sha256": "db42fd66907b083be3f8034427472e94a6364d758b087ce6b8f6f939f3f4cf9e",
 "size": 23572,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib/libstagefright_enc_common.so": {
 "sha256": "56bd2d3d147b7465fb61744aabae71ad87f8157976de2cd421a4043887326dc5",
@@ -35825,7 +35825,7 @@
 "vendor/lib/liblastaboxmsg.so": {
 "sha256": "a0d24489d2c79e2c9740ed9f20f27603d607c15d0b50312263b53cbbeeae919f",
 "size": 6268,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib/unihal_main@2.1.so": {
 "sha256": "2d6160b10f3f864b9b3c1e93c53b7641c4fce8f447e37baf0dc276fe0c603b23",
@@ -35880,7 +35880,7 @@
 "vendor/lib/android.hardware.audio.effect@6.0-util.so": {
 "sha256": "e606e14965234e9e81d761a530b4b8ccacc66853d029087fce9a93f70de00f6a",
 "size": 4488,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib/libimagecodec_native.quram.so": {
 "sha256": "6a20df3199e54818b2c242ee2b406e77feee55c7b3905edf956688e8d891e687",
@@ -35890,7 +35890,7 @@
 "vendor/lib/vendor.samsung.hardware.bluetooth.a2dp@1.0.so": {
 "sha256": "73f2b4cfc37730c53a072ffe5fb63246e24412b4ef80d77af8219fd7e207e389",
 "size": 100472,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib/libsegmentationeffect.uniplugin@1.0.so": {
 "sha256": "1d75540ea6b9da05c2a39229831aaa3c991f77346fbd214d59e0760f9bac94fd",
@@ -35900,7 +35900,7 @@
 "vendor/lib/libsecnativefeature.so": {
 "sha256": "cb46e7028017742a591cf7e03bcc202edef243e92d1d5c8fcce93200ece84429",
 "size": 22116,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib/libstagefright_soft_vpxenc.so": {
 "sha256": "797f0065fb6fa06cd0b90602467a9c45c70a217216d4ba20e47f6b7adef705af",
@@ -35915,12 +35915,12 @@
 "vendor/lib/libsemnativecarrierfeature.so": {
 "sha256": "a2f256368caa02ee59e3276e386da61336d5bc5921b8ae39d2e1b3e7a0273159",
 "size": 173772,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib/android.hardware.audio.common@6.0-util.so": {
 "sha256": "73cf8256fb62e128cd47b3e1ae2c5013c6c0ca6c4495ac3b93d22476a1de8606",
 "size": 13056,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib/android.hardware.thermal@2.0.so": {
 "sha256": "dcf616d2db044034ecc0ef1cc6c569d672a3800d9b6a464bbce66bbcce2fece6",
@@ -35930,7 +35930,7 @@
 "vendor/lib/libsec_semRil.so": {
 "sha256": "1890d54d119652e0ded17cc1aa206853600b839e6f8c4957b86c3601860cc422",
 "size": 5068,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib/libdualcam_refocus_video.so": {
 "sha256": "4344ab86b1191619892b3b4aeb262a6cd1f7d1552b68ccc6900a67752ef3e6fa",
@@ -35980,7 +35980,7 @@
 "vendor/lib/libgui_vendor.so": {
 "sha256": "5172d3c81d4749b2e48d244c4649baf4dd66d975e20a97d5cdf54869e911b29e",
 "size": 960628,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib/libshmemutil.so": {
 "sha256": "ca771e584b75af0c71c7ce00a905eec3d1bbda5bb1af2d4f47e321398e5efbbc",
@@ -36015,7 +36015,7 @@
 "vendor/lib/libdrmresource-v33.so": {
 "sha256": "04136db098b6d64a23d17529181caab63ea380ff55b9605bf0bcdf8fe3a0ae36",
 "size": 78300,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib/libdualcam_optical_zoom.so": {
 "sha256": "717860e1b93fec22da74021d4d1a5aa458155cfcde98abcc2afc51d40cf54626",
@@ -36080,7 +36080,7 @@
 "vendor/lib/libacryl.so": {
 "sha256": "a7e83c6b4663b3bbe329decc0f5400e0d2bc780cc1142cbb40812f0bbc5bc5b2",
 "size": 75448,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib/libhifistill_tuning.so": {
 "sha256": "0da44d48395e386dc941b385f594d8d00baab6f5662097da131956b881e6f068",
@@ -36150,7 +36150,7 @@
 "vendor/lib/arm.graphics-V1-ndk.so": {
 "sha256": "67ce68135349a7a9081f6eed8a515326c00f6675014a1066713b2cb144f1b3c6",
 "size": 2372,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib/libavservices_minijail.so": {
 "sha256": "d9ab6de18ddb534719aa03a9f9360df4b176d46046edade8919896113ec1388b",
@@ -36170,7 +36170,7 @@
 "vendor/lib/libexynosv4l2.so": {
 "sha256": "1f995dddca94fd999682bc7c910072b81eb8d8c028bf9f461e0ea9a0317c19d6",
 "size": 15908,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib/libstagefright_soft_mpeg4dec.so": {
 "sha256": "6c8a421432e221d01b8a982d4e9001dcafb5dc160b421804b9e0db68d4e8ea1f",
@@ -36210,7 +36210,7 @@
 "vendor/lib/libcodecsolutionhelper_vendor.so": {
 "sha256": "c6262bedf9ad6f68b07e00b38ed9bcf58a9f8b7e3da52846e6f42325c96ff0cf",
 "size": 35908,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib/libqfp_sensortest.so": {
 "sha256": "cc46b50b321ba93f384e72b5c13a94d5786ef496319ca62908cf028f7e4ac4e9",
@@ -36250,7 +36250,7 @@
 "vendor/lib/libaudioparamupdate.so": {
 "sha256": "e2a63fe83ae12ab180d2bcb8964b8c6a91ea57499f332d2e705ec6f19f4436d4",
 "size": 5772,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib/libsaiv_BeautySolutionVideo.so": {
 "sha256": "130bf72d8ab2d51bc1fb5b9523ab78e22a1327aa1d583ba196c62399f3d1fe86",
@@ -36300,7 +36300,7 @@
 "vendor/lib/android.hardware.audio.effect@6.0.so": {
 "sha256": "1c8fef364f95e9142ff0f43ab1f76a8278fcd17752383a36765f2d62e0e5ceb1",
 "size": 899168,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib/libuniapi.so": {
 "sha256": "4751d8061f8dc355f83cc67313121eacaad96734de33adb638a3e0d36a905e89",
@@ -36350,7 +36350,7 @@
 "vendor/lib/vendor.samsung.hardware.bluetooth.audio@2.1.so": {
 "sha256": "50df21d9ae43032edd8c2cc7fd7d969c332e839210adf02cb56ba5d4f8976cdc",
 "size": 185320,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib/libaudioproxy.so": {
 "sha256": "4de6fb36b09e67bd4bddf0b8b32dc42a1927f18582bf1652d9c03d48ee59c194",
@@ -36360,7 +36360,7 @@
 "vendor/lib/libfmq-v33.so": {
 "sha256": "dc5310f8cfe6539e206370319182e65825eb90ff46bc2bbbd9b4eec392dd7501",
 "size": 9916,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib/libSEF.quram.so": {
 "sha256": "ac9b3b64515cd2c760804429279201693c32e4e302bc692e713163885d8b1343",
@@ -36540,7 +36540,7 @@
 "vendor/lib/android.hardware.audio.common@2.0-util.so": {
 "sha256": "d18c78d9f3dad764e3a64d496d3856ed239106ca130b7312ed727690fab187ba",
 "size": 10748,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib/libiva_android_hal.so": {
 "sha256": "9becdf16a6be09d5ad87d7c3f883fd64f1c156b3e3de2b7c7afc84eb2600a48a",
@@ -36580,7 +36580,7 @@
 "vendor/lib/libaboxpcmdump.so": {
 "sha256": "a2cf56e9957ad1c51c551338aa1161bc932c957fa0bd4d8777b7594261e97dda",
 "size": 23024,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib/libstagefright_soft_gsmdec.so": {
 "sha256": "90d8a120706d5f48b62794fc311bc91f4a9dcda995df9416b8378f96cd0f0ce7",
@@ -36610,7 +36610,7 @@
 "vendor/lib/libion_exynos.so": {
 "sha256": "e0a463da16607f90700916e969bc9345427c243375a117eaa64bd4d643768982",
 "size": 13520,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib/android.hardware.camera.provider@2.5.so": {
 "sha256": "1c242124c5f9f28dd81466d6c1265aa4471bd6c5c49b0d0033bf08fbcf33e3e8",
@@ -36675,7 +36675,7 @@
 "vendor/lib/android.hardware.audio.common@6.0.so": {
 "sha256": "109bfdee3c58e6b7d297523aeb4b71b4d6782be843855c21aa6da191b1c50e20",
 "size": 12000,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib/android.hardware.audio.effect@2.0.so": {
 "sha256": "bb75e4496deebef0860ab6e63034a040a964ef587c2a5344bad3cede605a5ee0",
@@ -36725,12 +36725,12 @@
 "vendor/lib/hw/vendor.samsung.hardware.bluetooth.a2dp@1.0-impl.so": {
 "sha256": "439c358d9fce19fa87ff1759bdfb1a7f8f9f62f1741ce0a8ecf412913999b5d1",
 "size": 12624,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib/hw/android.hardware.graphics.mapper@2.0-impl-2.1.so": {
 "sha256": "82965a9335a7591547b48110c99514ceabcf8358055c148602adbd54a7a4709a",
 "size": 21240,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib/hw/android.hardware.gatekeeper@1.0-impl.so": {
 "sha256": "bd819dff62867dd4697744f98829f6e66c2ae510cbc59e3f546a755815e9fe3e",
@@ -36740,7 +36740,7 @@
 "vendor/lib/hw/android.hardware.renderscript@1.0-impl.so": {
 "sha256": "e98841fdfe2448ac7085ec1fb77883ab89b40e01d7dc1b16c42ab526519c356b",
 "size": 41540,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib/hw/android.hardware.soundtrigger@2.0-impl.so": {
 "sha256": "2e801e7abb819da2a0d7123255c2d18dfac3336791d4620d7badb4a971ff250d",
@@ -36760,12 +36760,12 @@
 "vendor/lib/hw/gralloc.default.so": {
 "sha256": "9101e398c5681ab38a6deb9dc8f001358719a081f8e8def6add24e1bff5b267b",
 "size": 11088,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib/hw/vendor.samsung_slsi.hardware.ExynosA2DPOffload@3.0-impl.so": {
 "sha256": "53aa5781a4745e50891b5067f4042fb623416946d4d509a0a1fc86aba282c5d6",
 "size": 21604,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib/hw/thermal.exynos9820.so": {
 "sha256": "7bcf31872baef0ff62f9223aa50d22bd28ff8cd8466d1af1973fea560de127e3",
@@ -36775,7 +36775,7 @@
 "vendor/lib/hw/vendor.samsung.hardware.bluetooth.a2dpsink@1.0-impl.so": {
 "sha256": "6603f1300ddc0c6cae5a175602bb46c5170a5ee7c672863f411b855f6235203e",
 "size": 39848,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib/hw/vendor.samsung_slsi.hardware.epic@1.0-impl.so": {
 "sha256": "cacf67924f299c0a562737a88104f668ae9271d2ce3d4cba5c20bd168036832f",
@@ -36790,12 +36790,12 @@
 "vendor/lib/hw/audio.bluetooth.default.so": {
 "sha256": "3f0365528ad89578fba3cef3a3d04300e5e803b8b31903e543aeb6ba5ef22808",
 "size": 99425,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib/hw/android.hardware.audio.effect@6.0-impl.so": {
 "sha256": "c7b6fe96f2b1781c40fb9f4b9a7074f0f806bbed09a057093593f2abf6bc9e23",
 "size": 311965,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib/hw/audio.sec_primary.default.so": {
 "sha256": "35793dc0d59d60de11f5c672baa2d1c1e795fd0daf8f63e01109b02ae7fde74a",
@@ -36810,7 +36810,7 @@
 "vendor/lib/hw/android.hardware.audio@2.0-impl.so": {
 "sha256": "9066e4d655f327924e89f5f52dfc6d0a82aaba09940959dce6e5eec4271a5db7",
 "size": 195265,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib/hw/android.hardware.health@2.0-impl-2.1-samsung.so": {
 "sha256": "60756f1bd3b7c6f215f96d19f0484b4d6c2339e52d9b1b88bbd72357bc9aae7e",
@@ -36820,7 +36820,7 @@
 "vendor/lib/hw/android.hardware.audio.effect@2.0-impl.so": {
 "sha256": "7e2c8fbccf34e0a05c3794ade5d2b5d7d316aef58fce05391f1797189e2bd886",
 "size": 316777,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib/hw/memtrack.exynos9820.so": {
 "sha256": "e1cb32bb273d511922a27c4ea7cde74b9b929594fb9171e037fd1530a5a1408b",
@@ -36840,7 +36840,7 @@
 "vendor/lib/hw/audio.a2dpsink.default.so": {
 "sha256": "924e135f362d0739679463f85f82e401b4cfdf8da8fa657213d3b2a0aa8951e5",
 "size": 58937,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib/hw/fingerprint.default.so": {
 "sha256": "acd54c1c3f3d084eb2c843d5866c5057553ae0b1aff05e417958f27523661e54",
@@ -36855,7 +36855,7 @@
 "vendor/lib/hw/vendor.samsung.hardware.bluetooth.audio@2.1-impl.so": {
 "sha256": "97909662f64af8fd06dbcacdf62a95750a67153911e9b013447b65e20bd27823",
 "size": 165397,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib/hw/power.default.so": {
 "sha256": "e153b1e5f1bd02298c29e2227e82c831685a086f3ecd1fc6b4c2ab18662a7ee9",
@@ -36870,17 +36870,17 @@
 "vendor/lib/hw/vulkan.mali.so": {
 "sha256": "2bbbb72adcff5921498c602b85e0bb11f4ac1da1c034bad61425f5e150a5cd67",
 "size": 2552,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib/hw/android.hardware.audio@6.0-impl.so": {
 "sha256": "1f7de211c9b7db195a940af27063a9c1ccb57ab87229c6376d908138bb64796e",
 "size": 211285,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib/hw/gralloc.exynos9820.so": {
 "sha256": "4c48d3104ae706c1172b3bcb95d897de186c1b5a08d5db8cbbabe1009807e1de",
 "size": 75541,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib/hw/sound_trigger.primary.exynos9820.so": {
 "sha256": "054c706b4e90ddac49415e64b8c01d992e355e6425bb55ae5ffbf3e47f1998cd",
@@ -36890,7 +36890,7 @@
 "vendor/lib/hw/android.hardware.graphics.allocator@2.0-impl.so": {
 "sha256": "da2606724364e4ee5616b00acc4a62bbab50831d8998e689e909d754dc7ff56d",
 "size": 13132,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib/hw/audio.usb.default.so": {
 "sha256": "57ce15396986eaa8cc270496d89b56b70b18e2bc3073cc36405d81212feab1d4",
@@ -36905,7 +36905,7 @@
 "vendor/lib/hw/hwcomposer.exynos9820.so": {
 "sha256": "9dbd39ba9b814e327d04a282b84e72fa828d451bc6dab5d63d3688a3662b2e96",
 "size": 93792,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib/hw/gatekeeper.exynos9820.so": {
 "sha256": "d0638f8427fbf102a00bbc77fbc5c5acaea05f7395a4db21bc829cc5c68841b2",
@@ -36920,7 +36920,7 @@
 "vendor/lib/vndk/libaudioroute.so": {
 "sha256": "416817a0ba1c7d819d504b4ecb6de7533292aa89b69cf007839bd845a907fea5",
 "size": 17612,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib/vndk/libstagefright_omx_utils.so": {
 "sha256": "9efb9fed96ac2f0fbfa715e3c58239739c15b1f3446d6280af09f8f5a82a3c1a",
@@ -36930,7 +36930,7 @@
 "vendor/lib/vndk/libtinyalsa.so": {
 "sha256": "4667f345b93f42056a19a4f3919aab84ecc1ed9f7b17e751c907faf0064ad065",
 "size": 28600,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib/vndk/libstagefright_xmlparser.so": {
 "sha256": "1cfd71ec8940f50091ef6164a04e2701fbf2baed7e907d443ccc4b0a781883a4",
@@ -37960,7 +37960,7 @@
 "vendor/lib/s10-runtime32/libcodecsolutionhelper_vendor.so": {
 "sha256": "6aa438aa0b7a02bbeb848b5b073bcdffde40bb8a02c3cef408629a2d75d3ba5e",
 "size": 49669,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib/s10-runtime32/android.hardware.camera.device@1.0.so": {
 "sha256": "9b628fef7e6f7a95a8d652589241afb98ebf38a4038a7fadb00add3af8eafaec",
@@ -38430,7 +38430,7 @@
 "vendor/usr/idc/hall.idc": {
 "sha256": "dd927009a80cd864be798ec8232989f87682f24912419dcbe9eec6056d789c44",
 "size": 25,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/etc/pdpcnt-conf.xml": {
 "sha256": "03cbd3d1f3d52fddbe12389a5a9021601d6ce6f7d0b187e7f4b47194d3c83bac",
@@ -38455,7 +38455,7 @@
 "vendor/etc/bluetooth_audio_policy_configuration.xml": {
 "sha256": "877d8745fe542a2e1070d773d64c7c6b3d03168679d3d8355dd8ee283c5ec884",
 "size": 2099,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/etc/sec_audio_volume_curve.xml": {
 "sha256": "41fed3eced698f56045f72ef5eaaf3a21affa305c223c0a80f67bbb8aaa3873f",
@@ -38590,7 +38590,7 @@
 "vendor/etc/audio_effects_spatializer.xml": {
 "sha256": "07660c975394af145823840c6087928ac55181014a2b2fd2f9fc067f955c788f",
 "size": 394,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/etc/mixer_paths.xml": {
 "sha256": "d87fd0fc59cb6bdbc6af1add14fac80a6ae0ad1aae5e9cab846e32e850cebb40",
@@ -38605,7 +38605,7 @@
 "vendor/etc/mtu-conf.xml": {
 "sha256": "5624f1537ece9270800b38e69e54815f572b0c4e48e167545c8c35ff09c7e137",
 "size": 31333,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/etc/abox_debug.xml": {
 "sha256": "f436680e09c2eef07670b96cadad77503918c1f0cde83e2d4293f1304d565827",
@@ -38615,7 +38615,7 @@
 "vendor/etc/playback_record_audio_policy_configuration.xml": {
 "sha256": "ae1b1695568d9f1ef61982537d3b55b6a93a4bf0cdce2ece7eb6abe96e39c4f1",
 "size": 1578,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/etc/audio_board_info.xml": {
 "sha256": "817e1d9f1ef457e359586ad96977b1d89f2ef41892363476b542ebe8c33b1d8f",
@@ -38665,7 +38665,7 @@
 "vendor/etc/fstab.exynos9820": {
 "sha256": "f337ea7ab8f7b6cafeb0ae314918c526eebb20ebe11ee96ea3de9685c15c7cda",
 "size": 2480,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/etc/snap_gpu_kernel_64.bin": {
 "sha256": "fedae554e82d36837637ea17e03f33772b40248765978d0e7d9a35f12d95f844",
@@ -38690,7 +38690,7 @@
 "vendor/etc/audio_policy_configuration_base.xml": {
 "sha256": "ed27063ecb338ea03f593fbad8707d152b70815e96f1d119cf2b5eb713c3f32c",
 "size": 19747,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/etc/media_codecs_google_telephony.xml": {
 "sha256": "d0ebc3f9b6739d22f140e1a3acae6d92874736c89c53f82779e2e754032ed085",
@@ -38795,22 +38795,22 @@
 "vendor/etc/VslMesDetector/MesDetectorLowlight.tflite": {
 "sha256": "6ad9f7945cdae615aab07e0a519c56e2d839f8993d7d43db08bd3744beb4cc24",
 "size": 115404,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/etc/VslMesDetector/MesDetectorNoise.tflite": {
 "sha256": "eaec8dac29dac9b9c260f1a3853b1497d2aabcfecf86a4124f18f5da7fcef872",
 "size": 9048768,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/etc/VslMesDetector/moire_detection.tflite": {
 "sha256": "88e001d4007446f82bd999d71d358b6f48ae976c0cd38128fcfc77a4ec9060c1",
 "size": 81572,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/etc/VslMesDetector/MesDetectorBlur.tflite": {
 "sha256": "1497a672b6e1ab8e4a633fc73264bf17521c2bc76f80059dc13f54cbebab0745",
 "size": 733488,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/etc/locale/plmn_delta_zh-rHK.bin": {
 "sha256": "230e0bae0e14bb84885f34b3e3522ea28d1b6da37a4a1acd466f92aa56fc08f6",
@@ -38928,8 +38928,8 @@
 "mode": "0644"
 },
 "vendor/etc/init/vendor.samsung_slsi.hardware.iva@1.0-service.rc": {
-"sha256": "66f1a5f848da5b64b8956c493227776bda42c80e3fd62f10f920a0af94471ed4",
-"size": 338,
+"sha256": "97e28432019ca1f095ff59740f706748c1d7abafd44280857aab4aa02224cc29",
+"size": 418,
 "mode": "0644"
 },
 "vendor/etc/init/argos.rc": {
@@ -38985,12 +38985,12 @@
 "vendor/etc/init/init.vendor.rilcommon.rc": {
 "sha256": "14bd2e012fc8b111bed9d992a92623995930dc0e427ea88df1447f6c71bf0ad1",
 "size": 1070,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/etc/init/vendor.samsung.hardware.snap-lazy.rc": {
 "sha256": "66be7ef5c74572fa1c5cc79b2198c6d3d1f9b9eb99f7285f0fc9fc36aa491e4d",
 "size": 206,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/etc/init/samsung.software.media.c2@1.0-service.rc": {
 "sha256": "f423a524199c294c06b29a5536199d8fa8c9234fda0fad854bc7360e213c857a",
@@ -39030,7 +39030,7 @@
 "vendor/etc/init/init.vendor.rilchip.rc": {
 "sha256": "1b33cb7a22ade7801f98f4be0225e378cc3a37fa77a921990853ec2c63e1c740",
 "size": 737,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/etc/init/vendor.samsung.hardware.authfw@1.0-service.rc": {
 "sha256": "99afa32dbab0d0cd5299a6cb061c9a6aac3acd12455a65e722171aff0e2acd33",
@@ -39040,7 +39040,7 @@
 "vendor/etc/init/vendor.samsung.hardware.sysinput@1.3-service.rc": {
 "sha256": "fd8c832c1d5018738046def8843244969f865934b623e42eb1c468c46383313f",
 "size": 8526,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/etc/init/vendor.samsung.hardware.hqm@1.0-service.rc": {
 "sha256": "d7555498596c4d98ab2cc953b136e69f2d3f7f65cd97910f1daa62c1fbdf1b91",
@@ -39060,12 +39060,12 @@
 "vendor/etc/init/android.hardware.media.omx@1.0-service.rc": {
 "sha256": "a6c0e2f19462455920563ba3e59f1d17b6770115a21fdeb00d464ab70ed9d7c7",
 "size": 353,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/etc/init/vendor.samsung.hardware.vibrator-default.rc": {
 "sha256": "4436f0250e70fd84ea64862087aeac8a919d6813651f6724ac18e48b12f0a551",
 "size": 4358,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/etc/init/sec.android.hardware.nfc@1.2-service.rc": {
 "sha256": "3d4883e08a967718f5671e6dbe70b1c68181cf9b078f1046fd1d91a3567cac11",
@@ -39090,7 +39090,7 @@
 "vendor/etc/init/android.hardware.wifi.supplicant-service.rc": {
 "sha256": "92dd3cc6b7e713f7f5297caf231b347e2dee0bb4d47eb74ad7f0e44790e84ad9",
 "size": 958,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/etc/init/init.recovery.exynos9820.rc": {
 "sha256": "546adb39929fb40822e8ec26de32b122d5b6fc38cc7e23b0a8e3ff616d768762",
@@ -39365,7 +39365,7 @@
 "vendor/etc/vintf/manifest.xml": {
 "sha256": "0ef2ce627b6ae8f5ea8d15eec564fcfee0338bd5086cbf4d7832cf8f37fd0787",
 "size": 13114,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/etc/vintf/compatibility_matrix.xml": {
 "sha256": "a5d34207d1594a6a15a706138f7b8eb77ed247c6283493eac3b8ffb6b307a754",
@@ -39395,7 +39395,7 @@
 "vendor/etc/vintf/manifest/vendor.samsung.hardware.snap-default.xml": {
 "sha256": "bc0eb72d36082a1282371204072bfc81c627767e71b3d1ac4bd797ed11122cb4",
 "size": 178,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/etc/vintf/manifest/android.hardware.wifi.hostapd.xml": {
 "sha256": "d42266c7638aacf0918164dff0ed50df0a8d50d3085a6d03dc2127718fc86f17",
@@ -39405,12 +39405,12 @@
 "vendor/etc/vintf/manifest/vendor.samsung.hardware.sehradio_manifest_2_31.xml": {
 "sha256": "ad87982c72367cea3f368a023db52ef9a0b7da512d2b9689db8e3ccd89987afe",
 "size": 1072,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/etc/vintf/manifest/vendor.samsung.hardware.radio_manifest_2_31.xml": {
 "sha256": "f7d0dfced1b52feb24202d9d8ce1e179dfd67f4c57d42081f57171da03922f2f",
 "size": 1072,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/etc/vintf/manifest/vendor.samsung.hardware.biometrics.fingerprint@3.0-service.xml": {
 "sha256": "eb6fb8a96c13800fdff0b197997620da0b9450bd162c48d9e9b4e1e1252e388d",
@@ -39470,7 +39470,7 @@
 "vendor/etc/vintf/manifest/vendor.samsung.hardware.radio.exclude.slsi.xml": {
 "sha256": "9170f74f18a2f2fba6718711c521718681cfaf826c6b3d4fcb7b46c008f02731",
 "size": 198,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/etc/vintf/manifest/power-samsung.xml": {
 "sha256": "faef8be2fdef7c56908853ee8256e5052d8e2f617351f0c306a5bfc365ab5892",
@@ -39490,7 +39490,7 @@
 "vendor/etc/vintf/manifest/android.hardware.wifi.supplicant.xml": {
 "sha256": "5495ed30c5f5a99a306db5e4fa4a9ddf3180f22a691f0098590fc52d27c3b4be",
 "size": 330,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/etc/vintf/manifest/sec.android.hardware.nfc@1.2-service.xml": {
 "sha256": "54e9bb3e89ecdfdd2c73c13dc5dd6743fb3f1327c1cdb397524940d1bd24c420",
@@ -39540,7 +39540,7 @@
 "vendor/etc/vintf/manifest/vendor.samsung.hardware.vibrator-default.xml": {
 "sha256": "a23edac889657691063ae2fe22b0408f64b79175ab0ca5fd766b17da94658a7c",
 "size": 205,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/etc/vintf/manifest/wsm_manifest.xml": {
 "sha256": "1f89c3457db94d61a0735dffbe1bf1682ec689a7c448ab4cf0b6bc220838be92",
@@ -39560,7 +39560,7 @@
 "vendor/etc/wifi/wpa_supplicant_overlay.conf": {
 "sha256": "b9bb984e06c7506baaee33b258a96a86db83ad9c53cc0eba50fdf2fe8ca8bc3f",
 "size": 130,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/etc/wifi/wpa_supplicant.conf": {
 "sha256": "d8c1da2ba89a3d01e4fd59f3b950c80a73ed60971677d5369c09d0d1615a693c",
@@ -39580,47 +39580,47 @@
 "vendor/etc/singletake/ClarityScorer/ClarityScorer.tflite": {
 "sha256": "38d451bbec758d47a0836a3e4f9c0b161939709b658177a1d0ec00197a8ff4db",
 "size": 23793512,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/etc/singletake/blur_detection/BlurDetectionModel_20210527.tflite": {
 "sha256": "a66af52e0d3937538cb6a713c5ac57e54bf098a2d6e5a03dd1bdfb86ca29e2ac",
 "size": 468928,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/etc/singletake/SmartCrop/SmartCrop.tflite": {
 "sha256": "b96df58908394f2bcf451f3b1191bd6f70c6e6df8412841555b9a95daacfcacb",
 "size": 15924292,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/etc/singletake/dynamic_viewing/action172_t0_quantized.tflite": {
 "sha256": "56a38cab8c2216c93d16b0d279f441950fe84cda74e084d2ddd1ef71b36425c8",
 "size": 2584352,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/etc/singletake/dynamic_viewing/DynamicViewingModelHumanDetection.tflite": {
 "sha256": "63996e32bb5278ae03c5d1fc2a67ab2e16e5bb6659e0977f9d55256ceb443078",
 "size": 17947820,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/etc/singletake/dynamic_viewing/movinet_t0.tflite": {
 "sha256": "ed5fd3cf0bf238967197c9858dd67b2c70b5f5122fdd7af58436c2d205846e13",
 "size": 7603452,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/etc/singletake/dynamic_viewing/score_model_multi.tflite": {
 "sha256": "d6e98598f066dc8cda5713fbff12d5492ebd43c8843fcc20df80ec842795b991",
 "size": 1118652,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/etc/singletake/dynamic_viewing/FaceEngine_model/FERTrackModel.dat": {
 "sha256": "1a6ccf312229ba0782e333b9cb591cd35b5d9f59b028632e4cb208c984d80bc1",
 "size": 1411200,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/etc/singletake/dynamic_viewing/FaceEngine_model/FERDetModel.dat": {
 "sha256": "8d75926bed17738efb22fdd00d031b0198e2c015f309c1b1b2fabbe6e4891073",
 "size": 3287464,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/etc/dolby/dax-default.xml": {
 "sha256": "e867897cbf1ba05a372833c0ac77d6c28598bbd3218636665492fdb278ede20e",
@@ -39635,62 +39635,62 @@
 "vendor/etc/midas/SRIBMidas_aiDEBLUR_V140_FP32.tflite": {
 "sha256": "8e7dcd7239440878f288e18907bbef146f8bfae722b455df70e8be7d10670358",
 "size": 22038988,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/etc/midas/SRIBMidas_aiUPSCALER_4X_LITE_V100_INT8.tflite": {
 "sha256": "a63a18bf3e00344a80b7b1dcbe610224ddfc5baa97657000946104a79c15f848",
 "size": 250040,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/etc/midas/SRIBMidas_aiUPSCALER_3X_LITE_V100_INT8.tflite": {
 "sha256": "34d674be7c3f7efbde6562da6c62319fcf296256638b147fdc98880094c7c071",
 "size": 253176,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/etc/midas/SRIBMidas_aiUPSCALER_2X_LITE_V100_INT8.tflite": {
 "sha256": "8b0371357e59727a257488232fd75068b75ae71791dfd6d68001130b92668f59",
 "size": 252960,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/etc/midas/SRIBMQA_aiBLURESTIMATE_V100_FP32.tflite": {
 "sha256": "c563427bd108d8d8e97374bdc9478752db733975e6035a061302d330272b77fc",
 "size": 8871424,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/etc/midas/SRIBMQA_aiNOISEDETECT_V100_FP32.tflite": {
 "sha256": "b212bfb9460e3f1258e62413e668862e149000dfccb59bde3a54ca1acccd8076",
 "size": 12130436,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/etc/midas/SRIBMidas_aiMOIREREMOVE_Coarse_V900_FP32.caffemodel": {
 "sha256": "ea9e1e9f1ac126f53658b6e2b56ce6436891a9a90b02cd2bba2653f5ac6602ab",
 "size": 10315042,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/etc/midas/midas_config.json": {
 "sha256": "b18033a766961a5bdcb46254a538da54d93ee739885ad7bacb9a03198c0318ad",
 "size": 46203,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/etc/midas/SRIBMidas_aiMOIREREMOVE_Fine_V900_FP32.caffemodel": {
 "sha256": "9745359fc174786abd6a0eacf6725f898e0d4adda0669580e8d01c31f26e1ac4",
 "size": 14480320,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/etc/midas/SRIBMidas_aiCLARITY2.0_2X_V200_FP32.caffemodel": {
 "sha256": "a52cc87854c75a689cc81e8f292882875d8200e78062dae68d871e897b179a83",
 "size": 6905029,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/etc/midas/deflare/srcb_flare_estimate.tflite": {
 "sha256": "615a2e5a28fcfb61cc86c9c1958f16fa15aeea1c9850c0f0063e114586fa04fe",
 "size": 1278048,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/etc/midas/deflare/srcb_flare_enhancement.tflite": {
 "sha256": "f6d183830cd442db4611144e307c1e1f2f7516558293d430945bc59fa51841f9",
 "size": 16729008,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/etc/permissions/android.hardware.nfc.ese.xml": {
 "sha256": "d903bb90c110ffe155e1e22f200481b0ede283d5946e46f9f894439bdfe78b4b",
@@ -40145,7 +40145,7 @@
 "vendor/firmware/a2dpcom.bin": {
 "sha256": "4e90fd1f9b05f2475f9763e21e72f15646ef43abfa2cfa264ebb2a799eb86f0a",
 "size": 421712,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/firmware/txse1.bin": {
 "sha256": "9da74071f31e28e70544eaf2cb4b7f9e9d81f70ff776d82b2a521ca609337c07",
@@ -40860,12 +40860,12 @@
 "vendor/lib64/vendor.samsung.hardware.radio@2.2.so": {
 "sha256": "25c9b1d4c31c33745d8c4dcf68cbb85000e96761528a365e48d812c6d8df1590",
 "size": 471112,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/android.hardware.radio@1.2.so": {
 "sha256": "54ba652a2ada1461bf00714de13aaf218a1abd9cc05fbf13cdf5ad09f3d54359",
 "size": 1031416,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/libdove_compiler.so": {
 "sha256": "ac9c2a360838699f0458bbefa616fffcef98eddf87a85110eede239fc88c32c7",
@@ -40915,7 +40915,7 @@
 "vendor/lib64/libsnap_compute.so": {
 "sha256": "24e7cd999a6689a2ca9f90896319f3b13dd361727b168cb76bb4a318e55e26c5",
 "size": 35488096,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/mali_symlink.so": {
 "sha256": "51896a4933f1b76a26a09cf01c3b60c5e65fe4a81135e551a298c473005c1219",
@@ -40925,7 +40925,7 @@
 "vendor/lib64/libhdr_plugin_exynos9820.so": {
 "sha256": "93e1c3fb6120b8c37f33b13ac84d9d7f4614a7b46decad2e7604b8b291747f83",
 "size": 73160,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/libcommon.so": {
 "sha256": "302139cc8b27a4d585d52574d47a1a701559b5960b6c508a932872fbd4cf8787",
@@ -40965,7 +40965,7 @@
 "vendor/lib64/libbluetooth_a2dpsink_session.so": {
 "sha256": "387c42450bd8d3351d41a15fe942b48276445a6b45d36aef4029c9a1e800e050",
 "size": 45400,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/libexynosscaler.so": {
 "sha256": "a78153ce84aba66440a05dd36fb3a5a4fd440e693046055be6c31d3c2add2e4c",
@@ -40990,7 +40990,7 @@
 "vendor/lib64/android.hardware.radio@1.1.so": {
 "sha256": "a6ac65483e7680e99eff86a400ed4926bd09adafe40304e12b355d73c12af10a",
 "size": 927960,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/libsavsac.so": {
 "sha256": "af0395ecb6c8fe3e11d001b38b7707aedc7e797e52350c7c82d0089262d1fc9b",
@@ -41035,7 +41035,7 @@
 "vendor/lib64/libril_sem.so": {
 "sha256": "489130deef4b485634e990daee64f34ff5051c687e6ff9e990c9e5bcec5f3fa4",
 "size": 1024240,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/libepic_helper.so": {
 "sha256": "296f29aebe0765a7aa657d897292754a2e0beb3c82f4cec06a5b8ae01a82ff94",
@@ -41100,27 +41100,27 @@
 "vendor/lib64/vendor.samsung.hardware.bluetooth.a2dpsink@1.0.so": {
 "sha256": "a73636297c8a531ccd8bb40d61c4d6f4b5a73c161fb663b40afe3810edbeae75",
 "size": 126424,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/libsec-ril.so": {
 "sha256": "3e097cf9a24454c70a92f360d67e2a312d6e0aa45208ee3c31ca65997e4c486e",
 "size": 4763344,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/android.hardware.radio@1.5.so": {
 "sha256": "7475207c0bdb53638fa75d4d38aa6b91e3f83f86decf795f354a44206b0c7cfe",
 "size": 1316440,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/android.hardware.audio.common-util.so": {
 "sha256": "d72d1ed5ebb0f7762428647e91104b27554db43dabca2d463cec02932c8db9a0",
 "size": 15472,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/vendor.samsung.hardware.hyper-V2-ndk.so": {
 "sha256": "7d4defa44b1a7ca98910d4a6dd3dc19ddf2879d4cecea0237d18d2a9a9c15502",
 "size": 42040,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/libsecaudioinfo.so": {
 "sha256": "6ba6c2075cf2539d6723dac7eb765d1b5b9f81070e1dafc7c0d1ed71327bbd1b",
@@ -41145,7 +41145,7 @@
 "vendor/lib64/android.hardware.radio.config@1.3.so": {
 "sha256": "8510c2c11cd3d0e0ad1ec9323b9ce17ea489da08817a5a5f90c3f120dc946215",
 "size": 164288,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/libcodec2_soft_common.so": {
 "sha256": "37b8d4bd45eef612616b32fb0553650460f8b759e86985c016b4d2e7389a29be",
@@ -41170,7 +41170,7 @@
 "vendor/lib64/vendor.samsung_slsi.hardware.ExynosA2DPOffload@3.0.so": {
 "sha256": "70e76ff2185a514db995a44829f16524ae4ea6247b011a81ba0a7812dfca4ec4",
 "size": 117968,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/android.hardware.usb@1.1.so": {
 "sha256": "cd5a859c57042721ad474bde1f6eab62deb32ef198973ae7584110837a8fedd9",
@@ -41205,12 +41205,12 @@
 "vendor/lib64/libexynosutils.so": {
 "sha256": "e82efe4f9ff55e95705113cc5bdd356c735e965d03b4c45488e2e3ae3a72105c",
 "size": 19104,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/vendor.samsung.hardware.bluetooth.audio@2.0.so": {
 "sha256": "d17d827fbb867e69ffbd215c68af455cd4f42d049a351d9ce5b5fd0b108af668",
 "size": 219184,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/libtlc_comm_snap.so": {
 "sha256": "606b342520b45a5bb77fa60f7bb15a9d628180c25b7a4ca84543b3c480e0f754",
@@ -41220,7 +41220,7 @@
 "vendor/lib64/vendor.samsung.hardware.sysinput@1.3.so": {
 "sha256": "88982a1e9515644cd4ceba485e715f5f70a1e3dc44faa007cca86b16dc0fa85f",
 "size": 180976,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/audio_common-aidl-cpp.so": {
 "sha256": "a0db83d81056109d20eda2c5f743e9fcf75e991c26eae8cdfb8a7f09ee014684",
@@ -41280,7 +41280,7 @@
 "vendor/lib64/android.hardware.radio.config@1.1.so": {
 "sha256": "7f4d9ef9977ca66b89f1a222a584d88f6fc3526c7f89fda8eb8ca6667ed632cc",
 "size": 191664,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/android.hardware.audio.effect@5.0-util.so": {
 "sha256": "14fe8ff61201f7ce501d097b8870d77acea316793355e6392fb9eb4281090442",
@@ -41320,12 +41320,12 @@
 "vendor/lib64/android.hardware.graphics.common-V3-ndk.so": {
 "sha256": "10eca8443cf492dd70b4d746964228878cb9edec746443f7f624f66999e7ede7",
 "size": 27736,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/libexynosdisplay.so": {
 "sha256": "74e2312b29d55b81153fd69210cbbe06119721ab861d5642d6017086c56ad440",
 "size": 1010440,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/libhypermotion_core.so": {
 "sha256": "3638c8ab83bb17dea1ac0e9605b08cf51b19b3ca2ec6a6a690d7bc4bbfa0cb28",
@@ -41355,7 +41355,7 @@
 "vendor/lib64/android.hardware.radio@1.3.so": {
 "sha256": "5c0a3f43b8a51cf8f6049808615ea6272f6d9dab8946aa80faee160617816613",
 "size": 966264,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/vendor.samsung.hardware.nfc@2.0.so": {
 "sha256": "a93546b3da8a2db76b0547bf8836596ddfb3cb4828d9927d82eb019195de2fe2",
@@ -41385,7 +41385,7 @@
 "vendor/lib64/android.hardware.common-V2-ndk.so": {
 "sha256": "b31d5b22451e90569e4f84d2b9a6b5d49001b6419e2369cfb19a1f3a10bddcff",
 "size": 19176,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/vendor.samsung.hardware.security.sem@1.0.so": {
 "sha256": "49f782f08655adbfdb6d7c2408fd96d1388f00238b37b444b24d26e54c2264cf",
@@ -41410,12 +41410,12 @@
 "vendor/lib64/librilutils.so": {
 "sha256": "317c07956bf2ad075f964190851f93a6a6a1d62f57254476680700963a6cb40b",
 "size": 14648,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/android.hardware.wifi.supplicant@1.0.so": {
 "sha256": "525c6cc5cf32d3333a1967ee0d7deb3887de1a2f9a59f60413904c067b814993",
 "size": 1309680,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/lib_SoundAlive_play_plus_ver400.so": {
 "sha256": "b256e75b70b6d214153a178617107559a4bf3329a06923e67c26b1664c6ac407",
@@ -41480,7 +41480,7 @@
 "vendor/lib64/android.hardware.graphics.allocator-V1-ndk.so": {
 "sha256": "d33b6053a23669d3f726b17f98dcb88fb4629a4bf420be32f85c2c495cb0c9ba",
 "size": 37776,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/android.hardware.drm@1.1.so": {
 "sha256": "71c40680579846c2151aa9e8dc22389645ee35976fb9c09bc241154687c104cb",
@@ -41505,7 +41505,7 @@
 "vendor/lib64/libspatializerparamstorage.so": {
 "sha256": "aad35c101f0d8d62e33b14ab2d9f97f387f771a0d2bf9e0f0c66fc850884e853",
 "size": 32200,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/android.frameworks.cameraservice.device@2.0.so": {
 "sha256": "49c9dc84888fc6d39cdaff39ead41876a7cc5a3149025643906780e976362141",
@@ -41550,7 +41550,7 @@
 "vendor/lib64/libhwc2on1adapter.so": {
 "sha256": "474c0542c70899feccf28fcaeac704a9d25e558b58960962c73be8e326b752c4",
 "size": 150944,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/android.hardware.dumpstate@1.0.so": {
 "sha256": "6ab16d66e3c0d8f343ef99dc969cf69350b929107e596baa289b08a4c4127fc3",
@@ -41560,7 +41560,7 @@
 "vendor/lib64/vendor.samsung_slsi.hardware.ExynosHWCServiceTW@1.0.so": {
 "sha256": "692a0a317659028846e3b24299d20e7de541ca7c260c2bbf8e0e847049b0bd71",
 "size": 113768,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/lib_SoundBooster_ver1000.so": {
 "sha256": "9bc3877b15a6cc2ff3c527feccc44649e0575ecca18ac741d8403264bf4b2a52",
@@ -41625,7 +41625,7 @@
 "vendor/lib64/android.hardware.audio@6.0.so": {
 "sha256": "69bf6b27eaea8541437fa169787dc7a767e198e402effaa6238a118367684fbd",
 "size": 727024,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/libExynosOMX_Core.so": {
 "sha256": "dbc401ee47e11127e36f295b9611767cc7e169a6adba98ab63ebd9b3dac7a7d3",
@@ -41635,7 +41635,7 @@
 "vendor/lib64/android.hardware.wifi.supplicant@1.4.so": {
 "sha256": "4c92948555bd709d2f38171e9e25294e02315e1b2d0ef2002595d4b6be889ab3",
 "size": 984472,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/libcodec2_sec_imadec.so": {
 "sha256": "84c996f4482ac022953b3d9fd0b89bed1e577c1b6fa58326845908d483ae813a",
@@ -41645,7 +41645,7 @@
 "vendor/lib64/android.hardware.audio@6.0-util.so": {
 "sha256": "881cf78bcf2c50828f9d6c6e6797b03ad274c9da999063ec1b05abb8cc21dfd7",
 "size": 23264,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/libnpuc_cmdq.so": {
 "sha256": "773dbe989455f487c14a60f40451368619132e34672fb75a8a26c1321e955c20",
@@ -41695,7 +41695,7 @@
 "vendor/lib64/android.hardware.graphics.composer@2.2-resources.so": {
 "sha256": "1d58dfdbd4fab29a24253d7d6c9f9c223079a83a9a867366030d70be94430d58",
 "size": 10440,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/libvdis_core.so": {
 "sha256": "58fc7179fcdae7f35011e3dfb898b24c06aa33b9ab1681e90e794452581d38dc",
@@ -41715,7 +41715,7 @@
 "vendor/lib64/libExynosHWCService.so": {
 "sha256": "6ac7a0957717b47396b3b36e39527b905004cbbaefb45909eea384a32a2edeb7",
 "size": 78312,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/libmdf_vendor.so": {
 "sha256": "0fb4e3563ed1a85b1e84a5104bae9fd1f149918cd5d06f561b9c448f1e25faa0",
@@ -41730,7 +41730,7 @@
 "vendor/lib64/android.hardware.radio@1.6.so": {
 "sha256": "0ef9f8bc83d94be0a1bf451db4c48930a7d5db00280edf868d93385c438c02fc",
 "size": 1546728,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/android.hardware.audio.effect@5.0.so": {
 "sha256": "c26f1cb9f0f12d50bbc7ff10e7f514e748c533aea718b3a7f0a3cfa7d019e02c",
@@ -41775,7 +41775,7 @@
 "vendor/lib64/libsehbluetooth_audio_session.so": {
 "sha256": "447d0e8ea6f1bc5fc710e61e30ee6217e9799413b51c4d8b32c5b8453a471847",
 "size": 141808,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/libdeccfg.so": {
 "sha256": "a387f7c5ea6664f728dbbfe90fe4cc52c2025bd613db804f4540ca80a34ae826",
@@ -41815,7 +41815,7 @@
 "vendor/lib64/libsnaplite_wrapper.so": {
 "sha256": "62b45667f2f92ca3e7682b1f1137681d12e9b41d47d16ffedd39355580b2d026",
 "size": 206536,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/libhypervintf.so": {
 "sha256": "7d29e0d88571c136795fc1b2ff4a1034fc5709e94ab7d5d1d9bc5fcf27d318a2",
@@ -41915,7 +41915,7 @@
 "vendor/lib64/libsecril-client.so": {
 "sha256": "a06ff6a5b4f647db7b111b1e0277bdf1f3e66868d7c8be879a1c309a7dd6f48a",
 "size": 40080,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/vendor.samsung.hardware.media.mpp-V1-ndk_platform.so": {
 "sha256": "a9f1bd630de00c1698b87307a04e53e2c5eb4fe359b4282a639c9a813d4e1996",
@@ -41950,7 +41950,7 @@
 "vendor/lib64/libSemDataProps.so": {
 "sha256": "51e6af0a2d5b6a72978fbf58be6fc2443dbbe1e77edc1ee1122d16ea5368372e",
 "size": 10656,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/libcodec2_sec_amrnbdec.so": {
 "sha256": "2a9acc52df458b7317298dcafc4ce3debde2c108b254a69bbfd1736263f3ef62",
@@ -41960,7 +41960,7 @@
 "vendor/lib64/vendor.samsung.hardware.snap-V1-ndk.so": {
 "sha256": "54c5af70735bbcaf23591ab2ef4de168a442a9e9e280c1bc1f5f52d73f163feb",
 "size": 122472,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/android.hardware.neuralnetworks@1.1.so": {
 "sha256": "3ed2b52f0c7bd93a58c404ec60108af85734213dfe4dbcba4b9def0e03c18fa3",
@@ -42015,27 +42015,27 @@
 "vendor/lib64/android.hardware.audio.effect@6.0-util.so": {
 "sha256": "fda3148e3aba0abea35cae898d632251cea130b8daf2678ada78bcdcb6e294ad",
 "size": 10544,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/vendor.samsung.hardware.radio.bridge@2.0.so": {
 "sha256": "3c38165345755902ab0cc84733de0785cd6bb7fd10cfa665959a2dd5cb247c00",
 "size": 168152,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/vendor.samsung.hardware.bluetooth.a2dp@1.0.so": {
 "sha256": "1ecd0613d5fa35a83257c50727f4bfe5bec3f847611eaa42a5ae1fa23305da5c",
 "size": 138992,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/libengmode_tlc.so": {
 "sha256": "413360583d1a043683705a1eef4c1f07e0966c467e1102f14d44210a60df56dc",
 "size": 15344,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/libsecnativefeature.so": {
 "sha256": "fbb137d3caa55c5336acdbbbe736800d08006028b8f3208189e01ef37bda950b",
 "size": 36136,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/vendor.samsung.frameworks.security.dsms@1.0.so": {
 "sha256": "39e4ae8dbfe28aac594cc6bc33f830d7b11d7433dfd9e72e68bf67d51beb562b",
@@ -42045,17 +42045,17 @@
 "vendor/lib64/android.hardware.wifi.supplicant@1.1.so": {
 "sha256": "fccb00b6f2fedbd4588cc008722adfbe8b3b1ba73d1cf13e6f8b722e31ac77c3",
 "size": 479304,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/libsemnativecarrierfeature.so": {
 "sha256": "61d8e8cbcc96b9304f3865192ea4f1d4c62bc5323a448d46cf092f2608ed5baa",
 "size": 241032,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/android.hardware.audio.common@6.0-util.so": {
 "sha256": "53b4970be430d2a3f8621cfaa5d737ea2959663f4f9c3e5077d99312ab3ffc63",
 "size": 19000,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/vendor.samsung.hardware.security.engmode@1.0.so": {
 "sha256": "bfc110df2587cd214a487632285036cc6358cf5391d91b185bee603e4a09b410",
@@ -42085,7 +42085,7 @@
 "vendor/lib64/libsec_semRil.so": {
 "sha256": "4f7a5fbd973b276b602d738eb223a50cda2e5935e57c779c8cd12fd331660483",
 "size": 10808,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/libpassese.so": {
 "sha256": "f827993b413cfb8b9516b57afb8003bfc43f813825dbaf340f1fbd6713903299",
@@ -42135,7 +42135,7 @@
 "vendor/lib64/android.hardware.wifi.supplicant@1.3.so": {
 "sha256": "80a22af602fd0481e8fb3aea5b1362b3fca631bad2c797d55a980bbd6de0f9d4",
 "size": 662584,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/libOpenCv.camera.samsung.so": {
 "sha256": "65cc91923719cdf5ffb9fdeba783d57a9b57349c5c7c597bd6a071210be681ed",
@@ -42150,12 +42150,12 @@
 "vendor/lib64/libsnap_compute_wrapper.so": {
 "sha256": "20e188b0c2f3ae041a635486c4f71d40cdb65a3c7b8c08672e0009b4993072d5",
 "size": 264048,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/libdrmresource-v33.so": {
 "sha256": "6561e3daf4313c4037193899ae35a617c62c51d94c11bd992c10cbac61f937ea",
 "size": 107616,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/libdualcam_optical_zoom.so": {
 "sha256": "4bfb05e0ee7f9c103e6fe28f11b8ff4764a63000d36c0d064a9fb9ac638daaf0",
@@ -42170,7 +42170,7 @@
 "vendor/lib64/libengmode15.so": {
 "sha256": "c06cb7adf0f24fa8108157b35d270e34810be9ec937cab82a86696ed42512937",
 "size": 116608,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/android.hardware.dumpstate@1.1.so": {
 "sha256": "6c09e712b8903dec4d4c630cbb39c3fdfdefad76a33fe9c25566b63911b3ad0c",
@@ -42180,7 +42180,7 @@
 "vendor/lib64/android.hardware.wifi.supplicant@1.2.so": {
 "sha256": "77e56bff104be367b6c4b0c41b2ef216c66bb2f6c2844e79b23c84f9bd3164e6",
 "size": 717344,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/libvkservice.so": {
 "sha256": "b74139a0524e5dd6764316c90fc492346e8a374b899ea08da957199d4e415d2f",
@@ -42190,12 +42190,12 @@
 "vendor/lib64/vendor.samsung.hardware.radio.channel@2.0.so": {
 "sha256": "eaac272d1365f9d3e9333e4c8f5ac5a3b6c9667fbd5e25663e804b4dbba18059",
 "size": 116808,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/android.hardware.light-V1-ndk_platform.so": {
 "sha256": "9b443e5cee1645d80d5c5dbd892358ef9fdda0696f6d8a70a340b1e430b35504",
 "size": 33416,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/libDualCamBokehCapture.camera.samsung.so": {
 "sha256": "030f534658b980c36a8f3ac89cef461250867a89b26ecd72d006872d3ff30208",
@@ -42260,7 +42260,7 @@
 "vendor/lib64/libacryl.so": {
 "sha256": "be623225e337f07f803d6d3c5ae4c262b137ec7c7216c1a1c5dbe8fb63f3a210",
 "size": 102400,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/libhifistill_tuning.so": {
 "sha256": "134207eba0cef1068dac540c9d7efd61c58c5a7611f73c7247a4d544da4f7dd5",
@@ -42295,7 +42295,7 @@
 "vendor/lib64/android.hardware.radio.config@1.2.so": {
 "sha256": "aa50ac056d334610a63a8ce6da84088f82eb8211b8b26eb64bf312f08f374995",
 "size": 149800,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/libz_stable.so": {
 "sha256": "9ca4f10a0f0f819ba531f3c7eb66789ca7b829d28fecdbda9615d02c9db46c3b",
@@ -42320,7 +42320,7 @@
 "vendor/lib64/libhwc2onfbadapter.so": {
 "sha256": "83a9f5e1060b81652459c03c81fc729ebcddf95caee36b1817deb2a87e32a3b1",
 "size": 28592,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/libfloatingfeature.so": {
 "sha256": "0ff1524ccd3955048e63b3c08571146fc3ebdcbe908b369609b7903c24e1275a",
@@ -42345,7 +42345,7 @@
 "vendor/lib64/android.hardware.radio.config@1.0.so": {
 "sha256": "8802da79d4008ff3051be63599033ddc4286d269ef446bb8e1af1decf9b54e05",
 "size": 163432,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/android.hardware.sensors@2.1.so": {
 "sha256": "791d2325bc25d52270546603858828abef92c0e9e6c09b2929c0db8a36104e85",
@@ -42355,7 +42355,7 @@
 "vendor/lib64/arm.graphics-V1-ndk.so": {
 "sha256": "3873d2b4c0ae0d02581cc4a9185ac148012c11d5f44c2958746dcd8afec6d6a7",
 "size": 10424,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/libprofileparamstorage.so": {
 "sha256": "6fd7459e771a6c3dd4e986d38311df411af5d2b2e35da2daebc6a33d05375733",
@@ -42370,7 +42370,7 @@
 "vendor/lib64/libexynosv4l2.so": {
 "sha256": "9ea3c1f7dad8e2160a66716d549ec72bf73dba7d51a6bac22db72eaa61741af1",
 "size": 27096,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/android.hardware.sensors@2.0-ScopedWakelock.so": {
 "sha256": "e534a118c15275674fe9d6b5747673bb29129ed37a06a3b8857692c67f43f84a",
@@ -42385,7 +42385,7 @@
 "vendor/lib64/vendor.samsung.hardware.sysinput@1.2.so": {
 "sha256": "7b6c128f1dd59aaac496a8d6a087f9269cb5ea89b06045f1be96c431896c642f",
 "size": 125528,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/android.hardware.drm@1.4.so": {
 "sha256": "93c8873ebc0c7f81dd4cc6452323df5c6b68021d0fccffa76cbe338da08950c8",
@@ -42400,7 +42400,7 @@
 "vendor/lib64/libSemTelephonyProps.so": {
 "sha256": "909c2d43f3f02a0f41956d8d44b6e0a442cf58df33d829cc2a6f1f4249797ebb",
 "size": 64336,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/libhifistill.so": {
 "sha256": "ed488d7cf48416d1d28a888628768506763e7c354a7d8d477481b04324cee109",
@@ -42410,7 +42410,7 @@
 "vendor/lib64/android.hardware.radio.deprecated@1.0.so": {
 "sha256": "3aa60bc81e94d8575a84a8ab521aa703ee6a61fd9326ed38536985ed3891fed2",
 "size": 163352,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/libcodec2_sec_wmv7dec.so": {
 "sha256": "eb52a5f9d1008cc6fb16ea63550275285e4dc92279362995818a4c009587bfa4",
@@ -42475,7 +42475,7 @@
 "vendor/lib64/vendor.samsung.hardware.wifi.supplicant@3.0.so": {
 "sha256": "68cc6dd2634282571f85fb134d5e56a6aa392254e271d06c815b8105bc523c5e",
 "size": 527096,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/libsnamrnb.so": {
 "sha256": "ced772495c68b211e79a48a42866126c9e46fb8220c9aacf66634789d7a07464",
@@ -42505,7 +42505,7 @@
 "vendor/lib64/android.hardware.audio.effect@6.0.so": {
 "sha256": "5cd205ce2098deea29fbeae2544e454c80afd87a0bf07f2f8b28e234a5c600a9",
 "size": 1228048,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/libsait_npu_compiler.so": {
 "sha256": "4e87e584058478d1cec45bbe637fd70a41d1b7529de0cecca6f1c84c17d8fe8e",
@@ -42535,17 +42535,17 @@
 "vendor/lib64/vendor.samsung.hardware.sysinput@1.1.so": {
 "sha256": "749065d1c1c87a716f276fb622ae70649add76b73139ed1748e1221a98f2debb",
 "size": 106096,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/vendor.samsung.hardware.light-V1-ndk_platform.so": {
 "sha256": "14e75b0095cd0ae5f90dbcf7d6a0bf47e63cac7179b73ef4e3d8fb10821a3184",
 "size": 34304,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/android.hardware.radio@1.0.so": {
 "sha256": "35409c0cb27dbda153ce733f6778683458beab71297e81b06a48dcff36fd7003",
 "size": 1301088,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/libeden_rt.so": {
 "sha256": "86b960044895fe9fcd5ccc277b5cffffa813262ac45f720269df4539f3ce212f",
@@ -42565,7 +42565,7 @@
 "vendor/lib64/vendor.samsung.hardware.bluetooth.audio@2.1.so": {
 "sha256": "7b9d53fb351a1eca725514639490f59656120b0b0c2cf4f4913de7fd144f6905",
 "size": 247072,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/libmppdeflicker.so": {
 "sha256": "a9aeb2de0ac378955d01babca99a4d50615e4411b57f384b0f1232ed680e901e",
@@ -42590,12 +42590,12 @@
 "vendor/lib64/vendor.samsung.hardware.radio@2.1.so": {
 "sha256": "70a51be0a6c8af101b58e10bc5ba9415764e57a3bcd620226a707248e54de3a7",
 "size": 437192,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/libfmq-v33.so": {
 "sha256": "19ac4a774d8492a2f6561ca871636168e72ad0bc3dd691a5a046b61362445dfb",
 "size": 15448,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/libbt-vendor.so": {
 "sha256": "51bb851e161e26ce5e98c1cec995c949ae245b957ac7a9d5a8907d5d16ef4b29",
@@ -42660,7 +42660,7 @@
 "vendor/lib64/libsnaplite_native.so": {
 "sha256": "1d7b16d932b589de7fe87d993ac2ed877b4f83b25fcc440757820f366962953f",
 "size": 5131632,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/vendor.samsung.hardware.thermal@1.0.so": {
 "sha256": "1437db96ba678a5184c47a60a9c93beb53ee074415f8ec29e5162c75ce5d8adc",
@@ -42695,7 +42695,7 @@
 "vendor/lib64/android.hardware.graphics.composer@2.1.so": {
 "sha256": "6f8628e0a691345693fa164a0366821052695e9e4f38492ad2bd0a267fbb1891",
 "size": 250680,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/libenn_dsp_dal.so": {
 "sha256": "e4c54254c2b833dc6ca4fa340961eb701ad10e6909ae6a6675478b07e127923a",
@@ -42720,7 +42720,7 @@
 "vendor/lib64/vendor.samsung.hardware.sysinput@1.0.so": {
 "sha256": "e0830565a7bd46c93d5a963a0fba8eee13c3256571cd056008a54a9c18a870b4",
 "size": 111928,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/libexynosgraphicbuffer.so": {
 "sha256": "bbf533e1c9dee9374902b9fa4c0db1b51b060d1dadc7b1d3663d60bf15651623",
@@ -42740,7 +42740,7 @@
 "vendor/lib64/libsnap_vndk.so": {
 "sha256": "a0fad2c519d2f31cc32c5a0bae1273323d8ff3bddabbbb3f0081f6c3d7da43d0",
 "size": 2784120,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/libacryl.plugin.hdr.exynos9820.so": {
 "sha256": "24e3ecfa8264cf477167728e15924b940cb1d155f707558019525fcfbcdf13aa",
@@ -42750,7 +42750,7 @@
 "vendor/lib64/vendor.samsung.hardware.radio@2.0.so": {
 "sha256": "a4968b1da30b0b5dccfe6c1fe0c6fc21024a982634a70cd4b67574229a2621fa",
 "size": 539608,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/vendor.samsung.hardware.security.hdcp.wifidisplay-V2-ndk_platform.so": {
 "sha256": "105c277456a6ca78c724d2917f00c6ad55f7a2cc5c3819da5bde156dafe4cb71",
@@ -42785,7 +42785,7 @@
 "vendor/lib64/libengmode_server.so": {
 "sha256": "5095c7f6309b7d3792fb08872662e9be4f3773603f848b406fc2cd62de7c82c4",
 "size": 87520,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/libsynaFpSensorTestNwd.so": {
 "sha256": "3a97dec8137f41ce9758d39e3d5026600e19f8498ec1194453af8ac1cff8d4f0",
@@ -42795,12 +42795,12 @@
 "vendor/lib64/libhdr10p_meta_plugin_default.so": {
 "sha256": "020b1925346152c70bcefd4a5416855f258878db60a868690aa5154d5c114116",
 "size": 10424,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/android.hardware.radio@1.4.so": {
 "sha256": "43f8afa2c6429917561c64479855f1808e14a390e5db7d29a91d40fe8990b7e6",
 "size": 1125160,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/android.hardware.gnss.measurement_corrections@1.1.so": {
 "sha256": "d4283954797ce714358736fffb55e7b941e4bb8874d97e0e0a3e9f2e8456e006",
@@ -42855,12 +42855,12 @@
 "vendor/lib64/android.hardware.graphics.composer@2.2.so": {
 "sha256": "1622aeb7ecd48f24ad225416bf48667ef401d848f1c0ef0aae8eb5c139472ffb",
 "size": 209504,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/android.hardware.audio.common@2.0-util.so": {
 "sha256": "c339b5b276af9c69876ac11d0aa2138d0ef8eec0d19616337dac4bd152fe029a",
 "size": 18912,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/libiva_android_hal.so": {
 "sha256": "96e4110287ebf5a133738885d9ae701868e43a9f91de18573720ab7390b6dafa",
@@ -42900,7 +42900,7 @@
 "vendor/lib64/libengmode_client.so": {
 "sha256": "14c7fa47778e22805ac6299510b0f3bd55c6a2a1ef0a875cf8dc3120deb95303",
 "size": 31776,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/libstagefright_foundation_vendor.so": {
 "sha256": "049097a0f563bd07c0b87213819f4bad65f21fdd376c80c26f2ef7558208447c",
@@ -42920,7 +42920,7 @@
 "vendor/lib64/vendor.samsung.hardware.vibrator-V5-ndk_platform.so": {
 "sha256": "c22289dc20730f4b43f9a91d03200dfec732b0ff96ed4285046ccb0acf03789f",
 "size": 71856,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/android.hardware.gnss.visibility_control@1.0.so": {
 "sha256": "d1a7459c095a45ffc74e46b53d5f925e7c8275dc9f8acf794d990f9781c6581e",
@@ -42930,7 +42930,7 @@
 "vendor/lib64/android.hardware.graphics.composer@2.1-resources.so": {
 "sha256": "41de2f144e305ce3b1610d6eca52de12a22a9ab789334480f410df793fd8d160",
 "size": 40528,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/android.frameworks.cameraservice.service@2.0.so": {
 "sha256": "fc722f470549c68ea7b82c89faab11e741a8e39e80739b40a5080ca0b92cfbef",
@@ -42960,7 +42960,7 @@
 "vendor/lib64/vendor.samsung.hardware.wifi.supplicant@3.1.so": {
 "sha256": "15e82ccae1d2df417125b168dfc24982585cc45e5f06b3368a31f90e1e7662b1",
 "size": 224352,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/sensors.grip.so": {
 "sha256": "2191d035ebbb6fca57d1aa8c68f89338f6d9fcffcecab1bb6b70221316f935af",
@@ -42985,7 +42985,7 @@
 "vendor/lib64/libion_exynos.so": {
 "sha256": "8738fef7c161689ddd20c4d617f980c1686d9ea5148e58303a7baf4d0794850d",
 "size": 19744,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/libgraphgen_import.so": {
 "sha256": "d4e936e288fdcc249970b95e3425156fb921769232f3f447084e2a4ada6fbe23",
@@ -43020,7 +43020,7 @@
 "vendor/lib64/vendor.samsung.hardware.radio.bridge@2.1.so": {
 "sha256": "ef1f56b72e400f9584df16f76264d6e14292f554e5b68ca640d772de1c232718",
 "size": 88888,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/vendor.samsung.hardware.biometrics.fingerprint@3.0.so": {
 "sha256": "a4a2cc10d0ae087a344a58f351f8a1bbbb91a1e43df172669de9c1ecfb263d4a",
@@ -43045,7 +43045,7 @@
 "vendor/lib64/android.hardware.audio.common@6.0.so": {
 "sha256": "8d5c51801048ebf9bf58bd89bf953d6a255f87502b3edf3a8e18d59f8188debb",
 "size": 23024,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/libSecC2ComponentStore.so": {
 "sha256": "3d9dabbea196ecc231f9a05841a818b16e118155c032367b489d5095f6a67312",
@@ -43095,12 +43095,12 @@
 "vendor/lib64/hw/vendor.samsung.hardware.bluetooth.a2dp@1.0-impl.so": {
 "sha256": "8dcd1f15b883592d03baefa01aafd19fbd87a90a1176149cf4a5a808a7c001a2",
 "size": 20416,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/hw/android.hardware.graphics.mapper@2.0-impl-2.1.so": {
 "sha256": "f8d5de44fd358fa862a403adcb8a61c511863da9f52bdb535e3b9f1f581d603d",
 "size": 34008,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/hw/android.hardware.gatekeeper@1.0-impl.so": {
 "sha256": "3ba33b49bbfd3fbf95151e7a4c3103344627891cad82e7bd351855651d9199f8",
@@ -43120,12 +43120,12 @@
 "vendor/lib64/hw/android.hardware.renderscript@1.0-impl.so": {
 "sha256": "9dd440f6ccabdc0db446e10569f1f2167f3b0ecd34b3c49f07643ac5d71a318b",
 "size": 59616,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/hw/gralloc.default.so": {
 "sha256": "789290a5d61be537a7b2d272fc5c11296b987bc6be184f270abdd65b7848bb80",
 "size": 20072,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/hw/thermal.exynos9820.so": {
 "sha256": "39a36882485303d3dc647c276bf46efb42b25a1eb2121f6990738e02e8eb0a9f",
@@ -43135,7 +43135,7 @@
 "vendor/lib64/hw/vendor.samsung.hardware.bluetooth.a2dpsink@1.0-impl.so": {
 "sha256": "a7e8b9c2b263bda04fe885cce141abb72782e4b8d4b13e87034734631d69d3a1",
 "size": 56952,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/hw/vendor.samsung_slsi.hardware.epic@1.0-impl.so": {
 "sha256": "a463b9d38ed7c6eeca0400d6b45f84c3bb6fe7c52a0ff9a4ac31790de1583ca6",
@@ -43150,7 +43150,7 @@
 "vendor/lib64/hw/audio.bluetooth.default.so": {
 "sha256": "05f86dc9ded9dcad33e7f9685838aaa990f05e85f60fdeb623619e324ded6fbc",
 "size": 113376,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/hw/flp.default.so": {
 "sha256": "9680158c7421ae3b672b5e1571b46a54030b5978e02418e11306cceaa866b1c2",
@@ -43160,7 +43160,7 @@
 "vendor/lib64/hw/android.hardware.audio.effect@6.0-impl.so": {
 "sha256": "b5e7d423e0b5d6b327a90f5e1f20e63cd4807a49ca07041ece83133562887515",
 "size": 285960,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/hw/audio.sec_primary.default.so": {
 "sha256": "2ab8a6cb55e345bc9414fcad8dbfbf59edc7e7e866db16f5b9029a90d1fad2d9",
@@ -43170,7 +43170,7 @@
 "vendor/lib64/hw/android.hardware.audio@2.0-impl.so": {
 "sha256": "334d70582cda1034190215e8e5fa380ab960441b4a4e60be2e8443211cf6e641",
 "size": 191848,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/hw/android.hardware.health@2.0-impl-2.1-samsung.so": {
 "sha256": "fd219decae5733d364a5b2fd3da84afce97dd8fd64252d1ddd36fd7a2a54022a",
@@ -43185,7 +43185,7 @@
 "vendor/lib64/hw/android.hardware.audio.effect@2.0-impl.so": {
 "sha256": "fadddfca1cb137d2de59f5b25e8f7c62a2e33fd82ab6bc94d0fb4a4c01f0f6fe",
 "size": 285976,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/hw/memtrack.exynos9820.so": {
 "sha256": "f4bc635d6b5098f4d411167bf8f79faa31b97c6ac47970afba5c8212f6829cee",
@@ -43205,7 +43205,7 @@
 "vendor/lib64/hw/audio.a2dpsink.default.so": {
 "sha256": "6d013e411a50c54861c6a3c5ec9a38c3dc28c95afcefe29e8ff0333b832af257",
 "size": 66496,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/hw/fingerprint.default.so": {
 "sha256": "e8ad7b52920d98cbafaad6f947f5b97ad1fc1dde0c7f022353191d2e3915916d",
@@ -43220,7 +43220,7 @@
 "vendor/lib64/hw/vendor.samsung.hardware.bluetooth.audio@2.1-impl.so": {
 "sha256": "e449ad667d7db262393438228a7a4e5cf5e5de45cb4c8cd678601508934637a9",
 "size": 171312,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/hw/power.default.so": {
 "sha256": "be3c26b659abb540f626d01e55970b400f00ca4e4ad1374565d92fb32392ee98",
@@ -43235,17 +43235,17 @@
 "vendor/lib64/hw/vulkan.mali.so": {
 "sha256": "85d32a962f43a13fe2c5577fed96d5e5f9e4c174768fd69d01c3a2442aaaf4a4",
 "size": 10448,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/hw/android.hardware.audio@6.0-impl.so": {
 "sha256": "a9e1f6a2cabedf3e9b95273dbe4608f82830221260f77163e7002b3edaa51c85",
 "size": 200504,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/hw/gralloc.exynos9820.so": {
 "sha256": "a28b249e958fd20403a934873a0fe44309e693518a60afc97cfdb6f05059ec2d",
 "size": 139528,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/hw/sound_trigger.primary.exynos9820.so": {
 "sha256": "89017b2fe0caf5bf1a28f218e7ecadaef4ef3f72b64974095feb9436e4da0e8e",
@@ -43255,7 +43255,7 @@
 "vendor/lib64/hw/android.hardware.graphics.allocator@2.0-impl.so": {
 "sha256": "b40d88075ab99ca20d604e1be09d14065bef2299db519b55af4ecf8f0d00a9db",
 "size": 20352,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/hw/audio.usb.default.so": {
 "sha256": "f69a4a81c14ffbc097792a0341278a5e595a0b10898b2ca872861c45519b7ef5",
@@ -43270,7 +43270,7 @@
 "vendor/lib64/hw/hwcomposer.exynos9820.so": {
 "sha256": "91d04e957000d82ed23996356fbfd1dfa3da351750e3ec013d17426558d6a966",
 "size": 210360,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/lib64/hw/gatekeeper.exynos9820.so": {
 "sha256": "25839df70b48c39a35b9712850b4eb397afb04f8110f66676d5f372463e188ba",
@@ -43555,7 +43555,7 @@
 "vendor/bin/snap_utility_64": {
 "sha256": "ee07c41520e282e7a51bfdb66a81db08adefed4e5d42d7d610774eff1784e5e8",
 "size": 461208,
-"mode": "0664"
+"mode": "0755"
 },
 "vendor/bin/argosd": {
 "sha256": "cfd2cbdf7f882df7ea3f7433b3e9b8a3de3db801b5f8846eb9ec3e5db54fd2e4",
@@ -43655,7 +43655,7 @@
 "vendor/bin/hw/s10-soundtrigger32": {
 "sha256": "6ce4224d86a094c59830dc68e720ee3c659dc22ed1e586226240e5c574be91fa",
 "size": 4396,
-"mode": "0775"
+"mode": "0755"
 },
 "vendor/bin/hw/vendor.samsung.hardware.tlc.ucm@2.0-service": {
 "sha256": "13977ed870700b66bff7b7289aa16e35fa4c5cd5e130921b868a1b81bbc4e0c6",
@@ -43735,7 +43735,7 @@
 "vendor/bin/hw/vendor.samsung.hardware.light-service": {
 "sha256": "b07a67bc3976ce3e3b38882a17e29c1caa9fb714250aa258fafd3d9ab1ab70b1",
 "size": 46744,
-"mode": "0775"
+"mode": "0755"
 },
 "vendor/bin/hw/android.hardware.usb@1.3-service.coral": {
 "sha256": "e221491368fa93691824fab4c2b778d6735166f2a2ccb34e1f5b13fa31e41302",
@@ -43760,7 +43760,7 @@
 "vendor/bin/hw/vendor.samsung.hardware.vibrator-service": {
 "sha256": "3c3d08e12fde541590064bffda6f60f748fc012910b3b5e875c1182f6ddbc410",
 "size": 183344,
-"mode": "0664"
+"mode": "0755"
 },
 "vendor/bin/hw/vendor.samsung.hardware.tlc.snap@1.0-service": {
 "sha256": "d91c56211feddaa403166c6af3bcf4f5c181e64e16f2284e728d364a0ea7695f",
@@ -43775,7 +43775,7 @@
 "vendor/bin/hw/vendor.samsung_slsi.hardware.ExynosHWCServiceTW@1.0-service": {
 "sha256": "ecf9aacaff329641c50ab97573062cd31325fd3a4db3ee1ae73e6368d440975a",
 "size": 25512,
-"mode": "0664"
+"mode": "0755"
 },
 "vendor/bin/hw/vendor.samsung.hardware.tlc.iccc@1.0-service": {
 "sha256": "8b2bfe259f6e4b22dbf9f0fee21a5783f4828036de404d9161f5ba2936d0b603",
@@ -43785,7 +43785,7 @@
 "vendor/bin/hw/vendor.samsung.hardware.sysinput@1.3-service": {
 "sha256": "89e4ebacf2082ff6639e873c59dc822ff361eeac42c987369e76897bad2d7c28",
 "size": 144176,
-"mode": "0664"
+"mode": "0755"
 },
 "vendor/bin/hw/vendor.samsung.hardware.miscpower@2.0-service": {
 "sha256": "508e848f53cf7f4eed561e2d29041fb9561eaeaa3946ecfb3ec1b55e98a29af7",
@@ -43805,7 +43805,7 @@
 "vendor/bin/hw/s10-bluetooth-audio64": {
 "sha256": "f4c72914114817b35210905c3532ab3254bf8b11eb34cbc59f477e74f2c7defd",
 "size": 5368,
-"mode": "0775"
+"mode": "0755"
 },
 "vendor/bin/hw/vendor.samsung.hardware.camera.provider@4.0-service": {
 "sha256": "e6b7fca845ad5de4adf881df9751503b0365bd50e1392b74be492209619b27ff",
@@ -43830,7 +43830,7 @@
 "vendor/bin/hw/rild": {
 "sha256": "1822fc19ed4bff0f9951910b11bc6d6929d8e513e9172d1bc8a7317f608e98a2",
 "size": 15504,
-"mode": "0664"
+"mode": "0755"
 },
 "vendor/bin/hw/vendor.samsung.hardware.tlc.payment@1.0-service": {
 "sha256": "979f0e18a925fffc4822e1db26d7c4c2785e6a8ed3fd16892cfaa3e7734f3686",
@@ -43843,8 +43843,8 @@
 "mode": "0755"
 },
 "vendor/bin/hw/vendor.samsung_slsi.hardware.iva@1.0-service": {
-"sha256": "83dd30fb013b25f4d46fad5e33ddd9509200602eec64343767750f25cd239ee1",
-"size": 12096,
+"sha256": "d3703af60eb1710371be0dbdec76d503ffa7689775b0aec8c9b86335e7d1a982",
+"size": 16453,
 "mode": "0755"
 },
 "vendor/bin/hw/android.hardware.media.omx@1.0-service": {
@@ -43860,7 +43860,7 @@
 "vendor/bin/hw/wpa_supplicant": {
 "sha256": "7c14cad7b29b7855136b2e82a04662d646a89cf77b814103b5e37392d379064a",
 "size": 3162976,
-"mode": "0664"
+"mode": "0755"
 },
 "vendor/bin/hw/gps.sh": {
 "sha256": "51acf1c2acbb661792158d0f4e4b4be57e18cac4550a31db5bff62dcf7ac6dd4",
@@ -43870,12 +43870,12 @@
 "vendor/bin/hw/android.hardware.graphics.composer@2.2-service": {
 "sha256": "97d57393218c0fc8a599c59b54512882f36749af149cf4d37662c8c21b99873a",
 "size": 145560,
-"mode": "0664"
+"mode": "0755"
 },
 "vendor/bin/hw/android.hardware.graphics.allocator@2.0-service": {
 "sha256": "dfa0bc0ac8507c99363cf52c3fafdf2ea599636e48cf7fcb8a47f4fe3648b9ea",
 "size": 11216,
-"mode": "0664"
+"mode": "0755"
 },
 "vendor/bin/hw/vendor.samsung.hardware.thermal@1.0-service": {
 "sha256": "20e363997d34cde97fc16da7eab14eba151264dd38bdcc9bb6630fddea2853f7",
@@ -43890,7 +43890,7 @@
 "vendor/bin/hw/vendor.samsung.hardware.snap-service": {
 "sha256": "945b5c73931dfcab4c5e8c4314fa4b21bf77c1be270d483d66e62b41614c6d79",
 "size": 80264,
-"mode": "0664"
+"mode": "0755"
 },
 "vendor/bin/hw/vendor.samsung.hardware.security.drk@2.0-service": {
 "sha256": "c374cb7b68c3260aa9fcdecfae7c1389e0fa46890f9daff4dfc79e5d80e7b2f2",
@@ -43980,27 +43980,27 @@
 "vendor/saiv/swisp_1.0/db/denoise_model_e734_832x1072x4_PRECONV.pb": {
 "sha256": "bce0bfec8a0d5e07267d6951d8b9b8dd5f156bffbe264661b1869c858f3c1cb7",
 "size": 11398315,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/saiv/swisp_1.0/db/denoise_model_e765_832x1072x4_PRECONV.pb": {
 "sha256": "0f18efd9392fd5fbdbe5219fc03d7ed1e0e5063bdabdfc1896ad19cd40569f2b",
 "size": 11398315,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/saiv/swisp_1.0/db/denoise_model_832x1072x4_0818.pb": {
 "sha256": "ccaf789379846a309ab95794f6b6ddf30ef080517115b5c39df676eb6ee74acc",
 "size": 20150022,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/saiv/swisp_1.0/db/SWISPNet-timestamp": {
 "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
 "size": 0,
-"mode": "0664"
+"mode": "0644"
 },
 "vendor/saiv/swisp_1.0/db/denoise_model_e1275_832X1072X4_v9_1_SD_v1_full.pb": {
 "sha256": "ad18c36825e99c6a7bc93e1750a04153afae5a9b35afcdef38560152a1a25eed",
 "size": 11388718,
-"mode": "0664"
+"mode": "0644"
 },
 "odm/etc/apks_count_list.txt": {
 "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
