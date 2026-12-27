@@ -956,6 +956,7 @@ class MainActivity : AppCompatActivity() {
             putExtra(UpdateActivity.EXTRA_VERSION, info.romVersion)
         }
         startActivity(intent)
+        if (!isUiTest) finish()
     }
 
     private fun startDownloadUiTest() {
@@ -1141,6 +1142,7 @@ class MainActivity : AppCompatActivity() {
             putExtra(InstallConfirmActivity.EXTRA_VERSION, version)
         }
         startActivity(intent)
+        finish()
     }
 
     @Suppress("unused")
