@@ -128,6 +128,15 @@ if [[ -f "$WORK_DIR/vendor/etc/init/android.hardware.drm@1.3-service.widevine.rc
             "$WORK_DIR/vendor/etc/init/android.hardware.drm@1.3-service.widevine.rc"
     fi
 fi
+if [[ -f "$WORK_DIR/vendor/etc/init/vendor.samsung_slsi.hardware.iva@1.0-service.rc" ]]; then
+    if ! grep -q 'setenv LD_LIBRARY_PATH' "$WORK_DIR/vendor/etc/init/vendor.samsung_slsi.hardware.iva@1.0-service.rc"; then
+        sed -i '/service slsi-iva-1-0/a\    setenv LD_LIBRARY_PATH /vendor/lib/s10-runtime32:/vendor/lib:/vendor/lib/hw' \
+            "$WORK_DIR/vendor/etc/init/vendor.samsung_slsi.hardware.iva@1.0-service.rc"
+    fi
+fi
+if [[ -f "$WORK_DIR/vendor/bin/hw/vendor.samsung_slsi.hardware.iva@1.0-service" ]]; then
+    patchelf --set-rpath /vendor/lib/s10-runtime32:/vendor/lib "$WORK_DIR/vendor/bin/hw/vendor.samsung_slsi.hardware.iva@1.0-service" || true
+fi
 for codec_library in "$WORK_DIR"/vendor/lib/omx/*.so "$WORK_DIR/vendor/lib/libstagefright_softomx_plugin.so" "$WORK_DIR"/vendor/lib/hw/camera.*.so "$WORK_DIR/vendor/lib/hw/gralloc.exynos9820.so" "$WORK_DIR"/vendor/lib/hw/*audio*.so "$WORK_DIR"/vendor/lib/hw/audio.*.so; do
     [[ -f "$codec_library" ]] || continue
     patchelf --set-rpath /vendor/lib/s10-runtime32 "$codec_library" || true
