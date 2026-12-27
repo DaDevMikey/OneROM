@@ -3,6 +3,38 @@
   "rom_device": "beyond1lte",
   "updates": [
     {
+      "rom_name": "OneROM Zeta 9.5.0.4 (One UI 9.5 Beta 4)",
+      "rom_device": "beyond1lte",
+      "rom_version": "9.5.0.4-r7",
+      "target_version": "9.5.0.4-r7",
+      "rom_latest": 20261225,
+      "channel": "release",
+      "min_app_version_code": 78,
+      "banner_img": "",
+      "changelog_md": "- All changes since 9.5.0.3:\n- Rebased onto Galaxy S26 Ultra One UI 9.5 Beta 4 (SM-S948B / S948BXXU7ZZLF, Android 17 QPR2) and fixed CSC reporting\n- Backported SoftwareInfoBannerPreferenceController fix from OneROM_next\n- Fixed Eye Comfort Shield and Screen Mode (Vivid, Natural, Basic, AMOLED Photo/Cinema) by bridging blue_light_filter, blue_light_filter_opacity, and screen_mode_setting directly to DDI mDNIe inside SemMdnieManagerService (services.jar)\n- Restored Fullscreen AOD (AOD_FULLSCREEN=1) while keeping AOD_REFRESH_RATE=1, AOD_ITEM=activeclock=6,aodversion=7, and DOZE_AP_SLEEP=TRUE\n- Fixed One UI Home rapid app open/close choppiness and crashes: defaulted debug.hwui.renderer=skiagl and ro.hwui.use_vulkan=false (matching skiaglthreaded), disabled ADPF hint manager in product build.prop, and set debug.sf.latch_unsignaled=0 and debug.sf.disable_backpressure=0\n- Fixed foreground CPU tuning init script (split onerom-updater-su.sh so s10-user-defaults.rc executes cleanly with foreground-boost cpuset, ADPF disabled on 4.14, GPU clock ownership, and EMS/devfreq tuning)\n- Integrated OneROM Software update (1.0.80) as a preinstalled privileged system app using getonerom.dev with automatic root and WRITE_SETTINGS, Release default channel, Staging channel rename, persistent build/patch cache, min ROM/app version gating, live speed/ETA, Pause/Resume/Cancel, offline auto-check, Redownload last update, and in-app self-updates\n- Added 30 FPS animated OTA-only TWRP update overlay (WiP): OneROM logo + Galaxy AI animation + ocean wave footer, sleek One UI 9.5 progress bar with shimmer, live 1-line status console, screen-awake mode, Rebooting... transition, and automatic Entering recovery... TWRP splash patching\n- Added BOOT_COMPLETED post-update receiver checking and deleting /cache/onerom_status.flag with View changelog notification\n- Fixed TWRP 4 GiB system.new.dat.br hang (brotli-rs q9 with hard build guard), updater-script capacity check, and stray progress reset\n- Upgraded OneKERNEL+-9.5 to Linux 4.14.357 LTS with MGLRU v13, KernelSU-Next v3.4.2, security fixes, performance default governor, and deadline/fq_codel/f2fs_unfair_rwsem tuning (credit: AaronB / aaronthetechie1)\n- Fixed Mobile Hotspot over Wi-Fi sharing on S10 and S10+, power-off auto-reboot (exynos-acme.c), S10+ snap-service crash, Quick Reboot crash, and MotionPhoto.apk allowlist\n- Disabled uffd GC and HWC VDS (fixes random HeapTaskDaemon and screenshot/scrcpy crashes); enabled skiaglthreaded, FUSE passthrough, traced=0, and speed-profile dexopt\n- Added Hardware category in OneROM Settings (Bixby key actions + MAX86915 Rear RGB LED controls), integrated knoxpatch (Samsung Health), PlayIntegrityHooks, and KeyboxImitationHooks\n- Updated Known Beta Bugs popup for 9.5.0.4-r7 (removed Hotspot/Eye Comfort notes, moved OTA overlay WiP to Notes); removed duplicate in-ROM changelog links\n- Upgraded bootanimation to 1080p silk waves, adjusted status bar cutout padding, animated OneROM banners, and dynamic ro.unica.version display\n- Kept UN1CA boot sound (PowerOn.ogg)\n- Known issues: 0.5x ultrawide camera capture (Camera failed / JPEG_R buffer mismatch), Screen Mode advanced sliders (Vivid), Bluetooth A2DP media audio, Built-in Screen Recording, and Customization Service Runestone auth\n- Note: OTA update overlay is still WiP",
+      "download_url": "https://sourceforge.net/projects/onerom/files/beyond1lte/OneROM_Zeta_9.5.0.4-r7_20261225_beyond1lte-sign.zip/download",
+      "file_size": "5.1 GB",
+      "sha256": "6cbb52e22766001b477f5ce297272b53ed9a28ddb951c5b8721eb5f5567119de",
+      "rom_date": "December 25, 2026",
+      "zip_name": "OneROM_Zeta_9.5.0.4-r7_20261225_beyond1lte-sign.zip"
+    },
+    {
+      "rom_name": "OneROM Zeta 9.5.0.4-r8s1 (Staging)",
+      "rom_device": "beyond1lte",
+      "rom_version": "9.5.0.4-r8s1",
+      "target_version": "9.5.0.4-r8s1",
+      "rom_latest": 20261226,
+      "channel": "staging",
+      "min_app_version_code": 78,
+      "banner_img": "https://getonerom.dev/ota/prerelease/staging_banner.jpg",
+      "changelog_md": "- Staging test build (r8s1) changes since 9.5.0.4-r7:\n- Enabled S26 Ultra software feature parity flags in floating_feature.xml\n- Added 'Bixby' action to OneROM Settings -> Hardware -> Bixby key remapping\n- Fixed Play Integrity Fix update URL (UN1CA/static_resources HTTP 200)\n- Cleaned up conflicting build properties and debloated AIOSKernelService, AirReadingGlass, SmartEpdgTestApp\n- Note: OTA update overlay is still WiP",
+      "download_url": "https://sourceforge.net/projects/onerom/files/beyond1lte/staging/OneROM_Zeta_9.5.0.4-r8s1_20261226_beyond1lte-sign.zip/download",
+      "file_size": "5.1 GB",
+      "sha256": "fcc2fe6fc1bf84966dd6f4ed749c98b870bf86723e0097db0025b8f8b231b28b",
+      "rom_date": "December 26, 2026",
+      "zip_name": "OneROM_Zeta_9.5.0.4-r8s1_20261226_beyond1lte-sign.zip"
+    },
+    {
       "rom_name": "OneROM Zeta 9.5.0.4-r8s2 (Staging)",
       "rom_device": "beyond1lte",
       "rom_version": "9.5.0.4-r8s2",
@@ -33,6 +65,48 @@
           "zip_name": "OneROM_Delta_9.5.0.4-r8s1_to_9.5.0.4-r8s2_beyond1lte-sign.zip",
           "file_size": "109 MB",
           "sha256": "906efb18fa1db0ab7d045050fc41fb873b8ccd8c4900cfaf686523387de1391e"
+        }
+      ]
+    },
+    {
+      "rom_name": "OneROM Zeta 9.5.0.4-r8s3 (Staging)",
+      "rom_device": "beyond1lte",
+      "rom_version": "9.5.0.4-r8s3",
+      "target_version": "9.5.0.4-r8s3",
+      "rom_latest": 20261227,
+      "channel": "staging",
+      "min_app_version_code": 92,
+      "banner_img": "https://getonerom.dev/ota/prerelease/staging_banner.jpg",
+      "changelog_md": "- Staging test build (r8s3) changes since 9.5.0.4-r8s2:\n- Fixed Camera stuck on 'Refining picture...' (started slsi-iva-1-0 when cameraserver runs and linked it against s10-runtime32 to fix liblog.so crash)\n- Fixed clean-flash root pre-grant for OneROM Software update (bundled KernelSU-Next v3.4.2 ksud as /system/etc/onerom-ksud and pre-granted REQUEST_INSTALL_PACKAGES)\n- Fixed com.samsung.ipservice native SIGSEGV crash (cleared SEC_FLOATING_FEATURE_GALLERY_CONFIG_IMAGE_TAGGER_VERSION)\n- Fixed About phone 'Looking for something else?' Software update label (SecMyDeviceInfoFragment titleRes 0x7f15349d -> 0x7f1534a3)\n- Bundled OneROM Software update 1.2.5 (fixes blank black screen on Back)\n- Delta OTA chain available from r7 -> r8s1 -> r8s2 -> r8s3 (Experimental / WiP)\n- Known issues: 0.5x ultrawide camera capture, Screen Mode advanced sliders (Vivid), Bluetooth A2DP media audio, Built-in Screen Recording, and Customization Service Runestone auth\n- Note: OTA update overlay is still WiP",
+      "download_url": "https://sourceforge.net/projects/onerom/files/beyond1lte/staging/OneROM_Zeta_9.5.0.4-r8s3_20261227-1_beyond1lte-sign.zip/download",
+      "file_size": "5.1 GB",
+      "sha256": "d915ca4b56946470c1cd977f1e6fee579174e7c5a5c3faa8d5b2b5a0c439b675",
+      "rom_date": "December 27, 2026",
+      "zip_name": "OneROM_Zeta_9.5.0.4-r8s3_20261227-1_beyond1lte-sign.zip",
+      "deltas": [
+        {
+          "from_version": "9.5.0.4-r7",
+          "to_version": "9.5.0.4-r8s1",
+          "download_url": "https://sourceforge.net/projects/onerom/files/beyond1lte/staging/OneROM_Delta_9.5.0.4-r7_to_9.5.0.4-r8s1_beyond1lte-sign.zip/download",
+          "zip_name": "OneROM_Delta_9.5.0.4-r7_to_9.5.0.4-r8s1_beyond1lte-sign.zip",
+          "file_size": "129 MB",
+          "sha256": "6bec52fcde95877723723a240b7094499f55d56f4077ac0dbc09e5b42e06c6e4"
+        },
+        {
+          "from_version": "9.5.0.4-r8s1",
+          "to_version": "9.5.0.4-r8s2",
+          "download_url": "https://sourceforge.net/projects/onerom/files/beyond1lte/staging/OneROM_Delta_9.5.0.4-r8s1_to_9.5.0.4-r8s2_beyond1lte-sign.zip/download",
+          "zip_name": "OneROM_Delta_9.5.0.4-r8s1_to_9.5.0.4-r8s2_beyond1lte-sign.zip",
+          "file_size": "109 MB",
+          "sha256": "906efb18fa1db0ab7d045050fc41fb873b8ccd8c4900cfaf686523387de1391e"
+        },
+        {
+          "from_version": "9.5.0.4-r8s2",
+          "to_version": "9.5.0.4-r8s3",
+          "download_url": "https://sourceforge.net/projects/onerom/files/beyond1lte/staging/OneROM_Delta_9.5.0.4-r8s2_to_9.5.0.4-r8s3_beyond1lte-sign.zip/download",
+          "zip_name": "OneROM_Delta_9.5.0.4-r8s2_to_9.5.0.4-r8s3_beyond1lte-sign.zip",
+          "file_size": "114 MB",
+          "sha256": "de584748a61d054542be2eb3b2c36c9943d44e42ba573b3aed0b696c8bc6a094"
         }
       ]
     }
