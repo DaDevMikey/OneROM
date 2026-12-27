@@ -37,6 +37,12 @@ for part in system vendor product odm; do
     SET_PROP "$part" "ro.vendor.nfc.info.antpos" "4"
 done
 SET_PROP "system" "fw.max_users" "4"
+
+# Tune LMKD for 8 GB S10 so userspace reclaims before kswapd hits kernel OOM
+SET_PROP "product" "ro.lmk.psi_complete_stall_ms" "250"
+SET_PROP "product" "ro.lmk.psi_partial_stall_ms" "70"
+SET_PROP "product" "ro.lmk.swap_free_low_percentage" "20"
+SET_PROP "product" "ro.lmk.thrashing_limit" "25"
 SET_PROP "system" "fw.show_multiuserui" "1"
 
 # USB debugging is opt-in. Release builds retain normal authenticated ADB and

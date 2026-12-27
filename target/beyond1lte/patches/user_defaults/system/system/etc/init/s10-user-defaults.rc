@@ -132,8 +132,11 @@ on onerom_perf95
     write /sys/block/sda/queue/read_ahead_kb 256
     write /sys/block/sda/queue/nr_requests 256
     write /proc/sys/kernel/sched_schedstats 0
-    write /proc/sys/vm/swappiness 100
-    write /proc/sys/vm/vfs_cache_pressure 80
+    write /proc/sys/vm/swappiness 60
+    write /proc/sys/vm/vfs_cache_pressure 100
+    write /proc/sys/vm/watermark_scale_factor 50
+    write /proc/sys/vm/min_free_kbytes 32768
+    write /proc/sys/vm/extra_free_kbytes 32768
     write /proc/sys/vm/dirty_background_ratio 5
     write /proc/sys/vm/dirty_ratio 20
     write /sys/block/zram0/writeback_limit_enable 1

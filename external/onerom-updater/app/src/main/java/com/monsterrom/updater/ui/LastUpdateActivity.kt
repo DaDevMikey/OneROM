@@ -214,8 +214,19 @@ class LastUpdateActivity : AppCompatActivity() {
                 }
             }
 
-            val targetUrl = matched?.downloadUrl.orEmpty().trim()
-            val exists = if (targetUrl.isNotBlank()) checkUrlExists(targetUrl) else false
+            var targetUrl = matched?.downloadUrl.orEmpty().trim()
+            var targetSha = matched?.sha256.orEmpty().trim()
+            var exists = if (targetUrl.isNotBlank()) checkUrlExists(targetUrl) else false
+            if (!exists && matched != null && matched.deltas.isNotEmpty()) {
+                val targetVer = matched.targetVersion.ifBlank { matched.romVersion }.ifBlank { shortVersion }
+                val delta = matched.deltas.lastOrNull { it.toVersion.equals(targetVer, ignoreCase = true) }
+                    ?: matched.deltas.last()
+                if (delta.downloadUrl.isNotBlank() && checkUrlExists(delta.downloadUrl)) {
+                    targetUrl = delta.downloadUrl
+                    targetSha = delta.sha256
+                    exists = true
+                }
+            }
 
             runOnUiThread {
                 if (isFinishing || isDestroyed) return@runOnUiThread
@@ -236,9 +247,10 @@ class LastUpdateActivity : AppCompatActivity() {
                     romVersion = versionLabel,
                     targetVersion = versionLabel,
                     downloadUrl = targetUrl,
+                    sha256 = targetSha,
                 )
                 prefs.savePendingUpdateInfo(pending)
-                OtaDownloadService.start(this, targetUrl, versionLabel, matched.sha256)
+                OtaDownloadService.start(this, targetUrl, versionLabel, targetSha)
                 Toast.makeText(this, "Downloading OneROM $versionLabel…", Toast.LENGTH_SHORT).show()
                 startActivity(
                     Intent(this, MainActivity::class.java).apply {
